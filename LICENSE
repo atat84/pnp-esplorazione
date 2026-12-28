@@ -1,0 +1,33 @@
+Questo repository usa due licenze.
+
+IL CODICE (tutti i file .py, .js, .html) e' distribuito con licenza MIT.
+I TESTI, I DATI E I GRAFICI (file .md, .csv, .png, .cnf, .json) sono
+distribuiti con licenza Creative Commons Attribuzione 4.0 Internazionale
+(CC BY 4.0): https://creativecommons.org/licenses/by/4.0/deed.it
+
+In entrambi i casi si puo' riusare, modificare e ridistribuire, anche per
+scopi commerciali, citando la fonte.
+
+---------------------------------------------------------------------------
+Licenza MIT (per il codice)
+
+Copyright (c) 2026 atat84
+
+Con la presente si concede, gratuitamente, a chiunque ottenga una copia di
+questo software e dei file di documentazione associati (il "Software"), il
+permesso di utilizzare il Software senza restrizioni, inclusi senza
+limitazione i diritti di utilizzare, copiare, modificare, unire, pubblicare,
+distribuire, concedere in sublicenza e/o vendere copie del Software, e di
+permettere alle persone a cui il Software e' fornito di fare altrettanto,
+alle seguenti condizioni:
+
+La nota di copyright di cui sopra e questa nota di permesso devono essere
+incluse in tutte le copie o parti sostanziali del Software.
+
+IL SOFTWARE E' FORNITO "COSI' COM'E'", SENZA GARANZIA DI ALCUN TIPO, ESPRESSA
+O IMPLICITA, INCLUSE MA NON LIMITATE ALLE GARANZIE DI COMMERCIABILITA',
+IDONEITA' PER UN PARTICOLARE SCOPO E NON VIOLAZIONE. IN NESSUN CASO GLI
+AUTORI O I TITOLARI DEL COPYRIGHT SARANNO RESPONSABILI PER QUALSIASI RECLAMO,
+DANNO O ALTRA RESPONSABILITA', SIA IN UN'AZIONE CONTRATTUALE, ILLECITO O
+ALTRO, DERIVANTE DA O IN CONNESSIONE CON IL SOFTWARE O L'USO O ALTRE
+OPERAZIONI NEL SOFTWARE.

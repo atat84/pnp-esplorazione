@@ -84,6 +84,12 @@ la tua riscrittura ha funzionato.
 Correzioni e segnalazioni del tipo "questo è già noto, vedi X" sono le più
 utili di tutte.
 
+## Licenza
+
+Il codice (`.py`, `.js`, `.html`) e' distribuito con licenza MIT. I testi, i
+dati e i grafici con licenza Creative Commons Attribuzione 4.0. In entrambi i
+casi: riusa pure, cita la fonte. Dettagli in [LICENSE](LICENSE).
+
 ## Il diario
 
 [DIARIO.md](DIARIO.md) elenca che cosa è stato fatto, giorno per giorno,
