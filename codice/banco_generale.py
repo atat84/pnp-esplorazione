@@ -44,6 +44,8 @@ GENERATORI = [os.path.join("proposte_llm", "famiglie_sconosciute", "B_gen.py"),
               os.path.join("proposte_llm", "famiglie_sconosciute", "A_gen.py"),
               os.path.join(os.path.dirname(os.path.abspath(__file__)), "gauss_gen.py")]
 
+LIMITE_CLAUSOLE = 120_000
+
 MASCHERE = [("in chiaro", lambda v, c: (v, c)),
             ("negate", inverti),
             ("XOR", maschera_xor),
@@ -76,6 +78,18 @@ def main():
         base = misura_struttura(v0, c0)
         for mnome, mf in maschere:
             random.seed(hash((nome, mnome)) & 0xFFFF)
+            # alcune riscritture espandono ogni clausola in 2^lunghezza:
+            # sulle famiglie con clausole lunghe la formula esplode e non ha
+            # senso provarla. Si salta, dicendolo.
+            lunga = max(len(x) for x in c0)
+            if mnome in ("XOR", "XOR sovrapposto") and len(c0) * 2 ** lunga > LIMITE_CLAUSOLE:
+                print(f"{nome:<28} {mnome:<22} saltata: la riscrittura la farebbe esplodere "
+                      f"(clausole lunghe fino a {lunga})", flush=True)
+                righe.append(dict(famiglia=nome, gruppo=gruppo, maschera=mnome, variabili=v0,
+                                  clausole=len(c0), esito="non applicabile", come="-", lemmi=0,
+                                  secondi=0, motivo=f"riscrittura esplosiva su clausole da {lunga} letterali",
+                                  **base))
+                continue
             v, c = mescola(*mf(v0, c0))
             etichetta = (nome + " | " + mnome).replace(" ", "_").replace("'", "").replace("|", "-")
             cnf = os.path.join(CARTELLA, etichetta + ".cnf")
@@ -113,12 +127,15 @@ def main():
 
 def riassunto(righe):
     risolte = [r for r in righe if r["esito"] == "certificato"]
-    no = [r for r in righe if r["esito"] != "certificato"]
-    print(f"\nrisolte {len(risolte)} su {len(righe)}")
+    no = [r for r in righe if r["esito"] == "non risolta"]
+    saltate = [r for r in righe if r["esito"] == "non applicabile"]
+    print(f"\nrisolte {len(risolte)} su {len(righe) - len(saltate)} provate "
+          f"({len(saltate)} saltate perche' la riscrittura esplodeva)")
     print("\nPer gruppo teorico:")
     for g in sorted({r["gruppo"] for r in righe}):
         rs = [r for r in righe if r["gruppo"] == g]
-        print(f"  {g:<14} {sum(r['esito'] == 'certificato' for r in rs)}/{len(rs)}")
+        provate = [r for r in rs if r["esito"] != "non applicabile"]
+        print(f"  {g:<14} {sum(r['esito'] == 'certificato' for r in provate)}/{len(provate)}")
     print("\nCaratteristiche medie (risolte contro non risolte):")
     for campo in ("backdoor", "treewidth", "disomogeneita", "larghezza_imparata", "resistenza"):
         def media(gruppo):
@@ -128,7 +145,7 @@ def riassunto(righe):
     print("\nFamiglie mai risolte, in nessuna scrittura:")
     for nome in sorted({r["famiglia"] for r in righe}):
         rs = [r for r in righe if r["famiglia"] == nome]
-        if not any(r["esito"] == "certificato" for r in rs):
+        if not any(r["esito"] == "certificato" for r in rs) and any(r["esito"] == "non risolta" for r in rs):
             print(f"  {nome} ({rs[0]['gruppo']}) - {rs[0]['motivo']}")
 
 
@@ -137,7 +154,7 @@ def disegna(righe):
     gruppi = sorted({r["gruppo"] for r in righe})
     x = range(len(gruppi))
     ok = [sum(r["esito"] == "certificato" for r in righe if r["gruppo"] == g) for g in gruppi]
-    tot = [sum(1 for r in righe if r["gruppo"] == g) for g in gruppi]
+    tot = [sum(r["esito"] != "non applicabile" for r in righe if r["gruppo"] == g) for g in gruppi]
     a.bar(x, tot, color="#d9d9d9", label="istanze provate")
     a.bar(x, ok, color="#0b6e4f", label="certificato prodotto")
     a.set_xticks(list(x))
@@ -147,6 +164,8 @@ def disegna(righe):
     a.legend(fontsize=8)
     for r in righe:
         if r["treewidth"] in (None, "", "None"):
+            continue
+        if r["esito"] == "non applicabile":
             continue
         colore = "#0b6e4f" if r["esito"] == "certificato" else "#b3261e"
         b.plot(float(r["disomogeneita"]), math.log2(1 + float(r["conflitti"])), "o", ms=5, color=colore, alpha=.8)
