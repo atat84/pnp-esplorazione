@@ -4,6 +4,10 @@ Una riga per sessione di lavoro, dalla più recente. Comprese le cose che non
 hanno funzionato: sono la parte più utile.
 
 ## 29 dicembre 2026
+- Immagini dell'articolo rotte dalla riorganizzazione delle cartelle:
+  corrette, e aggiunto `codice/collegamenti.py` che controlla tutti i rimandi
+  nei documenti. Aggiunti tre grafici all'articolo dove il testo li richiama.
+- Primo repository pubblico: https://github.com/atat84/pnp-esplorazione
 - Repository preparato per la pubblicazione: README, sfide, diario, elenco
   delle dipendenze. Escluse le prove generate (decine di megabyte, si rifanno
   con gli script) e il materiale privato.

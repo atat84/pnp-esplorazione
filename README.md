@@ -74,6 +74,14 @@ Le formule pubbliche di riferimento (SATLIB) non sono incluse: si scaricano
 dal sito della SATLIB e si passa la cartella come argomento agli script che
 la accettano.
 
+Dopo una riorganizzazione delle cartelle conviene lanciare il controllo dei
+collegamenti, che verifica che ogni immagine e ogni rimando puntino a
+qualcosa che esiste:
+
+```
+.venv\Scripts\python codice\collegamenti.py
+```
+
 ## Contribuire
 
 Non "pull request benvenute", ma richieste precise: vedi **[SFIDE.md](SFIDE.md)**.

@@ -29,7 +29,7 @@ Qui ho smesso di discutere e ho cominciato a misurare. Ho preso il problema NP p
 - **conteggio**: il programma sa ragionare con le somme;
 - **algebra**: il programma sa sommare equazioni tra loro.
 
-![Quattro famiglie di formule, quattro metodi](risultati_sat.png)
+![Quattro famiglie di formule, quattro metodi](01_esperimento_iniziale/risultati_sat.png)
 
 Il primo risultato dà ragione all'intuizione. Su formule casuali con 22 variabili la forza bruta prova quasi 3 milioni di combinazioni; la ricerca con memoria incontra 12 vicoli ciechi. Sul problema delle regine su una scacchiera 40×40, che ha 1.600 variabili, ne bastano 1.736.
 
@@ -49,7 +49,7 @@ Ogni conoscenza abbatte il suo muro e non quello accanto. E in tutti e due i cas
 
 Se ogni famiglia di problemi ha la sua chiave, basta un programma che guardi il problema e scelga la chiave giusta. L'ho costruito: legge una formula senza alcun suggerimento, cerca da solo le tracce di parità o di conteggio e la manda al metodo adatto.
 
-![L'instradatore su cinque versioni di ogni formula](instradatore.png)
+![L'instradatore su cinque versioni di ogni formula](02_instradatore_e_campagna/instradatore.png)
 
 Funziona. Poi l'ho messo alla prova con un gioco: a ogni giro inventavo un travestimento che conserva le soluzioni ma nasconde la struttura, e cercavo di insegnare all'instradatore a smontarlo. Prima di cominciare ho scritto il criterio di sconfitta: se dopo cinque giri un travestimento da poche righe lo batte ancora, l'idea è morta.
 
@@ -79,7 +79,11 @@ L'ultima idea è stata un layer che riduce ogni problema a un numero finito di "
 
 Il layer si può però misurare. Esiste un numero, il "backdoor", che dice quante variabili bisogna indovinare prima che il resto della formula cada in un caso facile: il layer costa 2 elevato a quel numero. L'ho calcolato in modo esatto su tutte le mie famiglie e su formule pubbliche: è sempre una frazione fissa delle variabili, un terzo per la parità, metà per le casuali, fino all'83% per le regine. Mai piccolo. Le formule casuali prese da una libreria pubblica danno esattamente lo stesso numero delle mie: metà.
 
-Ho provato anche l'idea più naturale di tutte: spezzare la formula in pezzi piccoli, risolverli in parallelo e ricomporli con i vincoli che li legano. Ha un nome, decomposizione ad albero, e un costo preciso: 2 elevato alla larghezza del pezzo più grande che resta agganciato al resto. Ho misurato quella larghezza: sulle formule dure è circa due terzi delle variabili, e dopo il pre-processamento standard i pezzi davvero separati sono sempre uno solo. Il parallelismo divide il lavoro per il numero di macchine, non per 2 elevato a qualcosa. Lo stesso vale per il ricordare i pezzi già visti: il numero di pezzi diversi che si incontrano è esponenziale, e una memoria non lo è.
+![Quante variabili bisogna indovinare, su ogni famiglia](03_layer_di_riduzione/backdoor.png)
+
+Ho provato anche l'idea più naturale di tutte: spezzare la formula in pezzi piccoli, risolverli in parallelo e ricomporli con i vincoli che li legano. Ha un nome, decomposizione ad albero, e un costo preciso: 2 elevato alla larghezza del pezzo più grande che resta agganciato al resto. Ho misurato quella larghezza: sulle formule dure è circa due terzi delle variabili, e dopo il pre-processamento standard i pezzi davvero separati sono sempre uno solo. Il parallelismo divide il lavoro per il numero di macchine, non per 2 elevato a qualcosa.
+
+![Compressione e larghezza: quanto si lasciano spezzare le formule dure](03_layer_di_riduzione/struttura.png) Lo stesso vale per il ricordare i pezzi già visti: il numero di pezzi diversi che si incontrano è esponenziale, e una memoria non lo è.
 
 Poi ho fatto la domanda storica: quali problemi, in passato, sono passati da "impossibile" a "facile", e come? Ho raccolto ventiquattro casi, da Edmonds nel 1965 a Shor nel 1994. Il dato che mi ha colpito più di ogni altro: **nessuno di quei casi era un problema NP-completo**. Ogni volta o il problema aveva già un certificato breve anche per la risposta negativa, oppure a diventare facile era una classe ristretta definita in anticipo da un teorema, oppure si era cambiata la domanda. E l'idea vincente non è mai stata "cercare meglio": è sempre stata un teorema su come si combinano le soluzioni, oppure il passaggio a un oggetto diverso da quello di partenza.
 
@@ -88,6 +92,8 @@ Da quella lista ho provato le due categorie che potevano ancora dire qualcosa su
 La prima: definire variabili nuove. Nel 1976 Cook ha mostrato che il problema dei piccioni ha una dimostrazione breve se si possono battezzare variabili che nella formula non c'erano, una per ogni "stesso problema con un cassetto in meno". L'ho scritta, l'ha controllata un programma riga per riga, ed è davvero breve. Poi l'ho data al solver: non è servita a niente. Avere le variabili giuste davanti e non sapere in che ordine usarle equivale a non averle. Quando ho chiesto a un modello linguistico di scrivere lui l'intera catena di passaggi su una famiglia diversa, ci è riuscito al primo colpo, e poi ha anche diagnosticato da solo perché il suo metodo non reggeva su istanze più grandi, e come correggerlo. Gli ho fatto implementare la correzione: funziona, e scala. Ma tutto questo vale solo perché lui riconosceva la famiglia. Su una formula che nessuno ha mai visto, non c'è nessun metodo noto per trovare quelle variabili, e un teorema del 1998 dice che se ci fosse, cadrebbe la crittografia che protegge i pagamenti.
 
 La seconda: le simmetrie. Nei piccioni sono tutti intercambiabili, quindi provare "il primo piccione qui" e "il secondo piccione qui" è la stessa prova due volte. I solver industriali sanno accorgersene da soli. Il risultato è l'unico crollo verticale che abbia visto in tutto il progetto: la famiglia che per cinque giri aveva resistito a ogni mio metodo si risolve **senza un solo passo di ricerca**, dove prima servivano un milione di tentativi. Poi ho rinominato le variabili e ne ho negate la metà, cioè ho scritto la stessa identica formula in un altro modo. Il crollo è sparito: numeri identici, al tentativo, a quelli di quando la simmetria era spenta. Il solver non riconosce più il problema che un minuto prima aveva annientato.
+
+![Con e senza il riconoscimento delle simmetrie: il crollo, e il crollo che sparisce](04_storia_e_ipotesi/simmetria.png)
 
 Credo che sia la fotografia più onesta di tutto il lavoro di questi giorni. Ogni tecnica che funziona, funziona perché qualcuno le ha detto in anticipo che cosa sta guardando.
 
