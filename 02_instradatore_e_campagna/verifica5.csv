@@ -1,0 +1,48 @@
+famiglia,n,variabili,clausole,sat,conflitti_cdcl,conflitti_cpsat
+Rif. cassetti,4,20,45,False,31,1
+Rif. cassetti,5,30,81,False,158,1
+Rif. cassetti,6,42,133,False,889,479
+Rif. cassetti,7,56,204,False,7407,7584
+Rif. cassetti,8,72,297,False,48010,29834
+Rif. parita',20,30,80,False,293,1
+Rif. parita',40,60,160,False,4538,1850
+Rif. parita',60,90,240,False,17904,14601
+Rif. parita',80,120,320,False,298924,209568
+Rif. parita',100,150,400,,,
+Rif. casuale 4.26,60,60,256,True,14,1
+Rif. casuale 4.26,80,80,341,False,327,26
+Rif. casuale 4.26,100,100,426,False,371,523
+Rif. casuale 4.26,120,120,511,True,807,1
+Rif. casuale 4.26,150,150,639,False,6057,6306
+Tseitin grado 4,16,32,128,False,5900,2396
+Tseitin grado 4,24,48,192,False,69607,38303
+Tseitin grado 4,32,64,256,False,341385,415637
+Tseitin grado 4,40,80,320,False,546076,778660
+Tseitin grado 4,48,96,384,,,
+Counting mod 3,4,4,16,False,4,1
+Counting mod 3,5,10,80,False,9,1
+Counting mod 3,7,35,742,False,58,1
+Counting mod 3,8,56,1688,False,185,1
+PHP sparso (grado 4),20,84,196,False,2216,2382
+PHP sparso (grado 4),30,124,267,False,106867,79804
+PHP sparso (grado 4),36,148,318,False,514936,289787
+4-SAT casuale 9.9,40,40,396,False,666,610
+4-SAT casuale 9.9,50,50,495,False,2542,2857
+4-SAT casuale 9.9,60,60,594,True,4439,578
+4-SAT casuale 9.9,70,70,693,True,19087,13211
+4-SAT casuale 9.9,80,80,792,True,14008,491
+Fattorizzazione di un primo,4,48,214,False,10,1
+Fattorizzazione di un primo,5,75,362,False,20,1
+Fattorizzazione di un primo,6,108,548,False,30,1
+Fattorizzazione di un primo,7,147,772,False,43,1
+Subset sum,8,70,453,False,104,1
+Subset sum,10,88,601,False,227,1
+Subset sum,12,146,998,False,671,1
+"Ramsey R(4,4)",14,91,2002,True,22,1
+"Ramsey R(4,4)",15,105,2730,True,168,1
+"Ramsey R(4,4)",16,120,3640,True,1835,2567
+"Ramsey R(4,4)",17,136,4760,True,1670,320
+XOR + 3-SAT,40,40,256,False,11,1
+XOR + 3-SAT,60,60,384,False,28,1
+XOR + 3-SAT,80,80,512,False,13,1
+XOR + 3-SAT,100,100,640,False,17,1

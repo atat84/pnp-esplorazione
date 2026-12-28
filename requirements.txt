@@ -1,0 +1,6 @@
+# Versioni usate per produrre i risultati nel repository.
+# Dovrebbero andare bene anche versioni piu' recenti.
+python-sat>=1.8
+ortools>=9.10
+matplotlib>=3.8
+numpy>=1.26

@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mappa della ricerca su P vs NP</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='4' cy='4' r='3' fill='%23b3261e'/%3E%3Ccircle cx='12' cy='4' r='3' fill='%230b6e4f'/%3E%3Ccircle cx='8' cy='12' r='3' fill='%231a5fb4'/%3E%3C/svg%3E">
+<style>
+  :root {
+    --morta: #b3261e; --morta-bg: #fbeceb;
+    --aperta: #9a6700; --aperta-bg: #fdf3d8;
+    --promettente: #0b6e4f; --promettente-bg: #e3f4ec;
+    --percorribile: #1a5fb4; --percorribile-bg: #e6effb;
+    --fatto: #3d3d3d; --fatto-bg: #ececec;
+    --nota: #6a3d9a; --nota-bg: #f1e9f8;
+    --testo: #1c1c1c; --tenue: #5c5c5c; --linea: #c9c9c9; --sfondo: #f7f6f3;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Segoe UI", system-ui, sans-serif; color: var(--testo);
+         background: var(--sfondo); line-height: 1.45; }
+  header { padding: 24px 32px 6px; max-width: 1100px; margin: 0 auto; }
+  h1 { font-size: 26px; margin: 0 0 6px; }
+  header p { margin: 4px 0; color: var(--tenue); max-width: 820px; }
+
+  .barra { position: sticky; top: 0; z-index: 5; background: var(--sfondo);
+           border-bottom: 1px solid var(--linea); will-change: transform; }
+  .barra-interno { max-width: 1100px; margin: 0 auto; padding: 10px 32px;
+                   display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: center; }
+  .gruppo { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .gruppo > span { font-size: 12px; color: var(--tenue); text-transform: uppercase;
+                   letter-spacing: .05em; margin-right: 2px; }
+  button { font: inherit; cursor: pointer; }
+  button.filtro { font-size: 13px; padding: 4px 10px; border-radius: 999px;
+                  border: 1.5px solid var(--c, #888); background: var(--bg, #fff); color: var(--c, #333); }
+  button.filtro[aria-pressed="false"] { opacity: .35; }
+  button.azione { font-size: 13px; padding: 4px 10px; border-radius: 6px;
+                  border: 1px solid var(--linea); background: #fff; }
+  input#cerca { font: inherit; font-size: 14px; padding: 5px 10px; border-radius: 6px;
+                border: 1px solid var(--linea); width: 240px; }
+  #esito { font-size: 13px; color: var(--tenue); }
+
+  main { max-width: 1100px; margin: 0 auto; padding: 16px 32px 60px; }
+  .conteggi { display: flex; flex-wrap: wrap; gap: 10px; margin: 4px 0 14px; }
+  .conteggio { background: #fff; border: 1px solid var(--linea); border-radius: 8px;
+               padding: 8px 14px; font-size: 13px; color: var(--tenue); }
+  .conteggio b { display: block; font-size: 20px; color: var(--c); }
+  nav#indice { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 16px; }
+  nav#indice a { font-size: 13px; padding: 4px 10px; border-radius: 6px; background: #fff;
+                 border: 1px solid var(--linea); color: var(--testo); text-decoration: none; }
+  nav#indice a:hover { border-color: #888; }
+
+  ul.albero, ul.albero ul { list-style: none; margin: 0; padding: 0; }
+  ul.albero ul { margin-left: 22px; padding-left: 20px; border-left: 2px solid var(--linea); }
+  ul.albero li { position: relative; margin: 10px 0; }
+  ul.albero ul > li::before { content: ""; position: absolute; left: -20px; top: 22px;
+                              width: 18px; border-top: 2px solid var(--linea); }
+  li.chiuso > ul { display: none; }
+
+  .nodo { background: #fff; border: 2px solid var(--c); border-left-width: 8px;
+          border-radius: 8px; padding: 10px 14px; max-width: 760px; scroll-margin-top: 70px;
+          content-visibility: auto; contain-intrinsic-size: auto 150px; }
+  /* niente bordi tratteggiati: con gli angoli arrotondati rallentano lo scorrimento */
+  .nodo.altri { border-top-color: var(--linea); border-right-color: var(--linea);
+                border-bottom-color: var(--linea); background: #fbfbf8; }
+  .nodo.radice { border-color: #222; background: #222; color: #fff; }
+  .nodo.radice .perche { color: #ddd; }
+  .nodo.evidenza { box-shadow: 0 0 0 3px #f2c94c; }
+  .riga { display: flex; flex-wrap: wrap; gap: 6px 8px; align-items: center; }
+  .titolo { font-weight: 600; font-size: 15.5px; flex: 1 1 320px; }
+  .morta > .riga .titolo { text-decoration: line-through; text-decoration-color: var(--morta);
+                           text-decoration-thickness: 1.5px; }
+  .pillola { font-size: 11.5px; font-weight: 600; padding: 2px 8px; border-radius: 999px;
+             background: var(--bg); color: var(--c); white-space: nowrap; }
+  .origine { font-size: 11px; font-weight: 700; letter-spacing: .04em; padding: 2px 7px;
+             border-radius: 4px; white-space: nowrap; }
+  .origine.noi { background: #222; color: #fff; }
+  .origine.altri { background: #fff; color: #444; border: 1px solid #999; }
+  button.apri { border: 1px solid var(--linea); background: #fff; border-radius: 6px;
+                font-size: 12.5px; padding: 2px 8px; color: var(--tenue); white-space: nowrap; }
+  .radice button.apri { background: #444; color: #fff; border-color: #666; }
+  .riassunto { display: inline-flex; gap: 4px; margin-left: 2px; }
+  .riassunto i { font-style: normal; font-size: 11px; font-weight: 700; padding: 1px 6px;
+                 border-radius: 999px; background: var(--bg); color: var(--c); }
+  .perche { margin: 6px 0 0; font-size: 14px; }
+  .prova, .prossimo { margin: 4px 0 0; font-size: 13px; color: var(--tenue); }
+  .prova b, .prossimo b { color: var(--testo); font-weight: 600; }
+  .nascosto { display: none !important; }
+  footer { max-width: 1100px; margin: 0 auto; padding: 0 32px 40px; color: var(--tenue); font-size: 13px; }
+  @media print { .barra { position: static; } button, nav#indice { display: none; } li.chiuso > ul { display: block; } }
+</style>
+</head>
+<body>
+<header>
+  <h1 id="titolo"></h1>
+  <p id="sottotitolo"></p>
+  <p id="aggiornata"></p>
+</header>
+<div class="barra"><div class="barra-interno">
+  <div class="gruppo" id="filtri-stato"><span>Stato</span></div>
+  <div class="gruppo" id="filtri-origine"><span>Di chi</span></div>
+  <div class="gruppo">
+    <input id="cerca" type="search" placeholder="Cerca (es. cassetti, Hirahara)">
+    <span id="esito"></span>
+  </div>
+  <div class="gruppo">
+    <button class="azione" id="apri">Apri tutto</button>
+    <button class="azione" id="chiudi">Chiudi tutto</button>
+  </div>
+</div></div>
+<main>
+  <div class="conteggi" id="conteggi"></div>
+  <nav id="indice"></nav>
+  <ul class="albero" id="albero"></ul>
+</main>
+<footer id="piede"></footer>
+
+<script src="mappa_dati.js"></script>
+<script>
+if (typeof MAPPA === "undefined") {
+  document.getElementById("albero").innerHTML =
+    "<li><b>Non trovo il file mappa_dati.js.</b> Deve stare nella stessa cartella di questa pagina.</li>";
+  throw new Error("mappa_dati.js mancante");
+}
+const STATI = {
+  morta:        { nome: "Strada morta",        c: "--morta" },
+  aperta:       { nome: "Aperta (nessuno l'ha chiusa)", c: "--aperta" },
+  promettente:  { nome: "Promettente (ricerca attiva)", c: "--promettente" },
+  percorribile: { nome: "Percorribile da noi", c: "--percorribile" },
+  fatto:        { nome: "Fatto",               c: "--fatto" },
+  nota:         { nome: "Risultato acquisito", c: "--nota" },
+};
+const ORIGINI = { noi: "Nostra", altri: "Di altri (letteratura)" };
+const attivi = { stato: new Set(Object.keys(STATI)), origine: new Set(Object.keys(ORIGINI)) };
+let testoCercato = "";
+
+function el(tag, classe, testo) {
+  const e = document.createElement(tag);
+  if (classe) e.className = classe;
+  if (testo !== undefined) e.textContent = testo;
+  return e;
+}
+function riga(etichetta, testo, classe) {
+  const p = el("p", classe);
+  p.append(el("b", "", etichetta + " "), document.createTextNode(testo));
+  return p;
+}
+function tutti(n, lista = []) {
+  (n.figli || []).forEach(f => { lista.push(f); tutti(f, lista); });
+  return lista;
+}
+function aggiornaBottone(li) {
+  const b = li.querySelector(":scope > .nodo .apri");
+  if (!b) return;
+  const chiuso = li.classList.contains("chiuso");
+  b.textContent = (chiuso ? "▶ apri " : "▼ chiudi ") + "(" + b.dataset.quanti + ")";
+  b.setAttribute("aria-expanded", String(!chiuso));
+}
+
+let contatore = 0;
+function creaNodo(n, livello) {
+  const li = el("li");
+  const radice = livello === 0;
+  li.dataset.stato = n.stato || "";
+  li.dataset.origine = n.di || "";
+  li.dataset.testo = [n.titolo, n.perche, n.prova, n.prossimo].filter(Boolean).join(" ").toLowerCase();
+  const scheda = el("div", "nodo " + (radice ? "radice" : (n.stato + " " + n.di)));
+  scheda.id = "n" + (contatore++);
+  if (!radice) {
+    scheda.style.setProperty("--c", `var(${STATI[n.stato].c})`);
+    scheda.style.setProperty("--bg", `var(${STATI[n.stato].c}-bg)`);
+  }
+  const r = el("div", "riga");
+  r.append(el("span", "titolo", n.titolo));
+  if (!radice) {
+    r.append(el("span", "origine " + n.di, n.di === "noi" ? "NOI" : "ALTRI"));
+    r.append(el("span", "pillola", STATI[n.stato].nome));
+  }
+  const figli = n.figli || [];
+  if (figli.length) {
+    const discendenti = tutti(n);
+    const b = el("button", "apri");
+    b.dataset.quanti = discendenti.length;
+    b.onclick = () => { li.classList.toggle("chiuso"); aggiornaBottone(li); };
+    r.append(b);
+    const riass = el("span", "riassunto");
+    Object.entries(STATI).forEach(([k, v]) => {
+      const q = discendenti.filter(d => d.stato === k).length;
+      if (!q) return;
+      const i = el("i", "", String(q));
+      i.title = v.nome;
+      i.style.setProperty("--c", `var(${v.c})`);
+      i.style.setProperty("--bg", `var(${v.c}-bg)`);
+      riass.append(i);
+    });
+    r.append(riass);
+  }
+  scheda.append(r);
+  if (n.perche) scheda.append(el("p", "perche", n.perche));
+  if (n.prova) scheda.append(riga("Su cosa si basa:", n.prova, "prova"));
+  if (n.prossimo) scheda.append(riga("Prossimo passo:", n.prossimo, "prossimo"));
+  li.append(scheda);
+  if (figli.length) {
+    const ul = el("ul");
+    figli.forEach(f => ul.append(creaNodo(f, livello + 1)));
+    li.append(ul);
+    if (livello >= 1) li.classList.add("chiuso");   // all'avvio: rami visibili, contenuti chiusi
+    aggiornaBottone(li);
+  }
+  return li;
+}
+
+function applicaFiltri() {
+  let trovati = 0;
+  const visita = li => {
+    let figlioVisibile = false;
+    li.querySelectorAll(":scope > ul > li").forEach(f => { if (visita(f)) figlioVisibile = true; });
+    const passaFiltri = !li.dataset.stato ||
+      (attivi.stato.has(li.dataset.stato) && attivi.origine.has(li.dataset.origine));
+    const passaRicerca = !testoCercato || (li.dataset.stato && li.dataset.testo.includes(testoCercato));
+    const passa = passaFiltri && passaRicerca;
+    const scheda = li.querySelector(":scope > .nodo");
+    scheda.classList.toggle("evidenza", Boolean(testoCercato) && passa && Boolean(li.dataset.stato));
+    if (testoCercato && passa && li.dataset.stato) trovati++;
+    const visibile = (testoCercato ? passa : passaFiltri) || figlioVisibile || !li.dataset.stato;
+    li.classList.toggle("nascosto", !visibile);
+    if (testoCercato && figlioVisibile && li.querySelector(":scope > ul")) {
+      li.classList.remove("chiuso"); aggiornaBottone(li);
+    }
+    return (testoCercato ? passa : passaFiltri) || figlioVisibile;
+  };
+  document.querySelectorAll("#albero > li").forEach(visita);
+  document.getElementById("esito").textContent =
+    testoCercato ? (trovati ? trovati + " strade trovate" : "nessuna strada trovata") : "";
+}
+
+function creaFiltri(contenitore, voci, tipo, stile) {
+  Object.entries(voci).forEach(([chiave, v]) => {
+    const b = el("button", "filtro", typeof v === "string" ? v : v.nome);
+    b.setAttribute("aria-pressed", "true");
+    if (stile) { b.style.setProperty("--c", `var(${v.c})`); b.style.setProperty("--bg", `var(${v.c}-bg)`); }
+    b.onclick = () => {
+      const acceso = b.getAttribute("aria-pressed") === "true";
+      b.setAttribute("aria-pressed", String(!acceso));
+      acceso ? attivi[tipo].delete(chiave) : attivi[tipo].add(chiave);
+      applicaFiltri();
+    };
+    contenitore.append(b);
+  });
+}
+
+document.getElementById("titolo").textContent = MAPPA.titolo;
+document.getElementById("sottotitolo").textContent = MAPPA.sottotitolo +
+  " Ogni ramo si apre e si chiude solo con il suo pulsante; il testo delle schede si può selezionare.";
+document.getElementById("aggiornata").textContent = "Aggiornata al " + MAPPA.aggiornata;
+document.getElementById("piede").textContent = MAPPA.nota;
+const albero = document.getElementById("albero");
+albero.append(creaNodo(MAPPA.radice, 0));
+creaFiltri(document.getElementById("filtri-stato"), STATI, "stato", true);
+creaFiltri(document.getElementById("filtri-origine"), ORIGINI, "origine", false);
+
+// conteggi
+const elenco = tutti(MAPPA.radice);
+const conteggi = document.getElementById("conteggi");
+Object.entries(STATI).forEach(([chiave, v]) => {
+  const dello = elenco.filter(n => n.stato === chiave);
+  const nostre = dello.filter(n => n.di === "noi").length;
+  const c = el("div", "conteggio");
+  c.style.setProperty("--c", `var(${v.c})`);
+  c.append(el("b", "", String(dello.length)),
+           document.createTextNode(`${v.nome} · ${nostre} nostre, ${dello.length - nostre} di altri`));
+  conteggi.append(c);
+});
+
+// indice dei rami principali
+const indice = document.getElementById("indice");
+albero.querySelectorAll(":scope > li > ul > li").forEach(li => {
+  const scheda = li.querySelector(":scope > .nodo");
+  const t = scheda.querySelector(".titolo").textContent;
+  const a = el("a", "", t.length > 42 ? t.slice(0, t.lastIndexOf(" ", 40)) + "…" : t);
+  a.title = t;
+  a.href = "#" + scheda.id;
+  a.onclick = e => {
+    e.preventDefault();
+    if (li.classList.contains("chiuso")) { li.classList.remove("chiuso"); aggiornaBottone(li); }
+    scheda.scrollIntoView({ block: "start" });
+  };
+  indice.append(a);
+});
+
+// ricerca, con un piccolo ritardo per non ricalcolare a ogni tasto
+let attesa;
+document.getElementById("cerca").addEventListener("input", e => {
+  clearTimeout(attesa);
+  attesa = setTimeout(() => { testoCercato = e.target.value.trim().toLowerCase(); applicaFiltri(); }, 200);
+});
+
+const imposta = aperto => albero.querySelectorAll("li").forEach(li => {
+  if (!li.querySelector(":scope > ul")) return;
+  li.classList.toggle("chiuso", !aperto); aggiornaBottone(li);
+});
+document.getElementById("apri").onclick = () => imposta(true);
+document.getElementById("chiudi").onclick = () => {
+  imposta(false);
+  const r = albero.querySelector(":scope > li"); r.classList.remove("chiuso"); aggiornaBottone(r);
+};
+</script>
+</body>
+</html>

@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dove portano le strade: la mappa dei traguardi</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2 8h9M8 4l4 4-4 4' stroke='%231a5fb4' stroke-width='2' fill='none'/%3E%3C/svg%3E">
+<style>
+  :root { --testo:#1c1c1c; --tenue:#5c5c5c; --linea:#cfcfcf; --sfondo:#f7f6f3;
+          --chiusa:#b3261e; --chiusa-bg:#fbeceb; --corso:#1a5fb4; --corso-bg:#e6effb;
+          --aperta:#9a6700; --aperta-bg:#fdf3d8; --promettente:#0b6e4f; --promettente-bg:#e3f4ec;
+          --traguardo:#6a3d9a; --traguardo-bg:#f1e9f8; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family:"Segoe UI", system-ui, sans-serif; color:var(--testo); background:var(--sfondo); line-height:1.4; }
+  header, footer { max-width: 1500px; margin: 0 auto; padding: 22px 28px 6px; }
+  h1 { font-size: 25px; margin: 0 0 6px; }
+  header p { margin: 4px 0; color: var(--tenue); max-width: 980px; font-size: 15px; }
+  .barra { position: sticky; top: 0; z-index: 6; background: var(--sfondo); border-bottom: 1px solid var(--linea); }
+  .barra-interno { max-width: 1500px; margin: 0 auto; padding: 9px 28px; display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; }
+  .barra span.et { font-size: 12px; color: var(--tenue); text-transform: uppercase; letter-spacing: .05em; }
+  button { font: inherit; font-size: 13px; padding: 4px 10px; border-radius: 999px; cursor: pointer;
+           border: 1.5px solid var(--c); background: var(--bg); color: var(--c); }
+  button[aria-pressed="false"] { opacity: .32; }
+  main { max-width: 1500px; margin: 0 auto; padding: 14px 28px 50px; overflow-x: auto; }
+  .telaio { position: relative; min-width: 1380px; }
+  svg.archi { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  .griglia { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0 26px; position: relative; z-index: 1; }
+  .intestazione { font-size: 12.5px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase;
+                  color: var(--tenue); padding: 0 0 8px; border-bottom: 2px solid var(--linea); margin-bottom: 12px; }
+  .colonna { display: flex; flex-direction: column; gap: 14px; }
+  .nodo { background:#fff; border:2px solid var(--c); border-left-width: 7px; border-radius: 9px;
+          padding: 9px 12px; cursor: pointer; }
+  .nodo h3 { margin: 0; font-size: 14.5px; }
+  .nodo p { margin: 5px 0 0; font-size: 12.8px; color: #333; }
+  .nodo .pillola { display:inline-block; font-size: 10.5px; font-weight: 700; padding: 1px 7px; border-radius: 999px;
+                   background: var(--bg); color: var(--c); margin-bottom: 4px; }
+  .nodo.traguardo { border-width: 3px; border-left-width: 10px; background: var(--bg); }
+  .nodo.spento { opacity: .25; }
+  .nodo.acceso { box-shadow: 0 0 0 3px #f2c94c; }
+  footer { color: var(--tenue); font-size: 13px; padding-bottom: 40px; }
+  footer b { color: var(--testo); }
+  @media print { .barra { position: static; } button { display: none; } }
+</style>
+</head>
+<body>
+<header>
+  <h1 id="titolo"></h1>
+  <p id="sottotitolo"></p>
+  <p id="aggiornata"></p>
+</header>
+<div class="barra"><div class="barra-interno">
+  <span class="et">Stato</span><span id="filtri"></span>
+  <button id="azzera" style="--c:#555;--bg:#fff">Mostra tutto</button>
+  <span class="et" id="nota">Clicca una scheda per vedere solo le strade collegate</span>
+</div></div>
+<main><div class="telaio">
+  <svg class="archi" id="archi"></svg>
+  <div class="griglia" id="griglia"></div>
+</div></main>
+<footer id="piede"></footer>
+
+<script src="traguardi_dati.js"></script>
+<script>
+if (typeof TRAGUARDI === "undefined") {
+  document.getElementById("griglia").textContent = "Non trovo traguardi_dati.js: deve stare nella stessa cartella.";
+  throw new Error("dati mancanti");
+}
+const STATI = {
+  chiusa:      { nome: "Strada chiusa",            c: "--chiusa" },
+  corso:       { nome: "La stiamo percorrendo",    c: "--corso" },
+  aperta:      { nome: "Aperta (nessuno l'ha chiusa)", c: "--aperta" },
+  promettente: { nome: "Promettente (ricerca attiva)", c: "--promettente" },
+  traguardo:   { nome: "Traguardo",                c: "--traguardo" },
+};
+const attivi = new Set(Object.keys(STATI));
+let selezionato = null;
+
+const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x !== undefined) e.textContent = x; return e; };
+const perId = Object.fromEntries(TRAGUARDI.nodi.map(n => [n.id, n]));
+const archi = [];
+TRAGUARDI.nodi.forEach(n => (n.a || []).forEach(b => { if (perId[b]) archi.push([n.id, b]); }));
+(TRAGUARDI.extra || []).forEach(([a, b]) => { if (perId[a] && perId[b]) archi.push([a, b]); });
+
+// disegno delle colonne
+const griglia = document.getElementById("griglia");
+TRAGUARDI.colonne.forEach((nome, i) => {
+  const col = el("div", "colonna");
+  col.append(el("div", "intestazione", nome));
+  TRAGUARDI.nodi.filter(n => n.col === i).forEach(n => {
+    const d = el("div", "nodo" + (n.stato === "traguardo" ? " traguardo" : ""));
+    d.id = "n-" + n.id;
+    d.style.setProperty("--c", `var(${STATI[n.stato].c})`);
+    d.style.setProperty("--bg", `var(${STATI[n.stato].c}-bg)`);
+    d.append(el("span", "pillola", STATI[n.stato].nome), el("h3", "", n.titolo), el("p", "", n.testo));
+    d.onclick = () => { selezionato = (selezionato === n.id) ? null : n.id; aggiorna(); };
+    col.append(d);
+  });
+  griglia.append(col);
+});
+document.getElementById("titolo").textContent = TRAGUARDI.titolo;
+document.getElementById("sottotitolo").textContent = TRAGUARDI.sottotitolo;
+document.getElementById("aggiornata").textContent = "Aggiornata al " + TRAGUARDI.aggiornata;
+
+// filtri
+const filtri = document.getElementById("filtri");
+Object.entries(STATI).forEach(([k, v]) => {
+  const b = el("button", "", v.nome);
+  b.setAttribute("aria-pressed", "true");
+  b.style.setProperty("--c", `var(${v.c})`);
+  b.style.setProperty("--bg", `var(${v.c}-bg)`);
+  b.onclick = () => {
+    const on = b.getAttribute("aria-pressed") === "true";
+    b.setAttribute("aria-pressed", String(!on));
+    on ? attivi.delete(k) : attivi.add(k);
+    aggiorna();
+  };
+  filtri.append(b);
+});
+document.getElementById("azzera").onclick = () => {
+  selezionato = null;
+  attivi.clear(); Object.keys(STATI).forEach(k => attivi.add(k));
+  filtri.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", "true"));
+  aggiorna();
+};
+
+// insieme dei nodi collegati a quello selezionato, avanti e indietro
+function collegati(id) {
+  const dentro = new Set([id]);
+  let cambiato = true;
+  while (cambiato) {
+    cambiato = false;
+    archi.forEach(([a, b]) => {
+      if (dentro.has(a) && !dentro.has(b)) { dentro.add(b); cambiato = true; }
+      if (dentro.has(b) && !dentro.has(a)) { dentro.add(a); cambiato = true; }
+    });
+  }
+  return dentro;
+}
+
+function visibile(n) {
+  if (!attivi.has(n.stato)) return false;
+  if (selezionato && !collegati(selezionato).has(n.id)) return false;
+  return true;
+}
+
+const svg = document.getElementById("archi");
+function aggiorna() {
+  TRAGUARDI.nodi.forEach(n => {
+    const d = document.getElementById("n-" + n.id);
+    d.classList.toggle("spento", !visibile(n));
+    d.classList.toggle("acceso", selezionato === n.id);
+  });
+  disegnaArchi();
+}
+
+function disegnaArchi() {
+  const base = document.querySelector(".telaio").getBoundingClientRect();
+  svg.setAttribute("viewBox", `0 0 ${base.width} ${base.height}`);
+  svg.innerHTML = `<defs><marker id="p" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto">
+      <polygon points="0 0, 9 3.5, 0 7" fill="#8a8a8a"/></marker></defs>`;
+  archi.forEach(([a, b]) => {
+    const na = perId[a], nb = perId[b];
+    const acceso = visibile(na) && visibile(nb);
+    const ra = document.getElementById("n-" + a).getBoundingClientRect();
+    const rb = document.getElementById("n-" + b).getBoundingClientRect();
+    const x1 = ra.right - base.left, y1 = ra.top + ra.height / 2 - base.top;
+    const x2 = rb.left - base.left - 9, y2 = rb.top + rb.height / 2 - base.top;
+    const dx = Math.max(26, (x2 - x1) / 2);
+    const p = document.createElementNS("http://www.w3.org/2000/svg", "path");
+    p.setAttribute("d", `M ${x1} ${y1} C ${x1 + dx} ${y1}, ${x2 - dx} ${y2}, ${x2} ${y2}`);
+    p.setAttribute("fill", "none");
+    p.setAttribute("stroke", acceso ? (selezionato ? "#444" : "#8a8a8a") : "#dcdcdc");
+    p.setAttribute("stroke-width", acceso && selezionato ? 2.2 : 1.4);
+    p.setAttribute("marker-end", "url(#p)");
+    svg.append(p);
+  });
+}
+
+const conta = s => TRAGUARDI.nodi.filter(n => n.stato === s).length;
+document.getElementById("piede").innerHTML =
+  `<b>${conta("chiusa")}</b> strade chiuse · <b>${conta("corso")}</b> in corso · ` +
+  `<b>${conta("aperta")}</b> aperte · <b>${conta("promettente")}</b> promettenti (ricerca attiva altrui) · ` +
+  `<b>${conta("traguardo")}</b> traguardi. ` +
+  `Una freccia significa "se questa strada arrivasse in fondo, porterebbe lì". ` +
+  `La mappa completa di tutte le strade, con i dettagli, è in mappa_ricerca.html.`;
+
+addEventListener("resize", disegnaArchi);
+requestAnimationFrame(aggiorna);
+</script>
+</body>
+</html>

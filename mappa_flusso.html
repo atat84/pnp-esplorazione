@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La corsa verso i traguardi</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M1 11h14M1 7h9M1 3h5' stroke='%230b6e4f' stroke-width='2'/%3E%3C/svg%3E">
+<style>
+  :root { --testo:#1c1c1c; --tenue:#5b5b5b; --linea:#d6d6d6; --sfondo:#f7f6f3; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family:"Segoe UI", system-ui, sans-serif; color:var(--testo); background:var(--sfondo); line-height:1.4; }
+  header, footer { max-width: 1640px; margin: 0 auto; padding: 22px 26px 4px; }
+  h1 { font-size: 25px; margin: 0 0 6px; }
+  header p { margin: 4px 0; color: var(--tenue); font-size: 15px; max-width: 1000px; }
+  .barra { position: sticky; top: 0; z-index: 9; background: var(--sfondo); border-bottom: 1px solid var(--linea); }
+  .barra-interno { max-width: 1640px; margin: 0 auto; padding: 9px 26px; display:flex; flex-wrap:wrap; gap: 8px 18px; align-items:center; font-size: 13px; }
+  .barra .et { font-size: 11.5px; color: var(--tenue); text-transform: uppercase; letter-spacing: .05em; }
+  button { font: inherit; font-size: 12.5px; padding: 3px 10px; border-radius: 999px; cursor: pointer;
+           border: 1.5px solid #888; background:#fff; color:#333; }
+  button[aria-pressed="false"] { opacity: .3; }
+  .legenda { display:flex; gap: 12px; flex-wrap: wrap; align-items:center; color: var(--tenue); }
+  .legenda i { font-style: normal; display:inline-flex; align-items:center; gap:4px; }
+  main { max-width: 1640px; margin: 0 auto; padding: 10px 26px 40px; overflow-x: auto; }
+  svg { display:block; min-width: 1560px; }
+  .fase-sfondo:nth-child(even) { fill: #efeeea; }
+  .fase-sfondo { fill: #f3f2ee; }
+  .fase-nome { font-size: 12.5px; font-weight: 700; fill: #3a3a3a; letter-spacing: .04em; text-transform: uppercase; }
+  .fase-nota { font-size: 11px; fill: var(--tenue); }
+  .corsia-nome { font-size: 13px; font-weight: 700; }
+  .corsia-sfondo { fill: #fff; opacity: .55; }
+  .titolo-strada { font-size: 12.6px; font-weight: 600; fill: #1c1c1c; }
+  .quando { font-size: 10.5px; fill: #6a6a6a; }
+  .scheda { position: fixed; right: 0; top: 0; bottom: 0; width: 460px; max-width: 94vw; background:#fff;
+            border-left: 9px solid #888; padding: 20px 24px 40px; box-shadow: -8px 0 28px rgba(0,0,0,.16);
+            display:none; z-index: 30; overflow-y: auto; }
+  .scheda h3 { margin: 2px 0 2px; font-size: 19px; line-height: 1.25; }
+  .scheda p { margin: 6px 0 0; font-size: 13.8px; }
+  .scheda .meta { font-size: 11.5px; color: var(--tenue); text-transform: uppercase; letter-spacing: .04em; }
+  .scheda h4 { margin: 18px 0 2px; font-size: 12.5px; text-transform: uppercase; letter-spacing: .05em; color: var(--tenue);
+               border-top: 1px solid var(--linea); padding-top: 10px; }
+  .scheda ul { margin: 6px 0 0; padding-left: 20px; font-size: 13.6px; }
+  .scheda li { margin: 4px 0; }
+  .scheda .riga-alto { display:flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+  .scheda .chiudi { border:none; background:#eee; border-radius: 6px; font-size: 16px; line-height: 1; padding: 4px 9px; }
+  .scheda .stelle { color: #b45309; letter-spacing: 2px; font-size: 15px; }
+  .scheda .porta { display:inline-block; background:#111; color:#fff; border-radius: 999px; padding: 3px 11px;
+                   font-size: 12px; margin-top: 8px; }
+  .scheda .niente { font-size: 13.4px; color: var(--tenue); font-style: italic; margin-top: 14px; }
+  g.strada { cursor: pointer; }
+  g.strada.spenta { opacity: .18; }
+  footer { color: var(--tenue); font-size: 13px; padding-bottom: 36px; }
+  footer b { color: var(--testo); }
+</style>
+</head>
+<body>
+<header>
+  <h1 id="titolo"></h1>
+  <p id="sottotitolo"></p>
+  <p id="aggiornata"></p>
+</header>
+<div class="barra"><div class="barra-interno">
+  <span class="et">Mostra</span>
+  <span id="filtri"></span>
+  <span class="legenda" id="legenda"></span>
+</div></div>
+<main><svg id="tela"></svg></main>
+<div class="scheda" id="scheda"></div>
+<footer id="piede"></footer>
+
+<script src="flusso_dati.js"></script>
+<script>
+if (typeof FLUSSO === "undefined") {
+  document.body.insertAdjacentHTML("beforeend", "<p style='padding:26px'>Non trovo flusso_dati.js: deve stare nella stessa cartella.</p>");
+  throw new Error("dati mancanti");
+}
+const STATI = {
+  morta:       { nome: "si è chiusa",        tratto: "#b3261e" },
+  viva:        { nome: "la percorriamo",     tratto: "#1a5fb4" },
+  corso:       { nome: "in corso adesso",    tratto: "#1a5fb4" },
+  aperta:      { nome: "aperta, nessuno l'ha chiusa", tratto: "#9a6700" },
+  promettente: { nome: "ricerca attiva di altri",     tratto: "#0b6e4f" },
+  nota:        { nome: "risultato acquisito",         tratto: "#6a3d9a" },
+  traguardo:   { nome: "traguardo",          tratto: "#8a6d1f" },
+};
+const attivi = { stato: new Set(Object.keys(STATI)), chi: new Set(["noi", "altri"]) };
+let scelta = null, soloMisteri = false;
+
+const NS = "http://www.w3.org/2000/svg";
+const mk = (t, attr = {}, testo) => {
+  const e = document.createElementNS(NS, t);
+  for (const k in attr) e.setAttribute(k, attr[k]);
+  if (testo !== undefined) e.textContent = testo;
+  return e;
+};
+
+const perId = Object.fromEntries(FLUSSO.strade.map(s => [s.id, s]));
+const risolvi = id => FLUSSO.alias && FLUSSO.alias[id] ? FLUSSO.alias[id] : id;
+
+// --- geometria -------------------------------------------------------------
+const LARG_FASE = 196, ALT_RIGA = 62, MARG_SX = 164, MARG_SU = 62, PAD_CORSIA = 16;
+const NODO_W = 168, NODO_H = 40;
+// le strade vive si fermano prima della colonna dei traguardi, che e' riservata ai traguardi
+const ULTIMA_VIVA = FLUSSO.fasi.length - 2;
+
+// posizione verticale: ogni flusso ha le sue righe; dentro un flusso le strade
+// che si sovrappongono nel tempo vanno su righe diverse.
+const righe = [];           // {flusso, y}
+const posizione = {};       // id -> {x, y}
+let y = MARG_SU;
+const corsie = [];
+FLUSSO.flussi.forEach(f => {
+  const sue = FLUSSO.strade.filter(s => s.flusso === f.id);
+  const piani = [];         // ogni piano e' una riga: lista di [nasce, fine]
+  sue.forEach(s => {
+    const fine = (s.muore === null || s.muore === undefined)
+      ? (s.stato === "traguardo" ? FLUSSO.fasi.length - 1 : ULTIMA_VIVA) : s.muore;
+    let p = piani.findIndex(riga => riga.every(([a, b]) => fine < a || s.nasce > b));
+    if (p === -1) { piani.push([]); p = piani.length - 1; }
+    piani[p].push([s.nasce, fine]);
+    posizione[s.id] = { riga: p, nasce: s.nasce, fine };
+  });
+  const altezza = Math.max(1, piani.length) * ALT_RIGA + PAD_CORSIA;
+  corsie.push({ f, y, altezza, piani: Math.max(1, piani.length) });
+  sue.forEach(s => { posizione[s.id].y = y + PAD_CORSIA / 2 + posizione[s.id].riga * ALT_RIGA; });
+  y += altezza;
+});
+const ALT = y + 30, LARG = MARG_SX + FLUSSO.fasi.length * LARG_FASE + 20;
+const xDi = fase => MARG_SX + fase * LARG_FASE + 10;
+
+const tela = document.getElementById("tela");
+tela.setAttribute("viewBox", `0 0 ${LARG} ${ALT}`);
+tela.setAttribute("width", LARG);
+tela.setAttribute("height", ALT);
+
+tela.append(mk("defs", {}));
+tela.querySelector("defs").innerHTML =
+  Object.entries(STATI).map(([k, v]) =>
+    `<marker id="punta-${k}" markerWidth="8" markerHeight="7" refX="7.5" refY="3.5" orient="auto">
+       <polygon points="0 0, 8 3.5, 0 7" fill="${v.tratto}"/></marker>`).join("") + `
+  <marker id="arrivo" markerWidth="11" markerHeight="9" refX="10" refY="4.5" orient="auto">
+    <polygon points="0 0, 11 4.5, 0 9" fill="#111"/></marker>`;
+
+// bande delle fasi
+FLUSSO.fasi.forEach((f, i) => {
+  tela.append(mk("rect", { class: "fase-sfondo", x: MARG_SX + i * LARG_FASE, y: 30,
+                           width: LARG_FASE, height: ALT - 40, fill: i % 2 ? "#efeeea" : "#f3f2ee" }));
+  tela.append(mk("text", { class: "fase-nome", x: MARG_SX + i * LARG_FASE + 10, y: 20 }, (i + 1) + ". " + f.nome));
+  tela.append(mk("text", { class: "fase-nota", x: MARG_SX + i * LARG_FASE + 10, y: 34 }, f.nota));
+});
+// corsie
+corsie.forEach(c => {
+  tela.append(mk("rect", { class: "corsia-sfondo", x: MARG_SX, y: c.y, width: LARG - MARG_SX - 20, height: c.altezza - 6, rx: 6 }));
+  tela.append(mk("line", { x1: 0, x2: LARG, y1: c.y, y2: c.y, stroke: "#dedede", "stroke-width": 1 }));
+  const t = mk("text", { class: "corsia-nome", x: 14, y: c.y + 22, fill: c.f.colore });
+  c.f.nome.split(" ").reduce((riga, parola) => {
+    if ((riga + " " + parola).length > 20) { t.append(mk("tspan", { x: 14, dy: 15 }, parola)); return parola; }
+    const ts = t.lastChild && t.lastChild.tagName === "tspan" ? t.lastChild : null;
+    if (ts) { ts.textContent += " " + parola; return riga + " " + parola; }
+    t.append(mk("tspan", { x: 14, dy: 0 }, parola)); return parola;
+  }, "");
+  tela.append(t);
+});
+
+// --- geometria delle schede ------------------------------------------------
+function larghezza(id) {
+  const p = posizione[id];
+  const fasi = p.fine - p.nasce + 1;
+  return Math.min(NODO_W + (fasi - 1) * LARG_FASE, LARG_FASE * fasi - 22);
+}
+const geom = {};
+FLUSSO.strade.forEach(s => {
+  const p = posizione[s.id];
+  geom[s.id] = { x: xDi(p.nasce), y: p.y, w: larghezza(s.id),
+                 h: s.stato === "traguardo" ? NODO_H + 14 : NODO_H };
+  geom[s.id].cy = geom[s.id].y + geom[s.id].h / 2;
+  geom[s.id].x2 = geom[s.id].x + geom[s.id].w;
+});
+
+// --- archi tra strade ------------------------------------------------------
+// Una freccia parte dal punto della barra madre corrispondente alla nascita
+// della figlia (non dalla fine della barra: altrimenti tornerebbe indietro) e
+// arriva sul bordo sinistro della figlia. Percorso a gomito, piu' leggibile
+// di una curva lunga, e mai oltre la scheda di arrivo.
+const gArchi = mk("g", { id: "archi" });
+tela.append(gArchi);
+const archi = [];
+FLUSSO.strade.forEach(s => (s.genera || []).forEach(g => {
+  const b = risolvi(g);
+  if (perId[b] && b !== s.id) archi.push([s.id, b]);
+}));
+const entranti = {};
+archi.forEach(([, b]) => { entranti[b] = (entranti[b] || 0) + 1; });
+const contati = {};
+archi.forEach(([a, b]) => {
+  const ga = geom[a], gb = geom[b];
+  const col = STATI[perId[a].stato].tratto;
+  // punto di partenza sulla barra madre
+  const xp = Math.max(ga.x + 14, Math.min(ga.x2 - 6, gb.x - 16));
+  const sotto = gb.cy >= ga.cy;
+  const ys = sotto ? ga.y + ga.h : ga.y;            // esce dal bordo basso o alto
+  // le frecce che entrano nella stessa scheda si distribuiscono sul bordo
+  contati[b] = (contati[b] || 0);
+  const n = entranti[b], k = contati[b]++;
+  const ye = gb.y + gb.h * (n === 1 ? 0.5 : 0.28 + 0.44 * k / Math.max(1, n - 1));
+  const xe = gb.x - 7;
+  const r = 7;                                       // raggio dei gomiti
+  let d;
+  if (Math.abs(ye - ys) < 3) {
+    d = `M ${xp} ${ys} L ${xe} ${ye}`;
+  } else if (xe - xp < 2 * r + 4) {
+    // la figlia nasce quasi sopra la madre: si scende e si rientra da sinistra
+    const xm = Math.min(xp, xe) - 18;
+    d = `M ${xp} ${ys} L ${xm + r} ${ys} Q ${xm} ${ys} ${xm} ${ys + (sotto ? r : -r)}`
+      + ` L ${xm} ${ye + (sotto ? -r : r)} Q ${xm} ${ye} ${xm + r} ${ye} L ${xe} ${ye}`;
+  } else {
+    // il tratto verticale scorre nel corridoio tra due colonne, cosi' non
+    // attraversa le schede
+    const corridoi = FLUSSO.fasi.map((_, i) => MARG_SX + i * LARG_FASE + 3)
+      .filter(x => x > xp + r + 2 && x < xe - r - 2);
+    const voluto = xp + Math.max(r + 2, Math.min(26, (xe - xp) / 2));
+    const xm = corridoi.length
+      ? corridoi.reduce((best, x) => Math.abs(x - voluto) < Math.abs(best - voluto) ? x : best)
+      : voluto;
+    d = `M ${xp} ${ys} L ${xm - r} ${ys}`
+      + ` Q ${xm} ${ys} ${xm} ${ys + (sotto ? r : -r)}`
+      + ` L ${xm} ${ye + (sotto ? -r : r)}`
+      + ` Q ${xm} ${ye} ${xm + r} ${ye} L ${xe} ${ye}`;
+  }
+  gArchi.append(mk("circle", { cx: xp, cy: ys, r: 2.6, fill: col,
+                               class: "pallino", "data-a": a, "data-b": b }));
+  gArchi.append(mk("path", { d, fill: "none", stroke: col, "stroke-width": 1.6,
+                             "stroke-linejoin": "round", "marker-end": `url(#punta-${perId[a].stato})`,
+                             class: "arco", "data-a": a, "data-b": b }));
+});
+
+// --- strade ----------------------------------------------------------------
+FLUSSO.strade.forEach(s => {
+  const p = posizione[s.id];
+  const col = STATI[s.stato].tratto;
+  const g = mk("g", { class: "strada", id: "s-" + s.id });
+  const w = larghezza(s.id);
+  const vivo = s.muore === null || s.muore === undefined;
+  const alt = geom[s.id].h;
+  g.append(mk("rect", { x: xDi(p.nasce), y: p.y, width: w, height: alt, rx: 7,
+                        fill: s.stato === "traguardo" ? "#fdf6e3" : "#fff",
+                        stroke: s.stato === "traguardo" ? "#8a6d1f" : col,
+                        "stroke-width": s.stato === "traguardo" ? 3.5 : 2,
+                        "stroke-dasharray": s.chi === "altri" ? "6 3" : "" }));
+  const t = mk("text", { class: "titolo-strada", x: xDi(p.nasce) + 9, y: p.y + 17,
+                         fill: "#1c1c1c" });
+  if (s.stato === "traguardo") t.setAttribute("font-weight", "700");
+  let riga = "";
+  s.titolo.split(" ").forEach(parola => {
+    const prova = riga ? riga + " " + parola : parola;
+    if (prova.length * 6.3 > Math.min(w, LARG_FASE * 1.6) - 18 && riga) { t.append(mk("tspan", { x: xDi(p.nasce) + 9, dy: t.childElementCount ? 13 : 0 }, riga)); riga = parola; }
+    else riga = prova;
+  });
+  t.append(mk("tspan", { x: xDi(p.nasce) + 9, dy: t.childElementCount ? 13 : 0 }, riga));
+  g.append(t);
+  g.append(mk("text", { class: "quando", x: xDi(p.nasce) + w - 7, y: p.y + alt - 5,
+                        "text-anchor": "end", fill: s.stato === "traguardo" ? "#8a6d1f" : "#6a6a6a" },
+                        s.quando + (s.chi === "altri" ? " · altri" : "")));
+  // terminatore: croce se morta, nulla se traguardo
+  if (vivo && s.stato !== "traguardo") {
+    const cx = xDi(p.nasce) + w + 4, cy = p.y + alt / 2;
+    g.append(mk("path", { d: `M ${cx} ${cy - 6} L ${cx + 9} ${cy} L ${cx} ${cy + 6} Z`,
+                          fill: "none", stroke: col, "stroke-width": 2 }));
+  }
+  if (!vivo && s.stato !== "traguardo") {
+    const cx = xDi(p.nasce) + w + 11, cy = p.y + alt / 2;
+    g.append(mk("line", { x1: cx - 5, y1: cy - 5, x2: cx + 5, y2: cy + 5, stroke: "#b3261e", "stroke-width": 2.4 }));
+    g.append(mk("line", { x1: cx - 5, y1: cy + 5, x2: cx + 5, y2: cy - 5, stroke: "#b3261e", "stroke-width": 2.4 }));
+  }
+  if (s.scheda) {
+    const bx = xDi(p.nasce) + w - 15, by = p.y + 13;
+    g.append(mk("circle", { cx: bx, cy: by, r: 8.5, fill: "#b45309" }));
+    g.append(mk("text", { x: bx, y: by + 4.5, "text-anchor": "middle", "font-size": "12.5",
+                          "font-weight": "700", fill: "#fff" }, "?"));
+  }
+  g.onmouseenter = () => evidenzia(s.id);
+  g.onmouseleave = () => evidenzia(null);
+  g.onclick = () => { scelta = (scelta === s.id) ? null : s.id; aggiorna(); mostra(s); };
+  tela.append(g);
+});
+
+// --- filtri e messa a fuoco ------------------------------------------------
+const filtri = document.getElementById("filtri");
+[["noi", "nostre"], ["altri", "della letteratura"]].forEach(([k, nome]) => {
+  const b = document.createElement("button");
+  b.textContent = nome;
+  b.setAttribute("aria-pressed", "true");
+  b.onclick = () => {
+    const on = b.getAttribute("aria-pressed") === "true";
+    b.setAttribute("aria-pressed", String(!on));
+    on ? attivi.chi.delete(k) : attivi.chi.add(k);
+    aggiorna();
+  };
+  filtri.append(b);
+});
+Object.entries(STATI).forEach(([k, v]) => {
+  const b = document.createElement("button");
+  b.textContent = v.nome;
+  b.style.borderColor = v.tratto;
+  b.style.color = v.tratto;
+  b.setAttribute("aria-pressed", "true");
+  b.onclick = () => {
+    const on = b.getAttribute("aria-pressed") === "true";
+    b.setAttribute("aria-pressed", String(!on));
+    on ? attivi.stato.delete(k) : attivi.stato.add(k);
+    aggiorna();
+  };
+  filtri.append(b);
+});
+{
+  const b = document.createElement("button");
+  b.textContent = "solo i misteri da risolvere";
+  b.style.borderColor = "#b45309"; b.style.color = "#b45309";
+  b.setAttribute("aria-pressed", "false");
+  b.onclick = () => {
+    soloMisteri = !soloMisteri;
+    b.setAttribute("aria-pressed", String(soloMisteri));
+    b.style.opacity = soloMisteri ? 1 : "";
+    aggiorna();
+  };
+  b.style.opacity = .55;
+  filtri.append(b);
+}
+document.getElementById("legenda").innerHTML =
+  "<i>bordo pieno: nostro</i><i>bordo tratteggiato: di altri</i><i>✕ la strada si chiude qui</i>" +
+  "<i><b style='color:#b45309'>?</b> ha una scheda: clicca per aprirla</i>";
+
+function evidenzia(id) {
+  document.querySelectorAll(".arco, .pallino").forEach(p => {
+    const suo = id && (p.dataset.a === id || p.dataset.b === id);
+    p.setAttribute("stroke-width", p.classList.contains("arco") ? (suo ? 3.2 : 1.6) : 1);
+    if (id) p.setAttribute("opacity", suo ? 1 : .13);
+    else p.removeAttribute("opacity");
+  });
+  if (!id) aggiorna();
+}
+function catena(id) {
+  const dentro = new Set([id]);
+  let cambia = true;
+  while (cambia) {
+    cambia = false;
+    archi.forEach(([a, b]) => {
+      if (dentro.has(a) && !dentro.has(b)) { dentro.add(b); cambia = true; }
+      if (dentro.has(b) && !dentro.has(a)) { dentro.add(a); cambia = true; }
+    });
+  }
+  return dentro;
+}
+function acceso(s) {
+  if (soloMisteri && !s.scheda) return false;
+  if (!attivi.stato.has(s.stato) || !attivi.chi.has(s.chi)) return false;
+  if (scelta && !catena(scelta).has(s.id)) return false;
+  return true;
+}
+function aggiorna() {
+  FLUSSO.strade.forEach(s => document.getElementById("s-" + s.id).classList.toggle("spenta", !acceso(s)));
+  document.querySelectorAll(".arco").forEach(p => {
+    const on = acceso(perId[p.dataset.a]) && acceso(perId[p.dataset.b]);
+    p.setAttribute("opacity", on ? 1 : .12);
+    p.setAttribute("stroke-width", on && scelta ? 2.4 : 1.5);
+  });
+}
+function elenco(voci) {
+  return "<ul>" + voci.map(v => "<li>" + v + "</li>").join("") + "</ul>";
+}
+function mostra(s) {
+  const d = document.getElementById("scheda");
+  if (!scelta) { d.style.display = "none"; return; }
+  d.style.display = "block";
+  d.scrollTop = 0;
+  d.style.borderLeftColor = STATI[s.stato].tratto;
+  const k = s.scheda;
+  let html = `<div class="riga-alto"><div>
+      <div class="meta">${s.quando} · ${s.chi === "noi" ? "nostra" : "letteratura"} · ${STATI[s.stato].nome}</div>
+      <h3>${s.titolo}</h3></div>
+      <button class="chiudi" title="chiudi">&times;</button></div>
+    <p>${s.testo}</p>`;
+  if (k) {
+    html += `<p class="stelle" title="quanto è dura">${"\u2605".repeat(k.difficolta)}${"\u2606".repeat(5 - k.difficolta)}</p>
+      <span class="porta">se si risolve, porta a: ${k.porta}</span>
+      <h4>Il problema</h4><p>${k.problema}</p>
+      <h4>A che punto siamo</h4><p>${k.stato}</p>
+      <h4>Che cosa è già stato provato, senza riuscirci</h4>${elenco(k.provato)}
+      <h4>Che cosa servirebbe</h4>${elenco(k.serve)}
+      <h4>Da dove partire</h4>${elenco(k.partire)}
+      <h4>Che cosa serve sapere prima</h4><p>${k.prerequisiti}</p>
+      <h4>Chi ci lavora</h4><p>${k.chi}</p>`;
+  } else {
+    html += `<p class="niente">Questa strada non ha una scheda: o si è chiusa, o è un traguardo.
+      Le strade con il segno <b style="color:#b45309">?</b> sono quelle ancora da risolvere, e hanno la scheda completa.</p>`;
+  }
+  d.innerHTML = html;
+  d.querySelector(".chiudi").onclick = () => { scelta = null; aggiorna(); d.style.display = "none"; };
+}
+const conta = f => FLUSSO.strade.filter(f).length;
+document.getElementById("titolo").textContent = FLUSSO.titolo;
+document.getElementById("sottotitolo").textContent = FLUSSO.sottotitolo;
+document.getElementById("aggiornata").textContent = "Aggiornata al " + FLUSSO.aggiornata;
+document.getElementById("piede").innerHTML =
+  `<b>${conta(s => s.stato === "morta")}</b> strade chiuse · <b>${conta(s => ["viva", "corso"].includes(s.stato))}</b> che percorriamo ora · ` +
+  `<b>${conta(s => s.stato === "aperta")}</b> aperte · <b>${conta(s => s.stato === "promettente")}</b> con ricerca attiva di altri · ` +
+  `<b>${conta(s => s.stato === "traguardo")}</b> traguardi, e <b>${conta(s => !!s.scheda)}</b> schede dei misteri da risolvere. ` +
+  `Clicca una strada per isolare il suo percorso e aprire la sua scheda. ` +
+  `Le altre due viste: mappa_traguardi.html (per colonne) e mappa_ricerca.html (tutte le strade in dettaglio).`;
+aggiorna();
+</script>
+</body>
+</html>

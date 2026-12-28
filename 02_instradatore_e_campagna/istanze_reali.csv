@@ -1,0 +1,154 @@
+famiglia,file,variabili,clausole,sat,passi_solo_cdcl,metodo_scelto,passi_instradatore,passi_riconoscimento,variabili_fuse
+bf,bf0432-007.cnf,1040,3668,False,388,Conteggio,71,1521515,0
+bf,bf1355-075.cnf,2180,6778,False,25,Gara: vince CDCL,25,1776690,0
+bf,bf1355-638.cnf,2177,6768,False,48,Gara: vince CDCL,48,1762116,0
+bf,bf2670-001.cnf,1393,3434,False,26,Gara: vince CDCL,26,1620999,1
+dubois,dubois100.cnf,300,598,True,1,Algebra (Gauss),1,26116,2
+dubois,dubois20.cnf,60,160,False,124,Algebra (Gauss),40,13020,2
+dubois,dubois21.cnf,63,168,False,145,Algebra (Gauss),42,13560,2
+dubois,dubois22.cnf,66,176,False,139,Algebra (Gauss),44,14256,2
+dubois,dubois23.cnf,69,184,False,147,Algebra (Gauss),46,14884,2
+dubois,dubois24.cnf,72,192,False,149,Algebra (Gauss),48,15752,2
+dubois,dubois25.cnf,75,200,False,157,Algebra (Gauss),50,16360,2
+dubois,dubois26.cnf,78,208,False,160,Algebra (Gauss),52,16988,2
+dubois,dubois27.cnf,81,216,False,173,Algebra (Gauss),54,17684,2
+dubois,dubois28.cnf,84,224,False,189,Algebra (Gauss),56,18588,2
+dubois,dubois29.cnf,87,232,False,181,Algebra (Gauss),58,19128,2
+dubois,dubois30.cnf,90,240,False,197,Algebra (Gauss),60,19824,2
+dubois,dubois50.cnf,150,400,False,308,Algebra (Gauss),100,33692,2
+flat50-115,flat50-193.cnf,150,545,True,1,Conteggio,1,1073265,1
+flat50-115,flat50-207.cnf,150,545,True,1,Conteggio,5,522783,0
+flat50-115,flat50-303.cnf,150,545,True,1,Conteggio,14,519489,0
+flat50-115,flat50-393.cnf,150,545,True,1,Conteggio,1,511548,0
+flat50-115,flat50-486.cnf,150,545,True,1,Conteggio,1,1119056,1
+flat50-115,flat50-561.cnf,150,545,True,1,Conteggio,1,548188,0
+flat50-115,flat50-570.cnf,150,545,True,1,Conteggio,1,1043667,1
+flat50-115,flat50-602.cnf,150,545,True,1,Conteggio,1,492496,0
+flat50-115,flat50-610.cnf,150,545,True,1,Conteggio,1,526224,0
+flat50-115,flat50-626.cnf,150,545,True,1,Conteggio,1,528678,0
+flat50-115,flat50-652.cnf,150,545,True,1,Conteggio,1,501777,0
+flat50-115,flat50-671.cnf,150,545,True,1,Conteggio,1,507477,0
+flat50-115,flat50-695.cnf,150,545,True,1,Conteggio,1,515140,0
+flat50-115,flat50-821.cnf,150,545,True,1,Conteggio,1,537887,0
+flat50-115,flat50-876.cnf,150,545,True,1,Conteggio,1,514023,0
+flat50-115,flat50-892.cnf,150,545,True,1,Conteggio,1,1082543,1
+flat50-115,flat50-914.cnf,150,545,True,1,Conteggio,1,536648,0
+flat50-115,flat50-924.cnf,150,545,True,1,Conteggio,1,516863,0
+flat50-115,flat50-977.cnf,150,545,True,1,Conteggio,1,517206,0
+flat50-115,flat50-978.cnf,150,545,True,1,Conteggio,1,1113452,1
+parity,par16-1-c.cnf,317,1264,True,391,Gara: vince CDCL,391,227589,0
+parity,par16-1.cnf,1015,3310,True,4911,Gara: vince CP-SAT,2291,387490,0
+parity,par16-2-c.cnf,349,1392,True,6504,Gara: vince CDCL,7506,287168,0
+parity,par16-2.cnf,1015,3374,True,4325,Gara: vince CDCL,4325,423802,0
+parity,par16-3-c.cnf,334,1332,True,7160,Gara: vince CDCL,7160,244499,0
+parity,par16-3.cnf,1015,3344,True,1621,Gara: vince CDCL,1621,405999,0
+parity,par16-4-c.cnf,324,1292,True,80,Gara: vince CDCL,80,234800,0
+parity,par16-4.cnf,1015,3324,True,2480,Gara: vince CDCL,2480,396210,0
+parity,par16-5-c.cnf,341,1360,True,5714,Gara: vince CDCL,5714,255767,0
+parity,par16-5.cnf,1015,3358,True,5959,Gara: vince CDCL,6961,414599,0
+parity,par8-1-c.cnf,64,254,True,9,Gara: vince CDCL,9,32099,0
+parity,par8-1.cnf,350,1149,True,19,Gara: vince CDCL,19,114803,0
+parity,par8-2-c.cnf,68,270,True,16,Gara: vince CDCL,16,35142,0
+parity,par8-2.cnf,350,1157,True,24,Gara: vince CDCL,24,118520,0
+parity,par8-3-c.cnf,75,298,True,23,Gara: vince CDCL,23,40504,0
+parity,par8-3.cnf,350,1171,True,31,Gara: vince CDCL,31,122314,0
+parity,par8-4-c.cnf,67,266,True,8,Gara: vince CDCL,8,34286,0
+parity,par8-4.cnf,350,1155,True,3,Gara: vince CDCL,3,117590,0
+parity,par8-5-c.cnf,75,298,True,8,Gara: vince CDCL,8,42044,0
+parity,par8-5.cnf,350,1171,True,3,Gara: vince CDCL,3,122968,0
+pret,pret150_25.cnf,150,400,False,1448,Algebra (Gauss),100,26004,0
+pret,pret150_40.cnf,150,400,False,1448,Algebra (Gauss),100,26004,0
+pret,pret150_60.cnf,150,400,False,1448,Algebra (Gauss),100,26004,0
+pret,pret150_75.cnf,150,400,False,1448,Algebra (Gauss),100,26004,0
+pret,pret60_25.cnf,60,160,False,569,Algebra (Gauss),40,10404,0
+pret,pret60_40.cnf,60,160,False,569,Algebra (Gauss),40,10404,0
+pret,pret60_60.cnf,60,160,False,569,Algebra (Gauss),40,10404,0
+pret,pret60_75.cnf,60,160,False,569,Algebra (Gauss),40,10404,0
+ssa,ssa0432-003.cnf,435,1027,False,45,Gara: vince CDCL,45,294222,0
+ssa,ssa2670-130.cnf,1359,3321,False,125,Gara: vince CDCL,125,1610718,1
+ssa,ssa2670-141.cnf,986,2315,False,222,Gara: vince CDCL,222,1331539,0
+ssa,ssa6288-047.cnf,10410,34238,False,1,Gara: vince CDCL,1,8107668,0
+ssa,ssa7552-038.cnf,1501,3575,True,17,Gara: vince CDCL,17,18842808,0
+ssa,ssa7552-158.cnf,1363,3034,True,5,Gara: vince CDCL,5,18970880,0
+ssa,ssa7552-159.cnf,1363,3032,True,6,Gara: vince CDCL,6,18286959,0
+ssa,ssa7552-160.cnf,1391,3126,True,9,Gara: vince CDCL,9,18540123,0
+uf100-430,uf100-0100.cnf,100,430,True,16,Gara: vince CDCL,16,124008,0
+uf100-430,uf100-0108.cnf,100,430,True,109,Gara: vince CDCL,109,128109,0
+uf100-430,uf100-0172.cnf,100,430,True,99,Gara: vince CDCL,99,131378,0
+uf100-430,uf100-0189.cnf,100,430,True,24,Gara: vince CDCL,24,127561,0
+uf100-430,uf100-020.cnf,100,430,True,547,Gara: vince CDCL,547,126493,0
+uf100-430,uf100-0319.cnf,100,430,True,294,Gara: vince CDCL,294,124519,0
+uf100-430,uf100-0363.cnf,100,430,True,104,Gara: vince CDCL,104,128452,0
+uf100-430,uf100-0504.cnf,100,430,True,278,Gara: vince CDCL,278,126425,0
+uf100-430,uf100-0512.cnf,100,430,True,44,Gara: vince CDCL,44,124560,0
+uf100-430,uf100-0550.cnf,100,430,True,113,Gara: vince CDCL,113,127011,0
+uf100-430,uf100-0639.cnf,100,430,True,335,Gara: vince CDCL,335,122640,0
+uf100-430,uf100-0664.cnf,100,430,True,75,Gara: vince CDCL,75,122756,0
+uf100-430,uf100-0772.cnf,100,430,True,209,Gara: vince CDCL,209,128482,0
+uf100-430,uf100-0791.cnf,100,430,True,79,Gara: vince CDCL,79,124780,0
+uf100-430,uf100-0806.cnf,100,430,True,145,Gara: vince CDCL,145,124938,0
+uf100-430,uf100-0810.cnf,100,430,True,180,Gara: vince CDCL,180,127021,0
+uf100-430,uf100-0814.cnf,100,430,True,369,Gara: vince CDCL,369,125505,0
+uf100-430,uf100-085.cnf,100,430,True,283,Gara: vince CDCL,283,125402,0
+uf100-430,uf100-0851.cnf,100,430,True,81,Gara: vince CDCL,81,128937,0
+uf100-430,uf100-092.cnf,100,430,True,317,Gara: vince CDCL,317,126955,0
+uf50-218,uf50-0169.cnf,50,218,True,1,Gara: vince CDCL,1,62956,0
+uf50-218,uf50-0180.cnf,50,218,True,45,Gara: vince CDCL,45,63335,0
+uf50-218,uf50-0292.cnf,50,218,True,44,Gara: vince CDCL,44,63991,0
+uf50-218,uf50-033.cnf,50,218,True,8,Gara: vince CDCL,8,63858,0
+uf50-218,uf50-0388.cnf,50,218,True,50,Gara: vince CDCL,50,63772,0
+uf50-218,uf50-0411.cnf,50,218,True,38,Gara: vince CDCL,38,66331,0
+uf50-218,uf50-0419.cnf,50,218,True,52,Gara: vince CDCL,52,64252,0
+uf50-218,uf50-0427.cnf,50,218,True,39,Gara: vince CDCL,39,61682,0
+uf50-218,uf50-0445.cnf,50,218,True,21,Gara: vince CDCL,21,65595,0
+uf50-218,uf50-0464.cnf,50,218,True,52,Gara: vince CDCL,52,66009,0
+uf50-218,uf50-0550.cnf,50,218,True,6,Gara: vince CDCL,6,65875,0
+uf50-218,uf50-0571.cnf,50,218,True,19,Gara: vince CDCL,19,63450,0
+uf50-218,uf50-0611.cnf,50,218,True,6,Gara: vince CDCL,6,65750,0
+uf50-218,uf50-0687.cnf,50,218,True,19,Gara: vince CDCL,19,66188,0
+uf50-218,uf50-0724.cnf,50,218,True,3,Gara: vince CDCL,3,63702,0
+uf50-218,uf50-073.cnf,50,218,True,64,Gara: vince CDCL,64,65053,0
+uf50-218,uf50-0765.cnf,50,218,True,48,Gara: vince CDCL,48,63713,0
+uf50-218,uf50-0786.cnf,50,218,True,22,Gara: vince CDCL,22,62545,0
+uf50-218,uf50-0840.cnf,50,218,True,13,Gara: vince CDCL,13,63145,0
+uf50-218,uf50-0955.cnf,50,218,True,20,Gara: vince CDCL,20,63923,0
+uuf100-430,uuf100-0120.cnf,100,430,False,498,Gara: vince CDCL,498,124701,0
+uuf100-430,uuf100-0181.cnf,100,430,False,780,Gara: vince CDCL,780,125858,0
+uuf100-430,uuf100-0228.cnf,100,430,False,902,Gara: vince CDCL,902,123271,0
+uuf100-430,uuf100-0363.cnf,100,430,False,633,Gara: vince CDCL,633,124106,0
+uuf100-430,uuf100-0368.cnf,100,430,False,856,Gara: vince CDCL,856,129000,0
+uuf100-430,uuf100-0383.cnf,100,430,False,394,Gara: vince CDCL,394,128275,0
+uuf100-430,uuf100-0433.cnf,100,430,False,464,Gara: vince CDCL,464,123511,0
+uuf100-430,uuf100-0438.cnf,100,430,False,590,Gara: vince CDCL,590,126513,0
+uuf100-430,uuf100-0466.cnf,100,430,False,499,Gara: vince CDCL,499,128497,0
+uuf100-430,uuf100-0488.cnf,100,430,False,571,Gara: vince CDCL,571,128214,0
+uuf100-430,uuf100-052.cnf,100,430,False,728,Gara: vince CDCL,728,125931,0
+uuf100-430,uuf100-0523.cnf,100,430,False,522,Gara: vince CDCL,522,125481,0
+uuf100-430,uuf100-0594.cnf,100,430,False,668,Gara: vince CDCL,668,125971,0
+uuf100-430,uuf100-0630.cnf,100,430,False,234,Gara: vince CDCL,234,124978,0
+uuf100-430,uuf100-0693.cnf,100,430,False,763,Gara: vince CDCL,763,124891,0
+uuf100-430,uuf100-0747.cnf,100,430,False,640,Gara: vince CDCL,640,127234,0
+uuf100-430,uuf100-0753.cnf,100,430,False,806,Gara: vince CDCL,806,125028,0
+uuf100-430,uuf100-0759.cnf,100,430,False,634,Gara: vince CDCL,634,121827,0
+uuf100-430,uuf100-0880.cnf,100,430,False,746,Gara: vince CDCL,746,127701,0
+uuf100-430,uuf100-0906.cnf,100,430,False,1168,Gara: vince CDCL,1168,124439,0
+uuf50-218,uuf50-0205.cnf,50,218,False,88,Gara: vince CDCL,88,65547,0
+uuf50-218,uuf50-0336.cnf,50,218,False,91,Gara: vince CDCL,91,63901,0
+uuf50-218,uuf50-0465.cnf,50,218,False,32,Gara: vince CDCL,32,65102,0
+uuf50-218,uuf50-0486.cnf,50,218,False,65,Gara: vince CDCL,65,65740,0
+uuf50-218,uuf50-0490.cnf,50,218,False,52,Gara: vince CDCL,52,62374,0
+uuf50-218,uuf50-0550.cnf,50,218,False,42,Gara: vince CDCL,42,63387,0
+uuf50-218,uuf50-0558.cnf,50,218,False,57,Gara: vince CDCL,57,63318,0
+uuf50-218,uuf50-0565.cnf,50,218,False,66,Gara: vince CDCL,66,64189,0
+uuf50-218,uuf50-0582.cnf,50,218,False,52,Gara: vince CDCL,52,62358,0
+uuf50-218,uuf50-0609.cnf,50,218,False,48,Gara: vince CDCL,48,63760,0
+uuf50-218,uuf50-0638.cnf,50,218,False,85,Gara: vince CDCL,85,62479,0
+uuf50-218,uuf50-0651.cnf,50,218,False,54,Gara: vince CDCL,54,69379,0
+uuf50-218,uuf50-0790.cnf,50,218,False,40,Gara: vince CDCL,40,65398,0
+uuf50-218,uuf50-0838.cnf,50,218,False,69,Gara: vince CDCL,69,65597,0
+uuf50-218,uuf50-0877.cnf,50,218,False,58,Gara: vince CDCL,58,63884,0
+uuf50-218,uuf50-0898.cnf,50,218,False,98,Gara: vince CDCL,98,66692,0
+uuf50-218,uuf50-0899.cnf,50,218,False,107,Gara: vince CDCL,107,61799,0
+uuf50-218,uuf50-0905.cnf,50,218,False,60,Gara: vince CDCL,60,64120,0
+uuf50-218,uuf50-092.cnf,50,218,False,93,Gara: vince CDCL,93,66204,0
+uuf50-218,uuf50-0943.cnf,50,218,False,89,Gara: vince CDCL,89,64679,0

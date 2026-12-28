@@ -1,0 +1,7 @@
+famiglia,gruppo,maschera,variabili,clausole,esito,come,lemmi,secondi,motivo,conflitti,esito_solver,backdoor,treewidth,disomogeneita,larghezza_imparata,resistenza
+Cassetti densi 7,conteggio,in chiaro,56,204,certificato,nessuno / B_gen.py,560,0.1,,7406,UNSAT,0.7142857142857143,0.625,0.0,14.67,1.5
+Cassetti densi 7,conteggio,negate,56,204,certificato,nessuno / B_gen.py,560,0.1,,7406,UNSAT,0.7142857142857143,0.625,0.0,14.67,1.5
+Cassetti densi 7,conteggio,XOR,112,1808,certificato,lineare / B_gen.py,3972,7.6,,7406,UNSAT,0.7142857142857143,0.625,0.0,14.67,1.5
+Cassetti densi 9,conteggio,in chiaro,90,415,certificato,nessuno / B_gen.py,1545,0.3,,258231,UNSAT,0.7777777777777778,0.6333333333333333,0.0,24.47,1.0
+Cassetti densi 9,conteggio,negate,90,415,certificato,nessuno / B_gen.py,1545,0.3,,258231,UNSAT,0.7777777777777778,0.6333333333333333,0.0,24.47,1.0
+Cassetti densi 9,conteggio,XOR,180,6740,certificato,lineare / B_gen.py,14610,120.6,,258231,UNSAT,0.7777777777777778,0.6333333333333333,0.0,24.47,1.0

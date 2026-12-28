@@ -1,0 +1,20 @@
+# ambiente e cache
+.venv/
+__pycache__/
+*.pyc
+.playwright-mcp/
+
+# materiale privato, da non pubblicare
+privato/
+
+# prove generate: si rifanno con gli script, pesano decine di megabyte.
+# Nel repository restano i risultati (le tabelle .csv e i grafici .png) e
+# alcune prove di esempio.
+04_storia_e_ipotesi/generale/
+04_storia_e_ipotesi/normalizzazione/banco/
+04_storia_e_ipotesi/normalizzazione/gauss/*.json
+04_storia_e_ipotesi/normalizzazione/accoppiamento/*.json
+04_storia_e_ipotesi/normalizzazione/*_prova.json
+04_storia_e_ipotesi/proposte_llm/parita/opus_albero_[6-9]*.json
+04_storia_e_ipotesi/proposte_llm/parita/opus_albero_1*.json
+05_conoscenza_e_metacomplessita/limiti_inferiori/L_prova2*.json

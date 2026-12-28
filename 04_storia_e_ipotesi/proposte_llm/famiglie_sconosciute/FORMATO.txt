@@ -1,0 +1,17 @@
+Proposal file format (JSON):
+{
+ "commento": "<your analysis, 5-15 lines>",
+ "definizioni": [ {"nuova": 25, "xor": [3, 7]},            -> x25 := x3 XOR x7   (literals may be negative)
+                  {"nuova": 26, "or_di_and": [[1], [-1]]},  -> x26 := x1 OR (NOT x1)  (OR of ANDs, each AND at most 3 literals)
+                  ... ],
+ "lemmi": [ [25, -3], [ ... ], ..., [] ]
+}
+Rules:
+- Each new variable number must be greater than the number of variables in the header and greater than every variable used in its own definition.
+- Each lemma is a clause (list of nonzero integers). It must follow from (formula + all definitions + all previous lemmas)
+  by UNIT PROPAGATION ALONE after negating it (the RUP rule used by DRAT checkers). Case splits must be written as
+  separate lemmas with the extra literals, then merged.
+- The last lemma must be the empty clause [].
+Check your proposal with (from C:\Progetti\PNP):
+  .venv\Scripts\python catena_parita.py controlla <path to <instance>.cnf> <path to your json>
+It prints how many lemmas were verified and the first lemma that fails.

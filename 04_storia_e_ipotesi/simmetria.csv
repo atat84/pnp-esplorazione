@@ -1,0 +1,97 @@
+famiglia,n,variabili,clausole,livello,esito,conflitti,secondi
+Cassetti,6,42,133,0,UNSAT,478,0.037
+Cassetti,6,42,133,2,UNSAT,478,0.039
+Cassetti,6,42,133,4,UNSAT,0,0.001
+Cassetti,7,56,204,0,UNSAT,7583,0.266
+Cassetti,7,56,204,2,UNSAT,7583,0.274
+Cassetti,7,56,204,4,UNSAT,0,0.002
+Cassetti,8,72,297,0,UNSAT,29833,0.784
+Cassetti,8,72,297,2,UNSAT,29833,0.807
+Cassetti,8,72,297,4,UNSAT,0,0.002
+Cassetti,9,90,415,0,UNSAT,76927,2.272
+Cassetti,9,90,415,2,UNSAT,115580,3.717
+Cassetti,9,90,415,4,UNSAT,0,0.002
+Cassetti,10,110,561,0,UNSAT,754408,22.237
+Cassetti,10,110,561,2,UNSAT,0,0.032
+Cassetti,10,110,561,4,UNSAT,0,0.003
+Cassetti,11,132,738,0,limite,2055872,60.001
+Cassetti,11,132,738,2,UNSAT,0,0.035
+Cassetti,11,132,738,4,UNSAT,0,0.003
+Cassetti,12,156,949,0,limite,1987630,60.001
+Cassetti,12,156,949,2,UNSAT,0,0.042
+Cassetti,12,156,949,4,UNSAT,0,0.005
+Cassetti rinominati e negati,6,42,133,0,UNSAT,915,0.045
+Cassetti rinominati e negati,6,42,133,2,UNSAT,915,0.046
+Cassetti rinominati e negati,6,42,133,4,UNSAT,915,0.043
+Cassetti rinominati e negati,7,56,204,0,UNSAT,5169,0.137
+Cassetti rinominati e negati,7,56,204,2,UNSAT,5169,0.126
+Cassetti rinominati e negati,7,56,204,4,UNSAT,5169,0.134
+Cassetti rinominati e negati,8,72,297,0,UNSAT,12512,0.327
+Cassetti rinominati e negati,8,72,297,2,UNSAT,12512,0.326
+Cassetti rinominati e negati,8,72,297,4,UNSAT,12512,0.311
+Cassetti rinominati e negati,9,90,415,0,UNSAT,112074,3.491
+Cassetti rinominati e negati,9,90,415,2,UNSAT,112074,3.572
+Cassetti rinominati e negati,9,90,415,4,UNSAT,112074,3.28
+Cassetti rinominati e negati,10,110,561,0,UNSAT,507179,14.451
+Cassetti rinominati e negati,10,110,561,2,UNSAT,507179,14.899
+Cassetti rinominati e negati,10,110,561,4,UNSAT,507179,14.837
+Cassetti rinominati e negati,11,132,738,0,limite,1812050,60.009
+Cassetti rinominati e negati,11,132,738,2,limite,1767435,60.013
+Cassetti rinominati e negati,11,132,738,4,limite,1591438,60.001
+Cassetti rinominati e negati,12,156,949,0,limite,1941392,59.994
+Cassetti rinominati e negati,12,156,949,2,limite,1950198,60.003
+Cassetti rinominati e negati,12,156,949,4,limite,1657932,60.002
+Cassetti mascherati XOR,5,60,492,0,UNSAT,174209,1.261
+Cassetti mascherati XOR,5,60,492,2,UNSAT,174209,1.25
+Cassetti mascherati XOR,5,60,492,4,UNSAT,70519,0.524
+Cassetti mascherati XOR,6,84,952,0,UNSAT,3494454,26.606
+Cassetti mascherati XOR,6,84,952,2,UNSAT,3494454,21.941
+Cassetti mascherati XOR,6,84,952,4,UNSAT,1505653,9.822
+Cassetti mascherati XOR,7,112,1808,0,limite,11721712,60.002
+Cassetti mascherati XOR,7,112,1808,2,limite,5667676,298.582
+Cassetti mascherati XOR,7,112,1808,4,limite,5590681,60.047
+Cassetti mascherati XOR,8,144,3456,0,limite,6588819,60.006
+Cassetti mascherati XOR,8,144,3456,2,limite,5387906,60.005
+Cassetti mascherati XOR,8,144,3456,4,limite,4022512,60.08
+Cassetti mascherati XOR,9,180,6740,0,limite,5452417,60.006
+Cassetti mascherati XOR,9,180,6740,2,limite,5548403,60.302
+Cassetti mascherati XOR,9,180,6740,4,limite,4906733,60.005
+Regine,8,64,736,0,SAT,0,0.004
+Regine,8,64,736,2,SAT,0,0.004
+Regine,8,64,736,4,SAT,0,0.004
+Regine,10,100,1480,0,SAT,0,0.007
+Regine,10,100,1480,2,SAT,0,0.011
+Regine,10,100,1480,4,SAT,0,0.008
+Regine,12,144,2608,0,SAT,0,0.014
+Regine,12,144,2608,2,SAT,0,0.014
+Regine,12,144,2608,4,SAT,0,0.017
+Regine,14,196,4200,0,SAT,0,0.018
+Regine,14,196,4200,2,SAT,0,0.028
+Regine,14,196,4200,4,SAT,0,0.021
+Regine,16,256,6336,0,SAT,0,0.019
+Regine,16,256,6336,2,SAT,0,0.043
+Regine,16,256,6336,4,SAT,0,0.03
+Parita',20,30,80,0,UNSAT,299,0.035
+Parita',20,30,80,2,UNSAT,299,0.041
+Parita',20,30,80,4,UNSAT,299,0.036
+Parita',40,60,160,0,UNSAT,638,0.033
+Parita',40,60,160,2,UNSAT,638,0.042
+Parita',40,60,160,4,UNSAT,638,0.033
+Parita',60,90,240,0,UNSAT,112367,1.285
+Parita',60,90,240,2,UNSAT,112367,1.037
+Parita',60,90,240,4,UNSAT,112367,1.032
+Parita',80,120,320,0,limite,5136252,60.214
+Parita',80,120,320,2,limite,4732706,60.002
+Parita',80,120,320,4,limite,4498979,60.003
+Casuale 4.26,100,100,426,0,UNSAT,806,0.112
+Casuale 4.26,100,100,426,2,UNSAT,806,0.127
+Casuale 4.26,100,100,426,4,UNSAT,806,0.127
+Casuale 4.26,150,150,639,0,SAT,3768,0.141
+Casuale 4.26,150,150,639,2,SAT,3768,0.145
+Casuale 4.26,150,150,639,4,SAT,3768,0.155
+Casuale 4.26,200,200,852,0,UNSAT,17749,0.674
+Casuale 4.26,200,200,852,2,UNSAT,17749,0.795
+Casuale 4.26,200,200,852,4,UNSAT,17749,0.766
+Casuale 4.26,250,250,1065,0,UNSAT,83125,4.35
+Casuale 4.26,250,250,1065,2,UNSAT,83125,3.901
+Casuale 4.26,250,250,1065,4,UNSAT,83125,4.086

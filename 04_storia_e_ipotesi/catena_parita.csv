@@ -1,0 +1,29 @@
+n,caso,variabili,clausole,definizioni,lemmi,verifica,secondi,conflitti,esito
+10,catena di riferimento,15,40,219,660,si,0.01,,
+10,a. nuda,,,,,,,44,False
+10,c. con definizioni,,,,,,,63,False
+10,d. con definizioni e catena,,,,,,,0,False
+16,catena di riferimento,24,64,503,1518,si,0.03,,
+16,a. nuda,,,,,,,200,False
+16,c. con definizioni,,,,,,,148,False
+16,d. con definizioni e catena,,,,,,,0,False
+20,catena di riferimento,30,80,803,2422,si,0.07,,
+20,a. nuda,,,,,,,138,False
+20,c. con definizioni,,,,,,,149,False
+20,d. con definizioni e catena,,,,,,,0,False
+30,catena di riferimento,45,120,1635,4928,si,0.19,,
+30,a. nuda,,,,,,,860,False
+30,c. con definizioni,,,,,,,358,False
+30,d. con definizioni e catena,,,,,,,0,False
+40,catena di riferimento,60,160,2887,8694,si,0.42,,
+40,a. nuda,,,,,,,2946,False
+40,c. con definizioni,,,,,,,3489,False
+40,d. con definizioni e catena,,,,,,,0,False
+60,catena di riferimento,90,240,5391,16226,si,2.05,,
+60,a. nuda,,,,,,,5341,False
+60,c. con definizioni,,,,,,,5150,False
+60,d. con definizioni e catena,,,,,,,0,False
+80,catena di riferimento,120,320,10459,31450,si,5.56,,
+80,a. nuda,,,,,,,758115,False
+80,c. con definizioni,,,,,,,637885,False
+80,d. con definizioni e catena,,,,,,,0,False

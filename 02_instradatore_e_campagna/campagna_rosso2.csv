@@ -1,0 +1,22 @@
+formula,mossa,variabili,passi_solo_cdcl,passi_instradatore,metodo,variabili_eliminate,variabili_fuse,passi_riconoscimento
+Cassetti (5),nessuna,30,158,1,Conteggio,6,0,19069
+Cassetti (5),catena di Tseitin,129,159,1,Conteggio,105,0,19366
+Cassetti (5),indebolimento per risoluzione,111,457,1,Conteggio,87,0,19492
+Cassetti (5),interruttore globale,32,147,1,Conteggio,8,0,19237
+Cassetti (5),XOR sovrapposto,61,3252,3252,Gara: vince CDCL,0,0,161538
+Cassetti (5),al massimo uno sequenziale,55,110,95,Conteggio,26,0,17558
+Cassetti (5),al massimo uno binario,45,125,124,Gara: vince CDCL,6,0,30291
+Parita' (30),nessuna,45,574,16,Algebra (Gauss),14,4,13516
+Parita' (30),catena di Tseitin,285,731,18,Algebra (Gauss),252,1,18696
+Parita' (30),indebolimento per risoluzione,165,966,16,Algebra (Gauss),134,4,14236
+Parita' (30),interruttore globale,47,558,16,Algebra (Gauss),16,4,13762
+Parita' (30),XOR sovrapposto,91,427343,428345,Gara: vince CDCL,0,0,412656
+Parita' (30),al massimo uno sequenziale,45,574,16,Algebra (Gauss),14,4,13516
+Parita' (30),al massimo uno binario,45,574,16,Algebra (Gauss),14,4,13516
+Regine (8),nessuna,64,16,30,Conteggio,0,0,1827746
+Regine (8),catena di Tseitin,848,25,30,Conteggio,784,0,1830098
+Regine (8),indebolimento per risoluzione,800,24,30,Conteggio,736,0,1831474
+Regine (8),interruttore globale,66,48,30,Conteggio,2,0,1829224
+Regine (8),XOR sovrapposto,129,71,71,Gara: vince CDCL,0,0,2335040
+Regine (8),al massimo uno sequenziale,368,26,19,Conteggio,276,0,1470706
+Regine (8),al massimo uno binario,313,5,15,Conteggio,190,0,2593460

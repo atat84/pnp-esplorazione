@@ -1,0 +1,127 @@
+famiglia,parametro,variabili,metodo,passi
+casuale,10,10,Forza bruta,292
+casuale,10,10,DPLL,6
+casuale,10,10,CDCL,3
+casuale,14,14,Forza bruta,1939
+casuale,14,14,DPLL,8
+casuale,14,14,CDCL,3
+casuale,18,18,Forza bruta,55655
+casuale,18,18,DPLL,8
+casuale,18,18,CDCL,2
+casuale,22,22,Forza bruta,2986170
+casuale,22,22,DPLL,15
+casuale,22,22,CDCL,12
+casuale,30,30,DPLL,17
+casuale,30,30,CDCL,10
+casuale,40,40,DPLL,24
+casuale,40,40,CDCL,14
+casuale,50,50,DPLL,36
+casuale,50,50,CDCL,45
+casuale,60,60,DPLL,109
+casuale,60,60,CDCL,61
+casuale,80,80,DPLL,467
+casuale,80,80,CDCL,212
+casuale,100,100,DPLL,977
+casuale,100,100,CDCL,239
+casuale,150,150,CDCL,2431
+casuale,200,200,CDCL,21632
+casuale,250,250,CDCL,96539
+casuale,300,300,CDCL,396883
+cassetti,3,12,Forza bruta,4096
+cassetti,3,12,DPLL,6
+cassetti,3,12,CDCL,8
+cassetti,4,20,Forza bruta,1048576
+cassetti,4,20,DPLL,32
+cassetti,4,20,CDCL,31
+cassetti,5,30,Forza bruta,1073741824
+cassetti,5,30,DPLL,242
+cassetti,5,30,CDCL,158
+cassetti,6,42,Forza bruta,4398046511104
+cassetti,6,42,DPLL,2396
+cassetti,6,42,CDCL,889
+cassetti,7,56,Forza bruta,72057594037927936
+cassetti,7,56,DPLL,29506
+cassetti,7,56,CDCL,7407
+cassetti,8,72,Forza bruta,4722366482869645213696
+cassetti,8,72,DPLL,436196
+cassetti,8,72,CDCL,48010
+cassetti,9,90,Forza bruta,1237940039285380274899124224
+cassetti,9,90,CDCL,258232
+cassetti,10,110,Forza bruta,1298074214633706907132624082305024
+cassetti,10,110,CDCL,1025659
+cassetti,11,132,Forza bruta,5444517870735015415413993718908291383296
+cassetti,11,132,CDCL,4633184
+regine,4,16,Forza bruta,10261
+regine,4,16,DPLL,4
+regine,4,16,CDCL,5
+regine,5,25,Forza bruta,1196105
+regine,5,25,DPLL,7
+regine,5,25,CDCL,1
+regine,6,36,DPLL,11
+regine,6,36,CDCL,14
+regine,8,64,DPLL,19
+regine,8,64,CDCL,16
+regine,10,100,DPLL,46
+regine,10,100,CDCL,41
+regine,12,144,DPLL,93
+regine,12,144,CDCL,118
+regine,16,256,DPLL,96
+regine,16,256,CDCL,619
+regine,20,400,DPLL,2929
+regine,20,400,CDCL,541
+regine,24,576,DPLL,12586
+regine,24,576,CDCL,184
+regine,28,784,DPLL,13985
+regine,28,784,CDCL,574
+regine,32,1024,CDCL,2052
+regine,36,1296,CDCL,3011
+regine,40,1600,CDCL,1736
+cassetti,3,12,Conteggio,1
+cassetti,4,20,Conteggio,1
+cassetti,5,30,Conteggio,1
+cassetti,6,42,Conteggio,1
+cassetti,7,56,Conteggio,1
+cassetti,8,72,Conteggio,1
+cassetti,9,90,Conteggio,1
+cassetti,10,110,Conteggio,1
+cassetti,11,132,Conteggio,1
+parita,10,15,Forza bruta,32768
+parita,10,15,DPLL,64
+parita,10,15,CDCL,45
+parita,10,15,Conteggio,55
+parita,10,15,Algebra (Gauss),10
+parita,20,30,Forza bruta,1073741824
+parita,20,30,DPLL,2048
+parita,20,30,CDCL,313
+parita,20,30,Conteggio,182
+parita,20,30,Algebra (Gauss),20
+parita,30,45,Forza bruta,35184372088832
+parita,30,45,DPLL,65536
+parita,30,45,CDCL,1024
+parita,30,45,Conteggio,721
+parita,30,45,Algebra (Gauss),30
+parita,40,60,Forza bruta,1152921504606846976
+parita,40,60,CDCL,3641
+parita,40,60,Conteggio,2159
+parita,40,60,Algebra (Gauss),40
+parita,50,75,Forza bruta,37778931862957161709568
+parita,50,75,CDCL,17153
+parita,50,75,Conteggio,7346
+parita,50,75,Algebra (Gauss),50
+parita,60,90,Forza bruta,1237940039285380274899124224
+parita,60,90,CDCL,57799
+parita,60,90,Conteggio,48114
+parita,60,90,Algebra (Gauss),60
+parita,70,105,Forza bruta,40564819207303340847894502572032
+parita,70,105,CDCL,195649
+parita,70,105,Algebra (Gauss),70
+parita,80,120,Forza bruta,1329227995784915872903807060280344576
+parita,80,120,Algebra (Gauss),80
+parita,90,135,Forza bruta,43556142965880123323311949751266331066368
+parita,90,135,Algebra (Gauss),90
+parita,100,150,Forza bruta,1427247692705959881058285969449495136382746624
+parita,100,150,Algebra (Gauss),100
+parita,150,225,Forza bruta,53919893334301279589334030174039261347274288845081144962207220498432
+parita,150,225,Algebra (Gauss),150
+parita,200,300,Forza bruta,2037035976334486086268445688409378161051468393665936250636140449354381299763336706183397376
+parita,200,300,Algebra (Gauss),200

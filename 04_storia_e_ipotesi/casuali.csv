@@ -1,0 +1,11 @@
+tipo,n,conflitti_cdcl,resto_preprocessamento,equazioni_parita,rilassamento_lineare_ammissibile,gradiente_soluzione,gradiente_minimo,gradiente_violate
+insoddisfacibile,150,4105,1.002,0,True,False,6.0,6
+insoddisfacibile,150,4146,1.002,0,True,False,4.0,4
+insoddisfacibile,150,4695,1.0,0,True,False,5.0,5
+insoddisfacibile,150,6866,1.003,0,True,False,4.0,4
+insoddisfacibile,150,8511,0.994,0,True,False,5.0,5
+soddisfacibile,150,242,,,True,False,3.0,3
+soddisfacibile,150,4803,,,True,False,6.0,6
+soddisfacibile,150,666,,,True,False,4.0,4
+soddisfacibile,150,703,,,True,False,6.0,6
+soddisfacibile,150,2955,,,True,False,5.0,5

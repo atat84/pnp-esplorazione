@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guida: dalla complessità di Kolmogorov alla meta-complessità</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect x='2' y='2' width='12' height='12' rx='3' fill='%231a5fb4'/%3E%3C/svg%3E">
+<style>
+  :root { --testo:#1c1c1c; --tenue:#5c5c5c; --linea:#d4d4d4; --sfondo:#f7f6f3;
+          --blu:#1a5fb4; --blu-bg:#e6effb; --verde:#0b6e4f; --verde-bg:#e3f4ec;
+          --ocra:#9a6700; --ocra-bg:#fdf3d8; --rosso:#b3261e; --rosso-bg:#fbeceb; --viola:#6a3d9a; --viola-bg:#f1e9f8; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family:"Segoe UI", system-ui, sans-serif; color:var(--testo); background:var(--sfondo); line-height:1.55; }
+  header, main { max-width: 900px; margin: 0 auto; padding: 0 28px; }
+  header { padding-top: 28px; }
+  h1 { font-size: 28px; margin: 0 0 6px; }
+  h2 { font-size: 21px; margin: 38px 0 10px; padding-top: 8px; border-top: 1px solid var(--linea); }
+  h3 { font-size: 16.5px; margin: 20px 0 6px; }
+  p, li { font-size: 15.5px; }
+  .tenue { color: var(--tenue); }
+  nav.indice { display:flex; flex-wrap:wrap; gap:6px; margin: 14px 0 4px; }
+  nav.indice a { font-size: 13.5px; padding: 4px 10px; border-radius: 6px; background:#fff; border:1px solid var(--linea); color:var(--testo); text-decoration:none; }
+  .scheda { background:#fff; border:1px solid var(--linea); border-left: 6px solid var(--c, var(--blu)); border-radius: 8px; padding: 12px 16px; margin: 12px 0; }
+  .scheda b.et { display:block; font-size: 12px; letter-spacing:.05em; text-transform:uppercase; color: var(--c, var(--blu)); margin-bottom: 2px; }
+  .chiave { --c: var(--verde); }
+  .attenzione { --c: var(--ocra); }
+  .aperto { --c: var(--rosso); }
+  .esempio { --c: var(--viola); }
+  table { border-collapse: collapse; width: 100%; background:#fff; font-size: 14.5px; margin: 10px 0; }
+  th, td { border: 1px solid var(--linea); padding: 7px 9px; text-align: left; vertical-align: top; }
+  th { background: #f0efea; }
+  code { background:#f0efea; padding: 1px 5px; border-radius: 4px; font-size: 14px; }
+  pre { background:#fff; border:1px solid var(--linea); border-radius: 8px; padding: 10px 14px; overflow-x:auto; font-size: 14px; }
+  .percorso { display:grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; margin: 14px 0; }
+  .tappa { background:#fff; border:1px solid var(--linea); border-top: 5px solid var(--c); border-radius: 8px; padding: 10px 12px; font-size: 14px; }
+  .tappa b { display:block; font-size: 14.5px; margin-bottom: 4px; }
+  .mondi { display:grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 8px; }
+  .mondo { background: var(--bg); border:1px solid var(--linea); border-radius: 8px; padding: 10px 12px; font-size: 14px; }
+  .mondo b { display:block; font-size: 15.5px; color: var(--c); }
+  details { background:#fff; border:1px solid var(--linea); border-radius: 8px; padding: 8px 14px; margin: 8px 0; }
+  details summary { cursor: pointer; font-weight: 600; }
+  details p { margin: 8px 0 4px; }
+  footer { max-width: 900px; margin: 30px auto 40px; padding: 0 28px; font-size: 13px; color: var(--tenue); }
+</style>
+</head>
+<body>
+<header>
+  <h1>Dalla complessità di Kolmogorov alla meta-complessità</h1>
+  <p class="tenue">Guida di studio schematica, scritta per arrivare allo stato attuale della ricerca senza basi specialistiche.
+  Aggiornata al 27 dicembre 2026. Documenti collegati: <code>conoscenza.md</code>, <code>metacomplessita.md</code>, <code>approfondimenti.md</code>.</p>
+  <nav class="indice">
+    <a href="#percorso">Il percorso</a><a href="#kolmogorov">1. Kolmogorov</a><a href="#tempo">2. Col tempo limitato</a>
+    <a href="#mondi">3. I cinque mondi</a><a href="#meta">4. Meta-complessità</a><a href="#oggi">5. Dove siamo oggi</a>
+    <a href="#aperto">6. Che cosa manca</a><a href="#letture">7. Letture</a><a href="#verifica">8. Verifica</a><a href="#glossario">Glossario</a>
+  </nav>
+</header>
+<main>
+
+<h2 id="percorso">Il percorso in una pagina</h2>
+<div class="percorso">
+  <div class="tappa" style="--c:var(--blu)"><b>1. Quanta informazione c'è?</b>La lunghezza della descrizione più breve: complessità di Kolmogorov.</div>
+  <div class="tappa" style="--c:var(--verde)"><b>2. E se il tempo conta?</b>Descrizioni brevi <i>e veloci</i>: diventa calcolabile, ma difficile da trovare.</div>
+  <div class="tappa" style="--c:var(--ocra)"><b>3. In che mondo viviamo?</b>Cinque mondi possibili, a seconda di quanto è difficile NP.</div>
+  <div class="tappa" style="--c:var(--viola)"><b>4. Quanto costa misurare la complessità?</b>La meta-complessità collega i cinque mondi.</div>
+  <div class="tappa" style="--c:var(--rosso)"><b>5. Che cosa manca?</b>MCSP è NP-difficile? Caso peggiore uguale a caso medio?</div>
+</div>
+<div class="scheda chiave"><b class="et">L'idea da tenere a mente</b>
+Una domanda attraversa tutta la guida, ed è la tua: <b>quanto costa trovare la conoscenza breve?</b>
+Sapere che una descrizione breve esiste è una cosa. Trovarla in fretta è un'altra. Tutta la teoria vive in quella differenza.</div>
+
+<h2 id="kolmogorov">1. La complessità di Kolmogorov</h2>
+<div class="scheda"><b class="et">Definizione</b>
+La complessità di Kolmogorov di una stringa <i>x</i>, scritta K(<i>x</i>), è la lunghezza del programma più corto che stampa <i>x</i> e si ferma.
+Nata negli anni '60, in modo indipendente, con Solomonoff, Kolmogorov e Chaitin.</div>
+<div class="scheda esempio"><b class="et">Esempi</b>
+<ul>
+<li>Un milione di zeri: K piccola. Il programma è "stampa 0 un milione di volte", pochi caratteri più il numero (circa 20 bit).</li>
+<li>Le prime cifre di π: K piccola. Basta il programma che calcola π.</li>
+<li>Un milione di lanci di moneta: K quasi un milione di bit. Non c'è niente di più breve della stringa stessa.</li>
+</ul></div>
+<h3>Tre fatti fondamentali</h3>
+<table>
+<tr><th>Fatto</th><th>Che cosa dice</th><th>Perché conta</th></tr>
+<tr><td><b>Invarianza</b></td><td>Cambiare linguaggio di programmazione cambia K al più di una costante.</td><td>K è una proprietà della stringa, non del linguaggio.</td></tr>
+<tr><td><b>Incomprimibilità</b></td><td>Quasi tutte le stringhe hanno K vicina alla loro lunghezza. Al più una su 2<sup>k</sup> si accorcia di k bit.</td><td>È il principio dei cassetti: le descrizioni brevi sono poche. Il "casuale" esiste ed è la norma.</td></tr>
+<tr><td><b>Non calcolabilità</b></td><td>Non esiste un programma che calcoli K(x) per ogni x.</td><td>Serve una versione con il tempo limitato: è la sezione 2.</td></tr>
+</table>
+<div class="scheda attenzione"><b class="et">Da non confondere</b>
+Un compressore come zip dà solo un <i>limite superiore</i> a K. Nel nostro esperimento i dati pseudo-casuali (un programma più un seme di 4 byte)
+hanno K minuscola, eppure zip non li accorcia di un bit: la descrizione breve esiste, ma zip non la trova.</div>
+
+<h2 id="tempo">2. Kolmogorov con il tempo limitato</h2>
+<p>Per rendere la misura calcolabile si chiede un programma breve <b>che stampi <i>x</i> in un tempo fissato</b> (per esempio, polinomiale nella lunghezza).
+Ci sono diverse versioni (K<sup>t</sup>, Kt di Levin, pK<sup>t</sup>), ma l'idea è la stessa.</p>
+<table>
+<tr><th>Problema</th><th>Domanda</th><th>Stato</th></tr>
+<tr><td><b>MINKT</b></td><td>Data una stringa, esiste un programma corto che la stampa in fretta?</td><td>In NP. Se sia NP-difficile è aperto.</td></tr>
+<tr><td><b>MCSP</b></td><td>Data la tabella di verità di una funzione, esiste un circuito piccolo che la calcola?</td><td>In NP. Se sia NP-difficile è aperto dagli anni '70-'80.</td></tr>
+</table>
+<div class="scheda esempio"><b class="et">Il nostro laboratorio</b>
+<code>mcsp.py</code> scrive MCSP come formula SAT. Per funzioni di soli 4 bit, dimostrare che non esiste un circuito con meno di 7 porte supera
+i 5 milioni di conflitti del solver. A 6 porte, dimostrarlo costa 7 volte più che trovare il circuito.</div>
+
+<h2 id="mondi">3. I cinque mondi di Impagliazzo (1995)</h2>
+<p>Un articolo breve e famoso: invece di chiedere "P è uguale a NP?", descrive come sarebbe il mondo in ciascuno dei casi possibili.
+Nessuno sa in quale viviamo. La maggior parte degli esperti scommette su Cryptomania o Minicrypt.</p>
+<div class="mondi">
+  <div class="mondo" style="--c:var(--blu);--bg:var(--blu-bg)"><b>Algorithmica</b>P = NP, o quasi. Ogni problema con soluzioni verificabili si risolve in fretta. Niente crittografia. Ottimizzazione e scoperta scientifica automatiche.</div>
+  <div class="mondo" style="--c:var(--verde);--bg:var(--verde-bg)"><b>Heuristica</b>NP è difficile solo su casi costruiti apposta. In pratica, quasi sempre facile. Niente crittografia.</div>
+  <div class="mondo" style="--c:var(--ocra);--bg:var(--ocra-bg)"><b>Pessiland</b>NP è difficile anche sui casi tipici, ma non si possono costruire funzioni a senso unico. Il peggiore: problemi difficili e nessuna crittografia.</div>
+  <div class="mondo" style="--c:var(--viola);--bg:var(--viola-bg)"><b>Minicrypt</b>Esistono funzioni a senso unico (cifratura a chiave segreta, firme), ma non la crittografia a chiave pubblica.</div>
+  <div class="mondo" style="--c:var(--rosso);--bg:var(--rosso-bg)"><b>Cryptomania</b>Esiste anche la crittografia a chiave pubblica: il mondo di internet come lo usiamo oggi.</div>
+</div>
+<div class="scheda chiave"><b class="et">Perché serve questa mappa</b>
+Ogni risultato della sezione 5 si legge come "esclude un mondo" o "collega due mondi". Per esempio: Liu e Pass dicono che la frontiera
+tra Pessiland e Minicrypt è esattamente la difficoltà in media della complessità di Kolmogorov con il tempo limitato.</div>
+
+<h2 id="meta">4. La meta-complessità</h2>
+<p><b>Complessità</b>: quanto è difficile risolvere un problema. <b>Meta-complessità</b>: quanto è difficile <i>capire quanto è complesso</i> un oggetto,
+cioè calcolare K<sup>t</sup> o risolvere MCSP. Si è scoperto che questa domanda collega tre questioni che sembravano separate.</p>
+<table>
+<tr><th>Ponte</th><th>Collegamento</th><th>Risultato chiave</th></tr>
+<tr><td><b>Crittografia</b></td><td>Esistono funzioni a senso unico ⇔ K<sup>t</sup> è difficile in media.</td><td>Liu e Pass, 2020</td></tr>
+<tr><td><b>Caso medio</b></td><td>Se versioni approssimate di MINKT o MCSP fossero NP-difficili, per NP caso peggiore e caso medio coinciderebbero (Heuristica sarebbe esclusa).</td><td>Hirahara, 2018</td></tr>
+<tr><td><b>Limiti inferiori</b></td><td>Un limite minuscolo su certe versioni di MCSP implicherebbe NP ⊄ P/poly (amplificazione).</td><td>Oliveira, Santhanam, McKay, Murray, Williams e altri, 2018-2019</td></tr>
+</table>
+
+<h2 id="oggi">5. Dove siamo oggi</h2>
+<table>
+<tr><th>Anno</th><th>Chi</th><th>Risultato</th></tr>
+<tr><td>2000</td><td>Kabanets e Cai</td><td>Dimostrare MCSP NP-difficile con le riduzioni usuali darebbe limiti inferiori oggi fuori portata. Quella prova è quindi difficile.</td></tr>
+<tr><td>2018</td><td>Hirahara</td><td>Prima riduzione "caso peggiore → caso medio" dentro NP che passa per la meta-complessità e aggira le barriere note.</td></tr>
+<tr><td>2018-19</td><td>Oliveira, Santhanam e altri</td><td>Amplificazione della difficoltà. Bloccata, per ora, dalla "barriera della località".</td></tr>
+<tr><td>2020</td><td>Liu e Pass</td><td>Funzioni a senso unico ⇔ K<sup>t</sup> difficile in media.</td></tr>
+<tr><td>2020</td><td>Allender</td><td>Rassegna: "The New Complexity Landscape around Circuit Minimization".</td></tr>
+<tr><td>2022</td><td>Hirahara</td><td>Una versione di MCSP con caselle non specificate è NP-difficile.</td></tr>
+<tr><td>2023</td><td>Hirahara</td><td>Le funzioni a senso unico si caratterizzano con la NP-difficoltà di un problema di complessità di Kolmogorov.</td></tr>
+<tr><td>2023-24</td><td>Chen, Hirahara e Ren; Li</td><td>Una classe esponenziale richiede circuiti di taglia quasi massima: tra i limiti inferiori più forti mai ottenuti.</td></tr>
+<tr><td>2024</td><td>Hirahara e Nanashima</td><td>Semplificazione del 2023 e collegamento con le prove a conoscenza zero.</td></tr>
+</table>
+
+<h2 id="aperto">6. Che cosa manca</h2>
+<div class="scheda aperto"><b class="et">I quattro tasselli aperti</b>
+<ol>
+<li><b>MCSP (o MINKT) è NP-difficile?</b> Il cuore di tutto. I metodi usuali sono bloccati da Kabanets e Cai.</li>
+<li><b>Caso peggiore = caso medio per NP?</b> Seguirebbe dalla NP-difficoltà di versioni approssimate.</li>
+<li><b>Superare la barriera della località</b>, per far scattare l'amplificazione.</li>
+<li><b>La crittografia esiste davvero?</b> Ora equivale a una domanda sulla compressione, ma resta aperta.</li>
+</ol></div>
+<div class="scheda chiave"><b class="et">Dove si colloca la tua intuizione</b>
+"La conoscenza riduce il dominio" è vera (Shannon). "Quanto costa trovare la conoscenza breve" è la domanda della meta-complessità.
+Se il tassello 1 andasse a posto, la difficoltà di trovare la conoscenza breve sarebbe collegata direttamente a P vs NP.</div>
+
+<h2 id="letture">7. Letture, in ordine</h2>
+<table>
+<tr><th>#</th><th>Che cosa</th><th>Perché</th><th>Livello</th></tr>
+<tr><td>1</td><td>Un capitolo introduttivo sulla complessità di Kolmogorov (per esempio i primi capitoli di Li e Vitányi, <i>An Introduction to Kolmogorov Complexity and Its Applications</i>)</td><td>Le basi della sezione 1</td><td>accessibile</td></tr>
+<tr><td>2</td><td><a href="https://www.cs.columbia.edu/~tal/3261/Impagliazzo5worlds.pdf">Impagliazzo, "A Personal View of Average-Case Complexity" (1995)</a></td><td>I cinque mondi, scritto in modo discorsivo</td><td>accessibile</td></tr>
+<tr><td>3</td><td><a href="https://eccc.weizmann.ac.il/report/2020/078/">Allender, rassegna su MCSP (2020)</a></td><td>Bibliografia commentata del campo</td><td>intermedio</td></tr>
+<tr><td>4</td><td><a href="https://arxiv.org/abs/2009.11514">Liu e Pass, "On One-way Functions and Kolmogorov Complexity" (2020)</a></td><td>Il primo ponte, leggere introduzione e enunciati</td><td>intermedio</td></tr>
+<tr><td>5</td><td><a href="https://eccc.weizmann.ac.il/report/2018/138">Hirahara, "Non-Black-Box Worst-Case to Average-Case Reductions within NP" (2018)</a></td><td>Il secondo ponte; leggere l'introduzione</td><td>avanzato</td></tr>
+<tr><td>6</td><td><a href="https://eccc.weizmann.ac.il/report/2023/037/">Hirahara, "Capturing One-Way Functions via NP-Hardness of Meta-Complexity" (2023)</a></td><td>Lo stato dell'arte; leggere l'introduzione</td><td>avanzato</td></tr>
+</table>
+<p class="tenue">Consiglio pratico: per gli articoli 4-6 leggi solo l'introduzione e gli enunciati dei teoremi. Le dimostrazioni sono per specialisti.</p>
+
+<h2 id="verifica">8. Verifica: sai rispondere?</h2>
+<details><summary>Perché quasi tutte le stringhe sono incomprimibili?</summary>
+<p>Le descrizioni più corte di n bit sono meno delle stringhe di n bit (2<sup>n</sup>−1 contro 2<sup>n</sup>). Al più una stringa su 2<sup>k</sup> si accorcia di k bit. È il principio dei cassetti.</p></details>
+<details><summary>Che differenza c'è tra un dato casuale vero e uno pseudo-casuale?</summary>
+<p>Il casuale vero non ha descrizioni brevi. Il pseudo-casuale ce l'ha (programma più seme), ma è difficile da trovare. La crittografia vive nel secondo caso.</p></details>
+<details><summary>Perché più potenza di calcolo non rompe la crittografia?</summary>
+<p>Se l'attacco è esponenziale, a chi difende basta allungare la chiave di poco (costo polinomiale), mentre chi attacca paga un fattore esponenziale. Solo un algoritmo nuovo, cioè conoscenza, cambierebbe la crescita.</p></details>
+<details><summary>Che cosa dice in una frase il risultato di Liu e Pass?</summary>
+<p>Esiste almeno una funzione a senso unico se e solo se calcolare la complessità di Kolmogorov con il tempo limitato è difficile in media.</p></details>
+<details><summary>In quale dei cinque mondi non esisterebbe nessuna crittografia, pur con problemi difficili?</summary>
+<p>Pessiland: NP è difficile in media, ma non si costruiscono funzioni a senso unico.</p></details>
+<details><summary>Che cos'è MCSP e perché è il simbolo del campo?</summary>
+<p>"Data una tabella di verità, esiste un circuito piccolo?" È il problema di calcolare la complessità di una funzione. Non si sa se sia NP-difficile, e risolverlo in un senso o nell'altro toccherebbe crittografia, caso medio e limiti inferiori.</p></details>
+<details><summary>Perché la tua frase "la conoscenza riduce il dominio" non basta per P vs NP?</summary>
+<p>Perché la riduzione è polinomiale solo se si conosce tutto tranne un numero logaritmico di bit, e la vera domanda è quanto costa ottenere quella conoscenza: è la meta-complessità.</p></details>
+
+<h2 id="glossario">Glossario minimo</h2>
+<table>
+<tr><th>Termine</th><th>Significato</th></tr>
+<tr><td>Funzione a senso unico</td><td>Facile da calcolare, difficile da invertire in media. Base di ogni crittografia.</td></tr>
+<tr><td>Caso peggiore / caso medio</td><td>Difficile su almeno un'istanza costruita apposta / difficile sulle istanze tipiche estratte da una distribuzione.</td></tr>
+<tr><td>Riduzione</td><td>Trasformare un problema in un altro, in fretta, conservando la risposta.</td></tr>
+<tr><td>NP-difficile</td><td>Almeno difficile quanto ogni problema di NP: se lo risolvi in fretta, risolvi in fretta tutto NP.</td></tr>
+<tr><td>P/poly</td><td>Problemi risolvibili da circuiti di taglia polinomiale, uno per ogni lunghezza dell'ingresso.</td></tr>
+<tr><td>Limite inferiore</td><td>Dimostrazione che un problema richiede almeno una certa quantità di risorse.</td></tr>
+<tr><td>Amplificazione della difficoltà</td><td>Fenomeno per cui un limite inferiore piccolo su un problema specifico ne implicherebbe uno enorme su NP.</td></tr>
+</table>
+</main>
+<footer>Guida di studio del progetto P vs NP. Le date e gli enunciati sono riportati in forma semplificata: per i dettagli valgono gli articoli originali elencati nella sezione 7.</footer>
+</body>
+</html>

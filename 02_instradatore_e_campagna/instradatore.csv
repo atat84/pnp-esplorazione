@@ -1,0 +1,27 @@
+formula,versione,variabili,passi_solo_cdcl,metodo_scelto,passi_instradatore,passi_riconoscimento,variabili_fuse,controllo,passi_solo_cpsat
+Cassetti (5),in chiaro,30,158,Conteggio,1,18976,0,mi fido del solver,1
+Cassetti (5),mescolata,30,139,Conteggio,1,18164,0,mi fido del solver,1
+Cassetti (5),invertita,30,160,Conteggio,1,18976,0,mi fido del solver,1
+Cassetti (5),mascherata E,60,20794,Conteggio,28,47067,25,mi fido del solver,1
+Cassetti (5),mascherata XOR,60,638782,Conteggio,1,27386,30,mi fido del solver,183531
+Cassetti (5),mascherata MAG,90,,Conteggio,1,602541,30,mi fido del solver,78446
+Parita' (30 nodi),in chiaro,45,968,Algebra (Gauss),30,7884,0,contraddizione ricontrollata,325
+Parita' (30 nodi),mescolata,45,760,Algebra (Gauss),30,7884,0,contraddizione ricontrollata,429
+Parita' (30 nodi),invertita,45,968,Algebra (Gauss),30,7884,0,contraddizione ricontrollata,343
+Parita' (30 nodi),mascherata E,90,86454,Gara: vince CDCL,942,15453,43,mi fido del solver,424
+Parita' (30 nodi),mascherata XOR,90,2102935,Algebra (Gauss),30,24108,45,contraddizione ricontrollata,366011
+Parita' (30 nodi),mascherata MAG,135,,Algebra (Gauss),30,358324,45,contraddizione ricontrollata,383093
+Regine (8),in chiaro,64,16,Conteggio,30,1826226,0,soluzione ricontrollata,1
+Regine (8),mescolata,64,5,Conteggio,16,3553345,0,soluzione ricontrollata,1
+Regine (8),invertita,64,8,Conteggio,30,1826226,0,soluzione ricontrollata,1
+Regine (8),mascherata E,128,1375,Conteggio,1326,1139022,18,soluzione ricontrollata,1
+Regine (8),mascherata XOR,128,4248,Conteggio,30,3400835,64,soluzione ricontrollata,1
+Regine (8),mascherata MAG,192,9720,Conteggio,30,44787943,64,soluzione ricontrollata,1
+Casuale (80 var.),in chiaro,80,226,Gara: vince CDCL,226,99537,0,soluzione ricontrollata,1
+Casuale (80 var.),mescolata,80,133,Gara: vince CDCL,133,99187,0,soluzione ricontrollata,1
+Casuale (80 var.),invertita,80,132,Gara: vince CDCL,132,99537,0,soluzione ricontrollata,1
+Casuale (80 var.),mascherata E,160,6967,Gara: vince CDCL,24,117800,80,soluzione ricontrollata,177
+Casuale (80 var.),mascherata XOR,160,50648,Gara: vince CDCL,130,151271,80,soluzione ricontrollata,14040
+Casuale (80 var.),mascherata MAG,240,8792,Gara: vince CDCL,74,1266666,80,soluzione ricontrollata,18841
+Cassetti binari (4),altra scrittura,10,57,Gara: vince CDCL,57,10960,0,mi fido del solver,1
+Cassetti binari (8),altra scrittura,27,6912,Gara: vince CDCL,6912,118008,0,mi fido del solver,6447
