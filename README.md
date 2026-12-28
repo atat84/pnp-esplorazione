@@ -25,14 +25,14 @@ da installare.
 
 ## Che cosa c'è dentro
 
-| Cartella | Contenuto |
-|---|---|
-| `01_esperimento_iniziale/` | Il primo esperimento: quattro famiglie di problemi, quattro metodi, quattro muri. |
-| `02_instradatore_e_campagna/` | Un programma che riconosce il tipo di problema e sceglie il metodo. Cinque giri di campagna "rosso contro blu" per cercare di romperlo. |
-| `03_layer_di_riduzione/` | L'idea di ridurre ogni problema a pochi "problemi primi": tredici formalizzazioni, tutte misurate. |
-| `04_storia_e_ipotesi/` | I 24 casi storici in cui un problema difficile è diventato facile, e che cosa hanno in comune. Le ipotesi che ne sono nate. La libreria di normalizzatori. |
-| `05_conoscenza_e_metacomplessita/` | "La conoscenza riduce il dominio": dove è vera, dove è falsa, e dove diventa un problema di ricerca aperto. |
-| `codice/` | Tutti gli script Python. |
+| Cartella | Contenuto | Documento da leggere |
+|---|---|---|
+| `01_esperimento_iniziale/` | Il primo esperimento: quattro famiglie di problemi, quattro metodi, quattro muri. | descritto in `articolo.md` |
+| `02_instradatore_e_campagna/` | Un programma che riconosce il tipo di problema e sceglie il metodo. Cinque giri di campagna "rosso contro blu" per romperlo, più un secondo avversario indipendente. | `campagna.md` |
+| `03_layer_di_riduzione/` | L'idea di ridurre ogni problema a pochi "problemi primi": tredici formalizzazioni, i backdoor misurati, compressione e larghezza di albero, le sette porte chiuse. | `layer_riduzione.md`, `esclusioni.md`, `predittore.md` |
+| `04_storia_e_ipotesi/` | I 24 casi storici in cui un problema difficile è diventato facile. Le ipotesi che ne sono nate: definizioni nuove, simmetrie, esponente. La libreria di normalizzatori e le formule casuali. Le dimostrazioni scritte dai modelli sono in `proposte_llm/`. | `storia_scoperte.md`, `normalizzatori.md`, `ipotesi1.md` |
+| `05_conoscenza_e_metacomplessita/` | "La conoscenza riduce il dominio": dove è vera, dove è falsa, e dove diventa ricerca aperta. Più una guida di studio che porta dalle basi allo stato dell'arte. | `conoscenza.md`, `metacomplessita.md`, `guida_studio.html` |
+| `codice/` | Tutti gli script Python, insieme perché si usano a vicenda. | — |
 
 ## Qualche risultato concreto
 

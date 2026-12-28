@@ -50,7 +50,7 @@ la conversazione privata di partenza), `.venv`, `__pycache__`,
 se si usa git.
 
 **Struttura della cartella** (riordinata il 27 dicembre 2026): vedi
-`LEGGIMI.md`, che fa da indice e può diventare il README del repository
+`README.md`, che fa da indice e può diventare il README del repository
 insieme all'articolo.
 
 **Avvertenza da mettere in evidenza nel README**, perché è il punto in cui un
