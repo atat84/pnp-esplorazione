@@ -50,3 +50,30 @@ Nella misura con i controlli **gratis** (limite ottimista, [nonlineare.py](../co
 Con il costo vero dei controlli il risparmio sparisce a queste taglie, perché ogni controllo costa decine di migliaia di operazioni. Ma la frazione cresce con n, e un costo polinomiale prima o poi perde contro un guadagno esponenziale. È l'unico segnale positivo oltre il lineare in tutta questa serie. Due avvertenze:
 - le istanze sono casuali: per questi metodi la teoria conosce istanze costruite apposta che richiedono sforzo esponenziale;
 - con n² soglie la misura è limitata da un tetto di calcolo che salta molti controlli.
+
+## Il prezzo vero dei limiti non lineari
+
+Codice: [codice/costo_sa.py](../codice/costo_sa.py) e la versione mirata in [codice/cascata_lp.py](../codice/cascata_lp.py). Dati: [costo_sa.csv](costo_sa.csv).
+
+**Renderli più economici.** Due accorgimenti:
+- **controllo mirato:** i vincoli si moltiplicano solo per i 3 interruttori liberi più pesanti, invece che per tutti. È un sottoinsieme dei vincoli del livello 1, quindi resta valido. A n = 18 taglia quasi quanto quello pieno (risparmio ottimista 5,7 contro 7,2) con circa un terzo del costo;
+- **solo se conviene:** si controlla un ramo solo se il lavoro che può salvare supera il prezzo.
+
+Con il prezzo vero, a n = 18, il risparmio resta zero. Conviene controllare solo i rami con almeno 15 interruttori liberi, e lì nessun limite taglia ancora.
+
+**A che n il guadagno supera il prezzo?** A profondità fissa in proporzione (ρ·n interruttori fissati), su rami presi a caso, misuriamo quanto si taglia e il rapporto "valore del taglio / prezzo". Tre istanze per punto, n^1,5 soglie dense.
+
+| n | pesi 1, ρ = 0,5: quota tagliata | rapporto (log2) | pesi 1000, ρ = 0,5: quota tagliata | rapporto (log2) |
+|---:|---:|---:|---:|---:|
+| 14 | 38% | −5,6 | 90% | −5,2 |
+| 16 | 62% | −4,7 | 98% | −4,5 |
+| 18 | 80% | −4,0 | 89% | −4,1 |
+| 20 | 94% | −3,3 | 91% | −3,4 |
+| 22 | 26% | −3,6 | 84% | −2,8 |
+| 24 | 30% | −2,8 | 80% | −2,1 |
+
+Il rapporto sale di circa 0,25–0,3 per ogni interruttore in più. Estrapolando in linea retta, il pareggio sarebbe tra **n ≈ 29 e n ≈ 35**.
+
+**Ma la quota tagliata a profondità fissa cala con n** (con pesi piccoli crolla dopo n = 20; con pesi grandi scende piano). Il taglio si sposta più in profondità, dove ogni ramo salvato vale meno. È ciò che la teoria prevede per un livello fisso della scala di Sherali e Adams sulle istanze casuali: per tenere il passo serve un livello che cresce con n, e il prezzo cresce con il livello.
+
+**Verdetto: ferita.** Il segnale c'è, ma l'estrapolazione è probabilmente ottimista e la curva potrebbe piegarsi prima del pareggio. Per saperlo bisognerebbe arrivare a n ≈ 30–35 con il calcolo vero, oltre ciò che il nostro codice in Python regge oggi. Servirebbe un motore scritto in un linguaggio veloce, con un risolutore lineare che riparta dalla soluzione del ramo padre.

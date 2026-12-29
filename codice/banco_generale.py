@@ -42,10 +42,13 @@ from predittore import (backdoor_su_n, bersaglio, disomogeneita_grado,  # noqa: 
 from rosso2 import amo_binario, catena_tseitin, xor_sovrapposto  # noqa: E402
 
 CARTELLA = "generale"
-GENERATORI = [os.path.join("proposte_llm", "famiglie_sconosciute", "B_gen.py"),
+GENERATORI = [os.path.join(os.path.dirname(os.path.abspath(__file__)), "invarianti.py"),   # per primo: invarianti lineari
+              os.path.join("proposte_llm", "famiglie_sconosciute", "B_gen.py"),
               os.path.join("proposte_llm", "famiglie_sconosciute", "A_gen.py"),
               os.path.join(os.path.dirname(os.path.abspath(__file__)), "gauss_gen.py"),
-              os.path.join(os.path.dirname(os.path.abspath(__file__)), "gauss_mod_gen.py")]
+              os.path.join(os.path.dirname(os.path.abspath(__file__)), "gauss_mod_gen.py"),
+              # ultima risorsa: usata solo se nessun generatore strutturato funziona
+              os.path.join(os.path.dirname(os.path.abspath(__file__)), "rete_sicurezza.py")]
 
 LIMITE_CLAUSOLE = 120_000
 LIMITE_SECONDI = 420        # per istanza: oltre, si passa avanti

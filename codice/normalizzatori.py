@@ -763,9 +763,31 @@ def normalizza(generatore, cnf, uscita=None, verboso=True):
     """`generatore` puo' essere un percorso o una lista di percorsi: per ogni
     combinazione di normalizzatori si provano i generatori nell'ordine."""
     generatori = [generatore] if isinstance(generatore, str) else list(generatore)
+    # la rete di sicurezza (prova del risolutore) si usa solo se nessun generatore
+    # strutturato funziona con nessuna combinazione di normalizzatori
+    reti = [g for g in generatori if os.path.basename(g).startswith("rete_")]
+    cercatori = [g for g in generatori if os.path.basename(g).startswith("invarianti")]
+    generatori = [g for g in generatori if g not in reti and g not in cercatori]
     variabili, clausole = leggi_cnf(cnf)
     tentativi = []
-    for combinazione in COMBINAZIONI:
+    if cercatori:
+        # invarianti lineari modulo p: rapidissimi e, quando ci sono, il certificato piu' corto.
+        # Il certificato e' algebrico (equazioni + moltiplicatori) e viene ricontrollato da zero.
+        sys.path.insert(0, os.path.dirname(os.path.abspath(cercatori[0])))
+        import invarianti
+        cert = invarianti.cerca(variabili, clausole)
+        if cert is not None and invarianti.verifica(clausole, cert):
+            if uscita:
+                with open(uscita, "w", encoding="utf-8") as f:
+                    json.dump(cert, f)
+            if verboso:
+                print("accettata con: invariante | " + cert["commento"])
+            return {"definizioni": [], "lemmi": [], "normalizzazione": [], "generatore": "invarianti.py",
+                    "certificato": cert, "dimensione": len(cert["equazioni"]), "diario": [cert["commento"]],
+                    "tentativi": tentativi}
+        tentativi.append(([], "invarianti.py: nessun invariante lineare modulo 2, 3, 5, 7"))
+    giri = [(c, generatori) for c in COMBINAZIONI] + [([], reti)] if reti else [(c, generatori) for c in COMBINAZIONI]
+    for combinazione, generatori in giri:
         risultato = None
         for gen in generatori:
             try:
@@ -801,6 +823,6 @@ if __name__ == "__main__":
     _r = normalizza(_gen if len(_gen) > 1 else _gen[0], sys.argv[2], sys.argv[3])
     if "definizioni" in _r:
         print("ESITO|" + (" + ".join(_r["normalizzazione"]) or "nessuno")
-              + "|" + _r.get("generatore", "") + "|" + str(len(_r["lemmi"])))
+              + "|" + _r.get("generatore", "") + "|" + str(_r.get("dimensione", len(_r["lemmi"]))))
     else:
         print("FALLITO|" + (_r["tentativi"][-1][1].replace("|", " ") if _r["tentativi"] else ""))

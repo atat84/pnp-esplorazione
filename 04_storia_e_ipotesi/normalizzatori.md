@@ -141,6 +141,27 @@ sempre lecita quando si dimostra che non c'è soluzione.
 Da 0 a 10 su 12. È il primo caso in cui il catalogo ci ha fatto scoprire un
 principio che mancava, e aggiungerlo è costato un pomeriggio.
 
+## Tre livelli e un cercatore di invarianti (30 dicembre 2026)
+
+Il layer ora prova, nell'ordine:
+
+1. **Il cercatore di invarianti lineari** ([codice/invarianti.py](../codice/invarianti.py)). Cerca da solo equazioni nascoste nella formula: dai gruppi "esattamente uno" (x1 + ... + xk = 1) e dai gruppi piccoli di clausole (tutte le equazioni lineari modulo p che valgono sulle loro soluzioni). Poi cerca, con l'eliminazione di Gauss modulo 2, 3, 5 e 7, una combinazione che dia "0 = numero diverso da 0". Il certificato (equazioni, clausole di provenienza, moltiplicatori) viene ricontrollato da zero da un verificatore indipendente.
+2. **I normalizzatori con i generatori strutturati** (Gauss modulo 2, [Gauss modulo q](../codice/gauss_mod_gen.py), cassetti, accoppiamento), con prove a lemmi verificate passo per passo.
+3. **La rete di sicurezza** ([codice/rete_sicurezza.py](../codice/rete_sicurezza.py)): la dimostrazione del risolutore Glucose, usata solo se tutto il resto fallisce.
+
+Sul catalogo il cercatore trova da solo, senza sapere che famiglia ha davanti:
+
+| famiglia | invariante | equazioni nel certificato |
+|---|---|---:|
+| Scacchiera mutilata 6 e 8 | modulo 3 (bianche meno nere = ±2) | 34 e 62 |
+| Conteggio modulo 3 | modulo 3 | 7 |
+| Conteggio modulo 4 | modulo 2 (9 oggetti, 4·blocchi = 9) | 9 |
+| Parità su grafo, Urquhart | modulo 2 | da 16 a 25 |
+
+Per il conteggio modulo 4 il generatore Gauss modulo q produceva 66.945 lemmi e 10 minuti di verifica: il cercatore lo chiude con 9 equazioni in 3 secondi. Per i cassetti non trova niente, come deve essere: richiedono invarianti di grado alto (teorema noto), e lì restano il generatore strutturato (560 lemmi) e la rete.
+
+La rete di sicurezza certifica le otto famiglie facili senza struttura (sassolini, ordinamento, fattorizzazione, somma di sottoinsiemi, XOR + 3-SAT, cassetti funzionali, le due casuali) con prove da 27 a 5.435 lemmi.
+
 ## Che cosa dimostra e che cosa no
 
 - **Dimostra** che la parte "scrittura" del problema si affronta bene con una

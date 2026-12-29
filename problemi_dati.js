@@ -112,9 +112,10 @@ const PROBLEMI = [
       { id: "c1", fase: 1, stato: "fatto", titolo: "39 riscritture su 39", testo: "Tre famiglie, tutte le riscritture note del progetto.", genera: ["c2"] },
       { id: "c2", fase: 2, stato: "fatto", titolo: "26 famiglie classiche", testo: "156 prove: 68 certificate, 69 non risolte, 9 oltre il tempo.", genera: ["c3", "c4"] },
       { id: "c3", fase: 3, stato: "fatto", titolo: "Prima scoperta: l'accoppiamento", testo: "La scacchiera mutilata e' un conteggio travestito. Normalizzatore aggiunto.", genera: ["c5"] },
-      { id: "c4", fase: 3, stato: "fatto", titolo: "Che cosa hanno in comune le non risolte", testo: "Manca una struttura di conteggio riconosciuta (uno a uno o modulo 2).", genera: ["c6", "c7", "c8"] },
+      { id: "c4", fase: 3, stato: "fatto", titolo: "Che cosa hanno in comune le non risolte", testo: "Manca una struttura di conteggio riconosciuta (uno a uno o modulo 2).", genera: ["c6", "c7", "c8", "c9"] },
       { id: "c6", fase: 3, stato: "fatto", titolo: "Gauss modulo q", testo: "Nuovo generatore: conteggio modulo 3 (7.409 lemmi) e modulo 4 (66.945 lemmi) certificati.", genera: ["c5"] },
-      { id: "c7", fase: 3, stato: "aperto", titolo: "Rete di sicurezza", testo: "Le facili senza struttura: usare la prova del risolutore.", genera: ["c5"] },
+      { id: "c7", fase: 3, stato: "fatto", titolo: "Rete di sicurezza", testo: "Otto famiglie facili certificate con la prova del risolutore.", genera: ["c5"] },
+      { id: "c9", fase: 3, stato: "fatto", titolo: "Cercatore di invarianti", testo: "Trova da solo parita', modulo 3, scacchiera: certificati da 7 a 62 equazioni.", genera: ["c5"] },
       { id: "c8", fase: 3, stato: "aperto", titolo: "Le davvero difficili", testo: "Ramsey e casuali grandi: nessuno conosce prove corte.", genera: ["c5"] },
       { id: "c5", fase: 4, stato: "traguardo", titolo: "Certificati dove i solver falliscono", testo: "Traguardo pratico, gia' raggiunto in piccolo.", genera: [] }
     ]
@@ -228,6 +229,8 @@ const PROBLEMI = [
     { titolo: "Laboratori H e H2: la cascata e i limiti combinati", dove: "04_storia_e_ipotesi/laboratorio_cascata.md", livello: "accessibile" },
     { titolo: "Il caso con una legge", dove: "04_storia_e_ipotesi/laboratorio_legge.md", livello: "accessibile" },
     { titolo: "Struttura contro casualita'", dove: "04_storia_e_ipotesi/laboratorio_struttura.md", livello: "accessibile" },
+    { titolo: "Le strade della semplificazione (Fourier, SVD, bisimulazione...)", dove: "04_storia_e_ipotesi/laboratorio_semplificazioni.md", livello: "accessibile" },
+    { titolo: "Il percettrone binario e il segno del margine", dove: "04_storia_e_ipotesi/laboratorio_percettrone.md", livello: "accessibile" },
     { titolo: "Williams, Non-Uniform ACC Circuit Lower Bounds (solo l'introduzione)", dove: "", livello: "avanzato" },
     { titolo: "La rassegna Algorithms versus Circuit Lower Bounds, che elenca i problemi aperti", dove: "", livello: "intermedio" }
   ],

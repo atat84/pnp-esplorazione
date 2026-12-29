@@ -78,7 +78,53 @@ def sa1_fattibile(A, b):
     return res.status != 2, M.nnz
 
 
-def cascata_combinata(n, W, t, q, combinati=True, conta_soluzioni=False, prezzo=10.0):
+def sa1_mirato(A, b, r):
+    """Livello 1 di Sherali e Adams ristretto: i vincoli si moltiplicano solo per gli
+    r interruttori liberi piu' pesanti (e per 1 meno ciascuno). E' un sottoinsieme
+    dei vincoli del livello 1, quindi resta un controllo valido, ma costa circa k/r
+    volte meno. Restituisce (fattibile, elementi non nulli)."""
+    from scipy.sparse import coo_matrix
+    m, k = A.shape
+    if m == 0:
+        return True, 0
+    if k == 0:
+        return bool(np.all(b <= 0)), 0
+    R = np.argsort(-np.abs(A).sum(axis=0))[:min(r, k)]
+    coppie = {}
+    for j in R:
+        for i in range(k):
+            if i != j:
+                key = (min(i, j), max(i, j))
+                if key not in coppie:
+                    coppie[key] = k + len(coppie)
+    P = {}
+    for (i, j), c in coppie.items():
+        P[(i, j)] = c; P[(j, i)] = c
+    righe, colonne, valori, rhs = [], [], [], []
+    riga = 0
+    for g in range(m):
+        nz = np.nonzero(A[g])[0]
+        for j in R:
+            # (A_g y - b_g) y_j >= 0
+            for i in nz:
+                righe.append(riga); colonne.append(j if i == j else P[(i, j)]); valori.append(A[g, i])
+            righe.append(riga); colonne.append(j); valori.append(-b[g]); rhs.append(0.0); riga += 1
+            # (A_g y - b_g)(1 - y_j) >= 0
+            for i in nz:
+                righe.append(riga); colonne.append(i); valori.append(A[g, i])
+                righe.append(riga); colonne.append(j if i == j else P[(i, j)]); valori.append(-A[g, i])
+            righe.append(riga); colonne.append(j); valori.append(b[g]); rhs.append(float(b[g])); riga += 1
+    for (i, j), c in coppie.items():
+        for a_, b_, v_ in ((i, c, 0.0), (j, c, 0.0)):
+            righe += [riga, riga]; colonne += [a_, b_]; valori += [1.0, -1.0]; rhs.append(v_); riga += 1
+        righe += [riga, riga, riga]; colonne += [c, i, j]; valori += [1.0, -1.0, -1.0]; rhs.append(-1.0); riga += 1
+    nv = k + len(coppie)
+    M = coo_matrix((np.array(valori, float), (np.array(righe), np.array(colonne))), shape=(riga, nv)).tocsr()
+    res = linprog(np.zeros(nv), A_ub=-M, b_ub=-np.array(rhs), bounds=[(0, 1)] * nv, method="highs")
+    return res.status != 2, M.nnz
+
+
+def cascata_combinata(n, W, t, q, combinati=True, conta_soluzioni=False, prezzo=10.0, solo_se_conviene=False, r_mirato=3):
     m = W.shape[0]
     ordine = np.argsort(-np.abs(W).sum(axis=0))
     Wo = W[:, ordine]
@@ -117,10 +163,19 @@ def cascata_combinata(n, W, t, q, combinati=True, conta_soluzioni=False, prezzo=
                 v = vive[i]
                 if v.sum() < 2:
                     continue            # con una soglia sola il controllo singolo basta gia'
+                if solo_se_conviene:
+                    # il controllo si fa solo se il lavoro che puo' salvare supera il suo prezzo stimato
+                    r_ = min(r_mirato, liberi) if combinati == "mirato" else liberi
+                    stima = 2 * v.sum() * r_ * (liberi + 1) + 7 * liberi * r_
+                    if (1 << liberi) * float(controlli_medi(v.sum(), q)) <= prezzo * stima:
+                        continue
                 programmi += 1
                 A_, b_ = Wl[v].astype(float), (t[v] - S[i][v]).astype(float)
                 if combinati == "sa1":
                     ok, nnz = sa1_fattibile(A_, b_)
+                    lavoro += prezzo * nnz
+                elif combinati == "mirato":
+                    ok, nnz = sa1_mirato(A_, b_, r_mirato)
                     lavoro += prezzo * nnz
                 else:
                     ok = fattibile_frazionario(A_, b_)
