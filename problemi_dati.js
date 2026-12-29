@@ -100,7 +100,7 @@ const PROBLEMI = [
     { nome: "L'aritmetica resta fuori", idea: "Somma di sottoinsiemi e fattorizzazione non hanno ne' conteggio ne' parita': hanno numeri. Potrebbero servire dimostrazioni di tipo aritmetico.", perche: "Sono le due famiglie piu' lontane dalle altre.", morte: "Se risultano risolte dal layer esistente, non c'e' niente di speciale." }
   ],
   prerequisiti: "Nessuno: il codice e' nostro e gira. Serve solo pazienza mentre il banco finisce.",
-  nostro: "Banco finito: 156 prove su 26 famiglie, 68 certificate. Le non risolte sono di tre tipi: facili ma senza un generatore (sassolini, ordinamento, aritmetica), conteggi in un modulo diverso da 2 (ora il generatore gauss_mod_gen.py certifica il modulo 3), davvero difficili (Ramsey, casuali). Il banco e' in codice/banco_generale.py, il catalogo in codice/catalogo.py, la libreria in codice/normalizzatori.py. La documentazione in 04_storia_e_ipotesi/normalizzatori.md.",
+  nostro: "Banco finito: 156 prove su 26 famiglie, 68 certificate. Le non risolte sono di tre tipi: facili ma senza un generatore (sassolini, ordinamento, aritmetica), conteggi in un modulo diverso da 2 (ora il generatore gauss_mod_gen.py certifica il modulo 3 in 6 secondi e il modulo 4 in 10 minuti, oltre il tetto di 7 minuti del banco), davvero difficili (Ramsey, casuali). Il banco e' in codice/banco_generale.py, il catalogo in codice/catalogo.py, la libreria in codice/normalizzatori.py. La documentazione in 04_storia_e_ipotesi/normalizzatori.md.",
   letture: [
     { titolo: "La libreria di normalizzatori", dove: "04_storia_e_ipotesi/normalizzatori.md", livello: "accessibile" },
     { titolo: "Le sette porte chiuse", dove: "03_layer_di_riduzione/esclusioni.md", livello: "accessibile" }
@@ -113,7 +113,7 @@ const PROBLEMI = [
       { id: "c2", fase: 2, stato: "fatto", titolo: "26 famiglie classiche", testo: "156 prove: 68 certificate, 69 non risolte, 9 oltre il tempo.", genera: ["c3", "c4"] },
       { id: "c3", fase: 3, stato: "fatto", titolo: "Prima scoperta: l'accoppiamento", testo: "La scacchiera mutilata e' un conteggio travestito. Normalizzatore aggiunto.", genera: ["c5"] },
       { id: "c4", fase: 3, stato: "fatto", titolo: "Che cosa hanno in comune le non risolte", testo: "Manca una struttura di conteggio riconosciuta (uno a uno o modulo 2).", genera: ["c6", "c7", "c8"] },
-      { id: "c6", fase: 3, stato: "fatto", titolo: "Gauss modulo q", testo: "Nuovo generatore: conteggio modulo 3 certificato (7.409 lemmi).", genera: ["c5"] },
+      { id: "c6", fase: 3, stato: "fatto", titolo: "Gauss modulo q", testo: "Nuovo generatore: conteggio modulo 3 (7.409 lemmi) e modulo 4 (66.945 lemmi) certificati.", genera: ["c5"] },
       { id: "c7", fase: 3, stato: "aperto", titolo: "Rete di sicurezza", testo: "Le facili senza struttura: usare la prova del risolutore.", genera: ["c5"] },
       { id: "c8", fase: 3, stato: "aperto", titolo: "Le davvero difficili", testo: "Ramsey e casuali grandi: nessuno conosce prove corte.", genera: ["c5"] },
       { id: "c5", fase: 4, stato: "traguardo", titolo: "Certificati dove i solver falliscono", testo: "Traguardo pratico, gia' raggiunto in piccolo.", genera: [] }
