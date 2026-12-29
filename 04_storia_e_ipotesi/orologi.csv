@@ -1,0 +1,19 @@
+funzione,k,t,solo 3,2 e 3 (orologio da 6),"2, 3, 5","2, 3, 5, 7",crescenti,primi_crescenti
+CONTROLLO. Porta O: almeno 1 acceso (letteratura: grado circa k^(1/r) con r primi),16,1,9,3,1,1,1,2 3 5
+CONTROLLO. Porta O: almeno 1 acceso (letteratura: grado circa k^(1/r) con r primi),32,1,27,3,2,1,1,2 3 5 7
+CONTROLLO. Porta O: almeno 1 acceso (letteratura: grado circa k^(1/r) con r primi),64,1,27,4,3,1,1,2 3 5 7
+CONTROLLO. Porta O: almeno 1 acceso (letteratura: grado circa k^(1/r) con r primi),128,1,81,8,3,1,1,2 3 5 7
+CONTROLLO. Porta O: almeno 1 acceso (letteratura: grado circa k^(1/r) con r primi),256,1,243,9,4,2,1,2 3 5 7 11
+CONTROLLO. Porta O: almeno 1 acceso (letteratura: grado circa k^(1/r) con r primi),512,1,243,16,5,3,1,2 3 5 7 11
+ESPERIMENTO. Soglia a meta': almeno k/2 accesi,16,8,9,9,9,8,9,2 3 5
+ESPERIMENTO. Soglia a meta': almeno k/2 accesi,32,16,27,27,25,16,16,2 3 5 7
+ESPERIMENTO. Soglia a meta': almeno k/2 accesi,64,32,54,36,32,32,32,2 3 5 7
+ESPERIMENTO. Soglia a meta': almeno k/2 accesi,128,64,81,81,81,64,64,2 3 5 7
+ESPERIMENTO. Soglia a meta': almeno k/2 accesi,256,128,243,243,130,130,130,2 3 5 7 11
+ESPERIMENTO. Soglia a meta': almeno k/2 accesi,512,256,486,256,256,256,256,2 3 5 7 11
+ESPERIMENTO. Soglia bassa: almeno k/4 accesi,16,4,9,8,5,5,5,2 3 5
+ESPERIMENTO. Soglia bassa: almeno k/4 accesi,32,8,27,27,25,9,9,2 3 5 7
+ESPERIMENTO. Soglia bassa: almeno k/4 accesi,64,16,27,27,25,25,25,2 3 5 7
+ESPERIMENTO. Soglia bassa: almeno k/4 accesi,128,32,81,64,50,36,36,2 3 5 7
+ESPERIMENTO. Soglia bassa: almeno k/4 accesi,256,64,243,243,125,98,98,2 3 5 7 11
+ESPERIMENTO. Soglia bassa: almeno k/4 accesi,512,128,243,243,150,150,132,2 3 5 7 11

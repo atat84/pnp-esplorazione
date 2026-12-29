@@ -388,3 +388,4 @@ capire dove sta il muro.
 
 Le ipotesi C e F sono state provate: vedi [laboratorio_motori.md](laboratorio_motori.md).
 In breve, l'ipotesi C è morta per la causa prevista: ogni motore veloce vuole la forma appiattita.
+Ipotesi A: [laboratorio_approssimati.md](laboratorio_approssimati.md). Tanti orologi piccoli: [laboratorio_orologi.md](laboratorio_orologi.md). Lo scenario illustrato: [scenario_soglie.html](../scenario_soglie.html).

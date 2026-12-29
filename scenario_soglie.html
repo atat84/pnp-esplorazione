@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contare modulo soglia? Lo scenario passo passo</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='7' fill='none' stroke='%231a5fb4' stroke-width='2'/%3E%3Cpath d='M8 8V3' stroke='%231a5fb4' stroke-width='2'/%3E%3C/svg%3E">
+<style>
+  :root { --testo:#1c1c1c; --tenue:#5b5b5b; --linea:#d6d6d6; --sfondo:#f7f6f3;
+          --blu:#1a5fb4; --verde:#0b6e4f; --ocra:#9a6700; --rosso:#b3261e; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family:"Segoe UI", system-ui, sans-serif; color:var(--testo); background:var(--sfondo); line-height:1.55; }
+  header, main, footer { max-width: 1000px; margin: 0 auto; padding: 0 26px; }
+  header { padding-top: 22px; }
+  .briciole { font-size: 13.5px; color: var(--tenue); margin-bottom: 10px; }
+  .briciole a { color: var(--blu); text-decoration: none; }
+  h1 { font-size: 29px; margin: 0 0 6px; }
+  .sommario { font-size: 17px; max-width: 800px; margin: 0 0 6px; }
+  h2 { font-size: 20px; margin: 34px 0 8px; padding-top: 11px; border-top: 1px solid var(--linea); }
+  h3 { font-size: 16.5px; margin: 0 0 6px; }
+  p, li { font-size: 15.3px; }
+  a { color: var(--blu); }
+  .analogia { background:#fff; border-left: 6px solid var(--ocra); border-radius: 9px; padding: 12px 17px; margin: 14px 0; }
+  .figura { background:#fff; border:1px solid var(--linea); border-radius:10px; padding: 12px; margin: 12px 0; overflow-x:auto; }
+  .figura figcaption { font-size: 13.5px; color: var(--tenue); margin-top: 6px; }
+  .formula { font-family: Consolas, "Cascadia Mono", monospace; background:#f3f2ee; border-radius:7px; padding: 9px 13px;
+             font-size: 15px; margin: 8px 0; overflow-x:auto; white-space: pre; }
+  .esito { display:grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 10px 0; }
+  .vince, .perde { background:#fff; border-radius:9px; padding: 11px 15px; border:1px solid var(--linea); }
+  .vince { border-left: 6px solid var(--verde); }
+  .perde { border-left: 6px solid var(--rosso); }
+  .vince > b:first-child, .perde > b:first-child { display:block; font-size: 12px; text-transform: uppercase; letter-spacing: .05em; margin-bottom: 3px; }
+  .vince > b:first-child { color: var(--verde); } .perde > b:first-child { color: var(--rosso); }
+  .idea { background:#fff; border:1px solid var(--linea); border-left: 6px solid var(--blu); border-radius: 10px; padding: 14px 18px; margin: 16px 0; }
+  table { border-collapse: collapse; width: 100%; background:#fff; font-size: 14.6px; margin: 8px 0; }
+  th, td { border: 1px solid var(--linea); padding: 7px 10px; text-align: left; vertical-align: top; }
+  th { background:#f0efea; }
+  td.num { text-align: right; font-variant-numeric: tabular-nums; }
+  .ok { color: var(--verde); font-weight: 600; } .no { color: var(--rosso); font-weight: 600; } .forse { color: var(--ocra); font-weight: 600; }
+  svg text { font-family: "Segoe UI", system-ui, sans-serif; }
+  footer { padding: 30px 26px 40px; font-size: 13.5px; color: var(--tenue); }
+  @media (max-width: 720px) { .esito { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="briciole"><a href="indice.html">Indice</a> · <a href="problema.html?id=algoritmi">Algoritmi che danno limiti inferiori</a> · Lo scenario</div>
+  <h1>Contare "modulo soglia"?</h1>
+  <p class="sommario">Un esempio concreto con 6 interruttori, passo passo: perché il trucco funziona contando modulo 3, perché si rompe sulle soglie, e che cosa succede provando a contare "modulo soglia" o a trasformare tutto prima del calcolo.</p>
+  <p style="font-size:13.5px;color:var(--tenue)">Ogni formula di questa pagina è controllata su tutti gli ingressi da <a href="codice/modulo_soglia.py">codice/modulo_soglia.py</a>.</p>
+</header>
+<main>
+
+<h2>0. Lo scenario</h2>
+<p>Sei interruttori, ognuno acceso (1) o spento (0). Una porta guarda gli interruttori e accende la lampadina oppure no. La domanda del gioco: <b>esiste un modo di sistemare gli interruttori che accenda la lampadina?</b> Le combinazioni sono 2⁶ = 64. Con 100 interruttori sarebbero più dei granelli di sabbia della Terra.</p>
+<div class="figura">
+<svg viewBox="0 0 900 200" width="900" height="200">
+  <defs><marker id="fr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#555"/></marker></defs>
+  <g id="interr">
+    <g transform="translate(30,20)"><rect width="70" height="22" rx="11" fill="#1a5fb4"/><circle cx="58" cy="11" r="8" fill="#fff"/><text x="-4" y="16" text-anchor="end" font-size="13">x1</text></g>
+    <g transform="translate(30,48)"><rect width="70" height="22" rx="11" fill="#1a5fb4"/><circle cx="58" cy="11" r="8" fill="#fff"/><text x="-4" y="16" text-anchor="end" font-size="13">x2</text></g>
+    <g transform="translate(30,76)"><rect width="70" height="22" rx="11" fill="#ccc"/><circle cx="12" cy="11" r="8" fill="#fff"/><text x="-4" y="16" text-anchor="end" font-size="13">x3</text></g>
+    <g transform="translate(30,104)"><rect width="70" height="22" rx="11" fill="#1a5fb4"/><circle cx="58" cy="11" r="8" fill="#fff"/><text x="-4" y="16" text-anchor="end" font-size="13">x4</text></g>
+    <g transform="translate(30,132)"><rect width="70" height="22" rx="11" fill="#ccc"/><circle cx="12" cy="11" r="8" fill="#fff"/><text x="-4" y="16" text-anchor="end" font-size="13">x5</text></g>
+    <g transform="translate(30,160)"><rect width="70" height="22" rx="11" fill="#ccc"/><circle cx="12" cy="11" r="8" fill="#fff"/><text x="-4" y="16" text-anchor="end" font-size="13">x6</text></g>
+  </g>
+  <path d="M105,31 L250,95 M105,59 L250,97 M105,87 L250,99 M105,115 L250,101 M105,143 L250,103 M105,171 L250,105" stroke="#999" fill="none"/>
+  <rect x="250" y="60" width="200" height="80" rx="12" fill="#fff" stroke="#333" stroke-width="2"/>
+  <text x="350" y="92" text-anchor="middle" font-size="15" font-weight="600">porta</text>
+  <text x="350" y="114" text-anchor="middle" font-size="13" fill="#555">somma = 1+1+0+1+0+0 = 3</text>
+  <path d="M450,100 L560,100" stroke="#555" stroke-width="2" marker-end="url(#fr)"/>
+  <circle cx="600" cy="100" r="30" fill="#fde68a" stroke="#9a6700" stroke-width="2"/>
+  <text x="600" y="105" text-anchor="middle" font-size="13">?</text>
+  <text x="660" y="70" font-size="13.5">porta "modulo 3": accende se la somma</text>
+  <text x="660" y="88" font-size="13.5">è 0, 3 o 6 → <tspan fill="#0b6e4f" font-weight="600">accesa</tspan></text>
+  <text x="660" y="122" font-size="13.5">porta "soglia 4": accende se almeno</text>
+  <text x="660" y="140" font-size="13.5">4 sono accesi → <tspan fill="#b3261e" font-weight="600">spenta</tspan></text>
+</svg>
+<figcaption>Lo stesso ingresso 110100 visto da due porte diverse. La porta "modulo 3" è quella dei circuiti ACC; la porta "soglia" è quella dei circuiti a soglia, come i neuroni artificiali.</figcaption>
+</div>
+
+<h2>1. Il trucco in tre mosse</h2>
+<div class="figura">
+<svg viewBox="0 0 900 120" width="900" height="120">
+  <defs><marker id="fb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1a5fb4"/></marker></defs>
+  <rect x="10" y="20" width="230" height="80" rx="10" fill="#fff" stroke="#333"/>
+  <text x="125" y="50" text-anchor="middle" font-size="14" font-weight="600">1. il circuito</text>
+  <text x="125" y="72" text-anchor="middle" font-size="12.5" fill="#555">porte su porte, tanti livelli</text>
+  <path d="M240,60 L320,60" stroke="#1a5fb4" stroke-width="2" marker-end="url(#fb)"/>
+  <text x="280" y="50" text-anchor="middle" font-size="11.5" fill="#1a5fb4">appiattire</text>
+  <rect x="320" y="20" width="260" height="80" rx="10" fill="#fff" stroke="#333"/>
+  <text x="450" y="50" text-anchor="middle" font-size="14" font-weight="600">2. una formula corta</text>
+  <text x="450" y="72" text-anchor="middle" font-size="12.5" fill="#555">pochi termini, ognuno "x2·x5"</text>
+  <path d="M580,60 L660,60" stroke="#1a5fb4" stroke-width="2" marker-end="url(#fb)"/>
+  <text x="620" y="50" text-anchor="middle" font-size="11.5" fill="#1a5fb4">contare</text>
+  <rect x="660" y="20" width="230" height="80" rx="10" fill="#fff" stroke="#333"/>
+  <text x="775" y="50" text-anchor="middle" font-size="14" font-weight="600">3. tutte le 2ⁿ insieme</text>
+  <text x="775" y="72" text-anchor="middle" font-size="12.5" fill="#555">2ⁿ più termini, non 2ⁿ per termini</text>
+</svg>
+<figcaption>Il motore della mossa 3 funziona sempre, purché i termini siano pochi. Tutta la partita si gioca nella mossa 2: quanto è corta la formula.</figcaption>
+</div>
+
+<h2>2. Successo: contare modulo 3</h2>
+<div class="analogia"><b>L'orologio a tre ore.</b> Ogni interruttore acceso fa avanzare la lancetta di un'ora. Dopo 3 si torna a 0. La porta "modulo 3" chiede solo: la lancetta è sullo 0?</div>
+<p>Nel mondo dell'orologio vale un fatto di Fermat: ogni numero che non è 0, elevato al quadrato, fa 1. Quindi:</p>
+<div class="formula">[somma sullo 0]  =  1 − (x1 + x2 + x3 + x4 + x5 + x6)²     (modulo 3)</div>
+<table>
+  <tr><th>ingresso</th><th>somma</th><th>1 − somma²</th><th>modulo 3</th><th>la porta dice</th></tr>
+  <tr><td>110100</td><td class="num">3</td><td class="num">1 − 9 = −8</td><td class="num">1</td><td class="ok">accesa (3 è sullo 0)</td></tr>
+  <tr><td>110000</td><td class="num">2</td><td class="num">1 − 4 = −3</td><td class="num">0</td><td class="ok">spenta (2 non è sullo 0)</td></tr>
+</table>
+<div class="esito">
+  <div class="vince"><b>Perché vince</b>Il quadrato resta un quadrato anche con mille interruttori: <strong>grado 2 sempre</strong>. Sviluppando, i termini sono solo coppie "xᵢ·xⱼ": con 14 interruttori sono 106. Il motore li conta in un attimo.</div>
+  <div class="perde"><b>Il limite</b>La formula guarda solo dove sta la lancetta, cioè il resto della somma diviso 3. Non sa quanti giri ha fatto la lancetta.</div>
+</div>
+
+<h2>3. Insuccesso: la soglia vista con l'orologio</h2>
+<div class="figura">
+<svg viewBox="0 0 900 190" width="900" height="190">
+  <text x="10" y="30" font-size="13" fill="#555">interruttori accesi</text>
+  <text x="10" y="78" font-size="13" fill="#555">lancetta (resto mod 3)</text>
+  <text x="10" y="150" font-size="13" fill="#555">soglia "almeno 4"</text>
+  <g font-size="15" text-anchor="middle">
+    <g transform="translate(200,0)"><text x="0" y="30">0</text><circle cx="0" cy="72" r="19" fill="#fff" stroke="#888"/><text x="0" y="78">0</text><rect x="-22" y="128" width="44" height="32" rx="6" fill="#eee"/><text x="0" y="150">no</text></g>
+    <g transform="translate(300,0)"><text x="0" y="30">1</text><circle cx="0" cy="72" r="19" fill="#dbeafe" stroke="#1a5fb4" stroke-width="3"/><text x="0" y="78" font-weight="700">1</text><rect x="-22" y="128" width="44" height="32" rx="6" fill="#eee"/><text x="0" y="150">no</text></g>
+    <g transform="translate(400,0)"><text x="0" y="30">2</text><circle cx="0" cy="72" r="19" fill="#fff" stroke="#888"/><text x="0" y="78">2</text><rect x="-22" y="128" width="44" height="32" rx="6" fill="#eee"/><text x="0" y="150">no</text></g>
+    <g transform="translate(500,0)"><text x="0" y="30">3</text><circle cx="0" cy="72" r="19" fill="#fff" stroke="#888"/><text x="0" y="78">0</text><rect x="-22" y="128" width="44" height="32" rx="6" fill="#eee"/><text x="0" y="150">no</text></g>
+    <g transform="translate(600,0)"><text x="0" y="30">4</text><circle cx="0" cy="72" r="19" fill="#dbeafe" stroke="#1a5fb4" stroke-width="3"/><text x="0" y="78" font-weight="700">1</text><rect x="-22" y="128" width="44" height="32" rx="6" fill="#fde2e1"/><text x="0" y="150" fill="#b3261e" font-weight="700">sì</text></g>
+    <g transform="translate(700,0)"><text x="0" y="30">5</text><circle cx="0" cy="72" r="19" fill="#fff" stroke="#888"/><text x="0" y="78">2</text><rect x="-22" y="128" width="44" height="32" rx="6" fill="#fde2e1"/><text x="0" y="150" fill="#b3261e" font-weight="700">sì</text></g>
+    <g transform="translate(800,0)"><text x="0" y="30">6</text><circle cx="0" cy="72" r="19" fill="#fff" stroke="#888"/><text x="0" y="78">0</text><rect x="-22" y="128" width="44" height="32" rx="6" fill="#fde2e1"/><text x="0" y="150" fill="#b3261e" font-weight="700">sì</text></g>
+  </g>
+  <path d="M300,96 Q450,118 600,96" stroke="#1a5fb4" stroke-dasharray="4 3" fill="none"/>
+  <text x="450" y="122" text-anchor="middle" font-size="12" fill="#1a5fb4">stessa lancetta, risposta diversa</text>
+</svg>
+<figcaption>Con 1 acceso e con 4 accesi la lancetta è nello stesso punto, ma la soglia deve rispondere in modo diverso. Nessuna formula che guarda solo la lancetta può farcela.</figcaption>
+</div>
+<p>Per distinguere 1 da 4 bisogna sapere <b>quanti giri</b> ha fatto la lancetta, cioè la seconda cifra della somma scritta in base 3. Nel mondo modulo 3 quella cifra si ottiene con un termine di grado 3: C(somma, 3) modulo 3 (teorema di Lucas). Con più interruttori serve la terza cifra (grado 9), poi la quarta (grado 27), e così via. Il grado cresce con il numero di interruttori.</p>
+<table>
+  <tr><th>interruttori</th><th>"lancetta sullo 0": termini</th><th>soglia: termini</th></tr>
+  <tr><td class="num">8</td><td class="num">37</td><td class="num">70 – 163</td></tr>
+  <tr><td class="num">14</td><td class="num">106</td><td class="num">5.189 – 8.437</td></tr>
+</table>
+<p style="font-size:13.5px;color:var(--tenue)">Dati dal <a href="04_storia_e_ipotesi/laboratorio_motori.md">laboratorio dei motori</a>, parte B. È il teorema di Razborov e Smolensky visto con i numeri.</p>
+
+<h2>4. La tua idea: contare "modulo soglia"</h2>
+<p>L'idea è cambiare l'orologio in modo che veda la soglia. Ci sono quattro modi di farlo. Per ognuno, la formula, dove vince e dove perde.</p>
+
+<div class="idea">
+  <h3>4a. Un orologio più grande della soglia</h3>
+  <p>Se l'orologio ha 7 ore e gli interruttori sono 6, la lancetta non fa mai il giro: la somma si vede intera. Con Fermat modulo 7:</p>
+  <div class="formula">[almeno 4] = (1 − (s−4)⁶) + (1 − (s−5)⁶) + (1 − (s−6)⁶)     (modulo 7, s = somma)</div>
+  <div class="esito">
+    <div class="vince"><b>Vince</b>È giusta su tutti i 64 ingressi (verificato). La soglia diventa una "porta modulo".</div>
+    <div class="perde"><b>Perde</b>Fermat modulo 7 costa grado 6: il grado è sempre "ore dell'orologio meno 1", e l'orologio deve essere più grande degli interruttori. Termini: 11 su 16, 42 su 64, 163 su 256, 638 su 1.024. Quasi tutti: niente da guadagnare.</div>
+  </div>
+</div>
+
+<div class="idea">
+  <h3>4b. Tanti orologi piccoli insieme (resti cinesi)</h3>
+  <p>Un orologio da 2 ore e uno da 3: la coppia di lancette distingue tutte le somme da 0 a 5. Con 5 interruttori:</p>
+  <div class="formula">[almeno 4] = [s pari]·[s resto 1 mod 3]  +  [s dispari]·[s resto 2 mod 3]
+            (s=4: pari, resto 1)          (s=5: dispari, resto 2)</div>
+  <div class="esito">
+    <div class="vince"><b>Vince</b>Ogni pezzo è cortissimo: "s pari" ha grado 1 nel mondo da 2 ore, "resto 1 mod 3" ha grado 2 nel mondo da 3 ore. Verificata su tutti i 32 ingressi.</div>
+    <div class="perde"><b>Perde</b>Il prodotto mescola due mondi: in un unico orologio non esiste una formula che li moltiplichi. Serve una porta E in più, cioè un livello di circuito in più. E gli orologi devono crescere: per 30.000 interruttori ne servono 6 (fino a 13 ore), per 10 milioni 8 (fino a 19).</div>
+  </div>
+  <p><b>Qui c'è qualcosa di vero.</b> Il trucco di Williams funziona per circuiti con orologi di qualunque taglia <i>fissa</i>, anche 6 ore, che è 2 × 3. Con orologi fissi però la soglia non si costruisce: nessuno sa dimostrare che sia impossibile, e "la maggioranza sta nei circuiti ACC?" è una domanda aperta. Con orologi che crescono lentamente insieme agli interruttori, la soglia si costruisce come sopra. <b>Quanto cresce allora il costo dell'appiattimento?</b> È una domanda precisa e misurabile: è la candidata naturale per il prossimo laboratorio.</p>
+  <p><b>Risultato del laboratorio.</b> Per le formule simmetriche la risposta è netta: ogni orologio, per vedere "almeno t accesi", ha bisogno di grado almeno t, qualunque sia la sua taglia e qualunque sia il numero di orologi. La tabella dei C(s, j) con s, j &lt; t è triangolare con 1 sulla diagonale, quindi una formula di grado minore di t che vale 0 sotto la soglia vale 0 ovunque. Con la porta O invece t = 1, e lì gli orologi funzionano davvero. Dettagli in <a href="04_storia_e_ipotesi/laboratorio_orologi.md">laboratorio_orologi.md</a>.</p>
+</div>
+
+<div class="idea">
+  <h3>4c. Un orologio che non gira: "massimo e più"</h3>
+  <p>Si cambia aritmetica: al posto di "per" si usa "più", al posto di "più" si usa "massimo". In questo mondo una soglia è naturale, perché è un confronto tra somme. Trovare un ingresso che fa scattare tutte le soglie diventa "trovare il massimo" di una tabella enorme.</p>
+  <div class="formula">esiste x con tutte le soglie?   ⇔   max sulle metà a, b di  min sulle soglie j di (Aⱼ(a) + Bⱼ(b) − tⱼ)  ≥ 0</div>
+  <div class="esito">
+    <div class="vince"><b>Vince</b>Le soglie si usano così come sono, senza appiattire. È il nostro motore "incontro a metà strada".</div>
+    <div class="perde"><b>Perde</b>Il conto in blocco diventa un confronto tra liste di m numeri ("domina in tutte le coordinate"), parente stretto del prodotto minimo-più tra tabelle. Per questi problemi non si conosce un algoritmo veramente più veloce quando m cresce: per il prodotto minimo-più è un'ipotesi famosa (cammini minimi tra tutte le coppie). Nel laboratorio, con 12 soglie, questo motore torna alla forza bruta.</div>
+  </div>
+</div>
+
+<div class="idea">
+  <h3>4d. Trasformare prima, senza appiattire</h3>
+  <table>
+    <tr><th>trasformazione</th><th>che cosa diventa la soglia</th><th>che cosa costa</th><th>esito</th></tr>
+    <tr><td>Ordinare gli interruttori</td><td>"guarda la casella numero 4": un solo interruttore</td><td>ordinare richiede circa log k livelli di confronti</td><td class="no">sposta il problema nella profondità</td></tr>
+    <tr><td>Ridurre i pesi</td><td>una maggioranza semplice</td><td>un livello in più (Goldmann, Håstad e Razborov)</td><td class="no">un livello in più è proprio ciò che non regge</td></tr>
+    <tr><td>Fissare a caso alcuni interruttori</td><td>quasi sempre una costante</td><td>funziona solo se i fili sono pochi</td><td class="forse">è il risultato del 2018: vince solo con pochi fili</td></tr>
+    <tr><td>Polinomio approssimato</td><td>una formula che sbaglia poco</td><td>polinomio fisso: grado circa k/4; polinomio a sorte: grado tra k^0,5 e k^0,63, ma impilando si moltiplica</td><td class="forse">viva solo con poche soglie (<a href="04_storia_e_ipotesi/laboratorio_approssimati.md">laboratorio A</a>)</td></tr>
+  </table>
+</div>
+
+<h2>5. Il quadro</h2>
+<table>
+  <tr><th>idea</th><th>formula corta?</th><th>vede la soglia?</th><th>stato</th></tr>
+  <tr><td>orologio a 3 ore (ACC)</td><td class="ok">sì, grado 2</td><td class="no">no</td><td>il successo di Williams</td></tr>
+  <tr><td>orologio più grande della soglia</td><td class="no">no, grado pieno</td><td class="ok">sì</td><td class="no">morta</td></tr>
+  <tr><td>tanti orologi piccoli</td><td class="no">no: grado almeno t (dimostrato)</td><td class="ok">sì</td><td class="no">morta per le formule simmetriche; aperta solo senza simmetria (<a href="04_storia_e_ipotesi/laboratorio_orologi.md">laboratorio</a>)</td></tr>
+  <tr><td>massimo e più</td><td class="ok">non serve</td><td class="ok">sì</td><td class="no">il motore non è più veloce</td></tr>
+  <tr><td>trasformare prima</td><td>dipende</td><td>sì</td><td class="forse">tutte pagano in profondità o in fili</td></tr>
+  <tr><td>polinomi a sorte</td><td class="forse">più corta: circa radice di k</td><td class="ok">sì, quasi sempre</td><td class="forse">viva solo con poche soglie</td></tr>
+  <tr><td>cascata: restrizioni + polinomi a sorte</td><td>?</td><td>?</td><td class="forse">laboratorio H, da fare</td></tr>
+</table>
+<p>Lo schema è sempre lo stesso: <b>formula corta e capacità di vedere la soglia non stanno insieme</b>. Ogni idea guadagna una delle due e paga con l'altra. Per questo il problema è aperto da più di dieci anni. I laboratori lo hanno confermato in tre mondi diversi: per vedere "almeno t accesi" serve grado almeno t, con polinomi esatti, con un orologio o con tanti. Solo i polinomi a sorte scendono sotto, e solo se le soglie sono poche. La casella ancora aperta alla nostra portata è la cascata di metodi (laboratorio H).</p>
+
+</main>
+<footer><a href="indice.html">Indice</a> · <a href="problema.html?id=algoritmi">La scheda del problema</a> · <a href="04_storia_e_ipotesi/laboratorio_motori.md">Il laboratorio dei motori</a> · <a href="codice/modulo_soglia.py">Le verifiche</a></footer>
+</body>
+</html>
