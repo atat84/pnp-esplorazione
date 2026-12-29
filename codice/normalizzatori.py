@@ -51,6 +51,28 @@ from definizioni import clausole_definizione           # noqa: E402
 from instradatore import smaschera                     # noqa: E402
 
 
+def esegui_con_limite(comando, limite):
+    """Come subprocess.run con un limite di tempo, ma uccide l'INTERO albero
+    di processi. Su Windows serve davvero: l'eseguibile dell'ambiente virtuale
+    e' un tramite che ne lancia un altro, e uccidendo solo il primo il secondo
+    resta attaccato ai tubi e l'attesa non finisce mai.
+    Restituisce (codice, uscita, errori); codice None vuol dire oltre il tempo."""
+    p = subprocess.Popen(comando, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
+    try:
+        uscita, errori = p.communicate(timeout=limite)
+        return p.returncode, uscita, errori
+    except subprocess.TimeoutExpired:
+        subprocess.run(["taskkill", "/F", "/T", "/PID", str(p.pid)], capture_output=True)
+        try:
+            uscita, errori = p.communicate(timeout=20)
+        except subprocess.TimeoutExpired:
+            uscita, errori = "", ""
+        return None, uscita, errori
+
+
+LIMITE_GENERATORE = 150     # secondi per un singolo generatore di prove
+
+
 class Fallito(Exception):
     pass
 
@@ -707,9 +729,12 @@ def prova_combinazione(generatore, variabili, clausole, combinazione):
         cnf = os.path.join(d, "n.cnf")
         out = os.path.join(d, "p.json")
         _scrivi_cnf(cnf, stato.prossima - 1, orientate)
-        esito = subprocess.run([sys.executable, "-I", generatore, cnf, out], capture_output=True, text=True)
-        if esito.returncode != 0:
-            ultima = (esito.stderr.strip().splitlines() or ["?"])[-1]
+        codice, _, errori = esegui_con_limite([sys.executable, "-I", generatore, cnf, out],
+                                              LIMITE_GENERATORE)
+        if codice is None:
+            raise Fallito(f"generatore oltre i {LIMITE_GENERATORE} s")
+        if codice != 0:
+            ultima = (errori.strip().splitlines() or ["?"])[-1]
             raise Fallito(f"generatore rifiuta: {ultima[:90]}")
         with open(out, encoding="utf-8") as f:
             p = json.load(f)
@@ -769,4 +794,13 @@ def normalizza(generatore, cnf, uscita=None, verboso=True):
 
 
 if __name__ == "__main__":
-    normalizza(sys.argv[1], sys.argv[2], sys.argv[3])
+    # Uso: normalizzatori.py <generatore[,generatore...]> <istanza.cnf> <prova.json>
+    # Stampa una riga finale che comincia con ESITO o FALLITO, cosi' chi lo
+    # lancia da fuori (con un limite di tempo) puo' leggerne il risultato.
+    _gen = sys.argv[1].split(",")
+    _r = normalizza(_gen if len(_gen) > 1 else _gen[0], sys.argv[2], sys.argv[3])
+    if "definizioni" in _r:
+        print("ESITO|" + (" + ".join(_r["normalizzazione"]) or "nessuno")
+              + "|" + _r.get("generatore", "") + "|" + str(len(_r["lemmi"])))
+    else:
+        print("FALLITO|" + (_r["tentativi"][-1][1].replace("|", " ") if _r["tentativi"] else ""))

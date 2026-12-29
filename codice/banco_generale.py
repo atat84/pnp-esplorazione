@@ -21,6 +21,7 @@ import io
 import math
 import os
 import random
+import subprocess
 import sys
 import time
 
@@ -31,6 +32,7 @@ import matplotlib.pyplot as plt
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import normalizzatori                                       # noqa: E402
+from normalizzatori import esegui_con_limite                # noqa: E402
 from catalogo import CATALOGO                               # noqa: E402
 from catena_parita import controlla_file                    # noqa: E402
 from instradatore import inverti, maschera_xor, mescola     # noqa: E402
@@ -45,6 +47,8 @@ GENERATORI = [os.path.join("proposte_llm", "famiglie_sconosciute", "B_gen.py"),
               os.path.join(os.path.dirname(os.path.abspath(__file__)), "gauss_gen.py")]
 
 LIMITE_CLAUSOLE = 120_000
+LIMITE_SECONDI = 420        # per istanza: oltre, si passa avanti
+# (le istanze buone piu' lente osservate finora stavano sotto i 4 minuti)
 
 MASCHERE = [("in chiaro", lambda v, c: (v, c)),
             ("negate", inverti),
@@ -60,23 +64,50 @@ def scrivi(percorso, v, c):
 
 
 def misura_struttura(v, c):
+    """Le misure costose si saltano sulle formule enormi: la larghezza d'albero
+    e il pre-processamento sono quadratici o peggio, e su clausole lunghe
+    costerebbero ore senza aggiungere niente."""
+    grande = len(c) > 4000 or max(len(x) for x in c) > 20
     y, conflitti, esito, _ = bersaglio(c)
     return dict(conflitti=conflitti, esito_solver=esito,
-                backdoor=backdoor_su_n(v, c), treewidth=treewidth_su_n(v, c),
+                backdoor=backdoor_su_n(v, c),
+                treewidth=None if grande else treewidth_su_n(v, c),
                 disomogeneita=round(disomogeneita_grado(v, c), 4),
                 larghezza_imparata=round(larghezza_clausole_imparate(v, c), 2),
-                resistenza=round(resistenza_pre_elaborazione(v, c), 3))
+                resistenza=None if grande else round(resistenza_pre_elaborazione(v, c), 3))
+
+
+def salva(righe):
+    with open("banco_generale.csv", "w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=list(righe[0].keys()))
+        w.writeheader()
+        w.writerows(righe)
+
+
+def gia_fatte():
+    """Riprende da dove si era fermato: legge le istanze gia' nel csv."""
+    if not os.path.exists("banco_generale.csv"):
+        return [], set()
+    with open("banco_generale.csv", encoding="utf-8") as f:
+        righe = list(csv.DictReader(f))
+    return righe, {(r["famiglia"], r["maschera"]) for r in righe}
 
 
 def main():
     rapido = "--rapido" in sys.argv
     os.makedirs(CARTELLA, exist_ok=True)
     maschere = MASCHERE[:3] if rapido else MASCHERE
-    righe = []
+    righe, fatte = ([], set()) if "--daccapo" in sys.argv else gia_fatte()
+    if fatte:
+        print(f"riprendo: {len(fatte)} istanze gia' fatte", flush=True)
     for nome, gruppo, crea in CATALOGO:
+        if all((nome, m) in fatte for m, _ in maschere):
+            continue
         v0, c0 = crea()
         base = misura_struttura(v0, c0)
         for mnome, mf in maschere:
+            if (nome, mnome) in fatte:
+                continue
             random.seed(hash((nome, mnome)) & 0xFFFF)
             # alcune riscritture espandono ogni clausola in 2^lunghezza:
             # sulle famiglie con clausole lunghe la formula esplode e non ha
@@ -95,39 +126,47 @@ def main():
             cnf = os.path.join(CARTELLA, etichetta + ".cnf")
             prova = os.path.join(CARTELLA, etichetta + ".json")
             scrivi(cnf, v, c)
+            # Il layer gira in un processo a parte, con un limite di tempo: una
+            # sola famiglia patologica non deve bloccare tutte le altre.
             t0 = time.perf_counter()
-            try:
-                r = normalizzatori.normalizza(GENERATORI, cnf, prova, verboso=False)
-            except Exception as e:
-                r = {"tentativi": [([], f"ERRORE {type(e).__name__}: {str(e)[:60]}")]}
-            tempo = time.perf_counter() - t0
-            if "definizioni" in r:
+            esito = come = motivo = ""
+            lemmi = 0
+            codice, testo, errori = esegui_con_limite(
+                [sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                                              "normalizzatori.py"),
+                 ",".join(GENERATORI), cnf, prova], LIMITE_SECONDI)
+            uscita = [r for r in testo.splitlines() if r.startswith(("ESITO|", "FALLITO|"))]
+            if codice is None:
+                esito, come = "oltre il tempo", "-"
+                motivo = f"nessuna combinazione completata entro {LIMITE_SECONDI} s"
+            elif not uscita:
+                esito, come = "non risolta", "-"
+                motivo = ("errore: " + (errori.strip().splitlines() or ["?"])[-1])[:70]
+            elif uscita[-1].startswith("ESITO|"):
+                _, combinazione, generatore, quanti = uscita[-1].split("|")
                 with contextlib.redirect_stdout(io.StringIO()):
                     ok = controlla_file(cnf, prova)
                 esito = "certificato" if ok else "RIFIUTATO"
-                come = (" + ".join(r["normalizzazione"]) or "nessuno") + " / " + r.get("generatore", "")
-                lemmi = len(r["lemmi"])
-                motivo = ""
+                come = combinazione + " / " + generatore
+                lemmi = int(quanti)
             else:
-                esito, come, lemmi = "non risolta", "-", 0
-                motivo = r["tentativi"][-1][1][:70] if r["tentativi"] else ""
-                if os.path.exists(prova):
-                    os.remove(prova)
+                esito, come = "non risolta", "-"
+                motivo = uscita[-1].split("|", 1)[1][:70]
+            tempo = time.perf_counter() - t0
+            if esito != "certificato" and os.path.exists(prova):
+                os.remove(prova)
             riga = dict(famiglia=nome, gruppo=gruppo, maschera=mnome, variabili=v, clausole=len(c),
                         esito=esito, come=come, lemmi=lemmi, secondi=round(tempo, 1), motivo=motivo, **base)
             righe.append(riga)
             print(f"{nome:<28} {mnome:<22} {esito:<12} [{come}] {lemmi} lemmi  {riga['secondi']}s  {motivo}", flush=True)
-    with open("banco_generale.csv", "w", newline="", encoding="utf-8") as f:
-        w = csv.DictWriter(f, fieldnames=list(righe[0].keys()))
-        w.writeheader()
-        w.writerows(righe)
+            salva(righe)          # dopo ogni istanza, cosi' niente va perso
     riassunto(righe)
     disegna(righe)
 
 
 def riassunto(righe):
     risolte = [r for r in righe if r["esito"] == "certificato"]
-    no = [r for r in righe if r["esito"] == "non risolta"]
+    no = [r for r in righe if r["esito"] in ("non risolta", "oltre il tempo")]
     saltate = [r for r in righe if r["esito"] == "non applicabile"]
     print(f"\nrisolte {len(risolte)} su {len(righe) - len(saltate)} provate "
           f"({len(saltate)} saltate perche' la riscrittura esplodeva)")

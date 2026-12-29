@@ -26,7 +26,9 @@ MODELLI = {
 
 
 def esterno(dest):
-    return dest.startswith(("http://", "https://", "mailto:", "data:", "#")) or not dest
+    # "${...}" e "{{...}}" sono segnaposto riempiti dal programma, non percorsi
+    return (dest.startswith(("http://", "https://", "mailto:", "data:", "#"))
+            or "${" in dest or "{{" in dest or not dest)
 
 
 def controlla(radice="."):

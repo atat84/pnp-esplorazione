@@ -4,6 +4,12 @@ Una riga per sessione di lavoro, dalla più recente. Comprese le cose che non
 hanno funzionato: sono la parte più utile.
 
 ## 29 dicembre 2026
+- Sito navigabile: `indice.html` come porta d'ingresso, e una scheda per
+  ognuno dei dieci problemi aperti, con la sua corsa dedicata. Le schede
+  dicono che cosa e' gia' fallito e da dove partire.
+- Repository ripulito: gli appunti di strategia non sono materiale di
+  ricerca e sono usciti dalla parte pubblica. Inserito nell'articolo
+  l'indirizzo vero del repository, che era rimasto un segnaposto.
 - Immagini dell'articolo rotte dalla riorganizzazione delle cartelle:
   corrette, e aggiunto `codice/collegamenti.py` che controlla tutti i rimandi
   nei documenti. Aggiunti tre grafici all'articolo dove il testo li richiama.

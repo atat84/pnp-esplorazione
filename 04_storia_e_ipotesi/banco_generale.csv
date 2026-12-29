@@ -1,7 +1,57 @@
 famiglia,gruppo,maschera,variabili,clausole,esito,come,lemmi,secondi,motivo,conflitti,esito_solver,backdoor,treewidth,disomogeneita,larghezza_imparata,resistenza
-Cassetti densi 7,conteggio,in chiaro,56,204,certificato,nessuno / B_gen.py,560,0.1,,7406,UNSAT,0.7142857142857143,0.625,0.0,14.67,1.5
-Cassetti densi 7,conteggio,negate,56,204,certificato,nessuno / B_gen.py,560,0.1,,7406,UNSAT,0.7142857142857143,0.625,0.0,14.67,1.5
-Cassetti densi 7,conteggio,XOR,112,1808,certificato,lineare / B_gen.py,3972,7.6,,7406,UNSAT,0.7142857142857143,0.625,0.0,14.67,1.5
-Cassetti densi 9,conteggio,in chiaro,90,415,certificato,nessuno / B_gen.py,1545,0.3,,258231,UNSAT,0.7777777777777778,0.6333333333333333,0.0,24.47,1.0
-Cassetti densi 9,conteggio,negate,90,415,certificato,nessuno / B_gen.py,1545,0.3,,258231,UNSAT,0.7777777777777778,0.6333333333333333,0.0,24.47,1.0
-Cassetti densi 9,conteggio,XOR,180,6740,certificato,lineare / B_gen.py,14610,120.6,,258231,UNSAT,0.7777777777777778,0.6333333333333333,0.0,24.47,1.0
+Cassetti densi 7,conteggio,in chiaro,56,204,certificato,nessuno / B_gen.py,560,1.4,,7406,UNSAT,0.7142857142857143,0.625,0.0,14.67,1.5
+Cassetti densi 7,conteggio,negate,56,204,certificato,nessuno / B_gen.py,560,1.4,,7406,UNSAT,0.7142857142857143,0.625,0.0,14.67,1.5
+Cassetti densi 7,conteggio,XOR,112,1808,certificato,lineare / B_gen.py,3972,10.3,,7406,UNSAT,0.7142857142857143,0.625,0.0,14.67,1.5
+Cassetti densi 7,conteggio,catena di Tseitin,300,448,certificato,passaggio prudente / B_gen.py,804,1.7,,7406,UNSAT,0.7142857142857143,0.625,0.0,14.67,1.5
+Cassetti densi 7,conteggio,XOR sovrapposto,113,1540,certificato,lineare / B_gen.py,3644,14.6,,7406,UNSAT,0.7142857142857143,0.625,0.0,14.67,1.5
+Cassetti densi 7,conteggio,al massimo uno binario,77,176,certificato,al massimo uno / B_gen.py,756,2.1,,7406,UNSAT,0.7142857142857143,0.625,0.0,14.67,1.5
+Cassetti densi 9,conteggio,in chiaro,90,415,certificato,nessuno / B_gen.py,1545,1.6,,258231,UNSAT,0.7777777777777778,0.6333333333333333,0.0,24.47,1.0
+Cassetti densi 9,conteggio,negate,90,415,certificato,nessuno / B_gen.py,1545,1.5,,258231,UNSAT,0.7777777777777778,0.6333333333333333,0.0,24.47,1.0
+Cassetti densi 9,conteggio,XOR,90,415,non applicabile,-,0,0,riscrittura esplosiva su clausole da 9 letterali,258231,UNSAT,0.7777777777777778,0.6333333333333333,0.0,24.47,1.0
+Cassetti densi 9,conteggio,catena di Tseitin,575,900,certificato,passaggio prudente / B_gen.py,2030,2.3,,258231,UNSAT,0.7777777777777778,0.6333333333333333,0.0,24.47,1.0
+Cassetti densi 9,conteggio,XOR sovrapposto,90,415,non applicabile,-,0,0,riscrittura esplosiva su clausole da 9 letterali,258231,UNSAT,0.7777777777777778,0.6333333333333333,0.0,24.47,1.0
+Cassetti densi 9,conteggio,al massimo uno binario,126,370,certificato,al massimo uno / B_gen.py,1950,2.3,,258231,UNSAT,0.7777777777777778,0.6333333333333333,0.0,24.47,1.0
+Cassetti funzionali 7,conteggio,in chiaro,56,372,non risolta,-,0,12.1,gauss_gen.py: generatore rifiuta: un gruppo non e' esattamente un'equa,5435,UNSAT,0.7142857142857143,0.625,0.0,16.5,1.0
+Cassetti funzionali 7,conteggio,negate,56,372,non risolta,-,0,12.1,gauss_gen.py: generatore rifiuta: un gruppo non e' esattamente un'equa,5435,UNSAT,0.7142857142857143,0.625,0.0,16.5,1.0
+Cassetti funzionali 7,conteggio,XOR,112,2480,non risolta,-,0,105.7,gauss_gen.py: generatore rifiuta: un gruppo non e' esattamente un'equa,5435,UNSAT,0.7142857142857143,0.625,0.0,16.5,1.0
+Cassetti funzionali 7,conteggio,catena di Tseitin,468,784,non risolta,-,0,20.2,gauss_gen.py: generatore rifiuta: un gruppo non e' esattamente un'equa,5435,UNSAT,0.7142857142857143,0.625,0.0,16.5,1.0
+Cassetti funzionali 7,conteggio,XOR sovrapposto,113,2204,non risolta,-,0,87.8,gauss_gen.py: generatore rifiuta: un gruppo non e' esattamente un'equa,5435,UNSAT,0.7142857142857143,0.625,0.0,16.5,1.0
+Cassetti funzionali 7,conteggio,al massimo uno binario,101,344,non risolta,-,0,7.2,gauss_gen.py: generatore rifiuta: un gruppo non e' esattamente un'equa,5435,UNSAT,0.7142857142857143,0.625,0.0,16.5,1.0
+Cassetti su grafo grado 3,conteggio,in chiaro,63,113,certificato,nessuno / B_gen.py,222,1.2,,51,UNSAT,0.3333333333333333,0.19047619047619047,0.3325,3.53,0.652
+Cassetti su grafo grado 3,conteggio,negate,63,113,certificato,nessuno / B_gen.py,214,1.2,,51,UNSAT,0.3333333333333333,0.19047619047619047,0.3325,3.53,0.652
+Cassetti su grafo grado 3,conteggio,XOR,126,536,certificato,lineare / B_gen.py,1194,2.8,,51,UNSAT,0.3333333333333333,0.19047619047619047,0.3325,3.53,0.652
+Cassetti su grafo grado 3,conteggio,catena di Tseitin,197,247,certificato,al massimo uno / B_gen.py,302,2.1,,51,UNSAT,0.3333333333333333,0.19047619047619047,0.3325,3.53,0.652
+Cassetti su grafo grado 3,conteggio,XOR sovrapposto,127,526,certificato,lineare / B_gen.py,1165,2.7,,51,UNSAT,0.3333333333333333,0.19047619047619047,0.3325,3.53,0.652
+Cassetti su grafo grado 3,conteggio,al massimo uno binario,92,147,certificato,al massimo uno / B_gen.py,305,1.9,,51,UNSAT,0.3333333333333333,0.19047619047619047,0.3325,3.53,0.652
+Cassetti su grafo grado 4,conteggio,in chiaro,84,196,certificato,nessuno / B_gen.py,1069,1.2,,2215,UNSAT,0.5,0.2976190476190476,0.2747,9.82,1.06
+Cassetti su grafo grado 4,conteggio,negate,84,196,certificato,nessuno / B_gen.py,1073,1.8,,2215,UNSAT,0.5,0.2976190476190476,0.2747,9.82,1.06
+Cassetti su grafo grado 4,conteggio,XOR,168,1036,certificato,lineare / B_gen.py,2882,5.4,,2215,UNSAT,0.5,0.2976190476190476,0.2747,9.82,1.06
+Cassetti su grafo grado 4,conteggio,catena di Tseitin,322,434,certificato,passaggio prudente / B_gen.py,1237,2.0,,2215,UNSAT,0.5,0.2976190476190476,0.2747,9.82,1.06
+Cassetti su grafo grado 4,conteggio,XOR sovrapposto,169,996,certificato,lineare / B_gen.py,2822,4.1,,2215,UNSAT,0.5,0.2976190476190476,0.2747,9.82,1.06
+Cassetti su grafo grado 4,conteggio,al massimo uno binario,123,234,certificato,al massimo uno / B_gen.py,1193,2.5,,2215,UNSAT,0.5,0.2976190476190476,0.2747,9.82,1.06
+Cassetti su grafo grado 5,conteggio,in chiaro,85,239,certificato,nessuno / B_gen.py,1581,1.7,,14280,UNSAT,0.6,0.3411764705882353,0.2106,13.67,1.053
+Cassetti su grafo grado 5,conteggio,negate,85,239,certificato,nessuno / B_gen.py,1448,1.4,,14280,UNSAT,0.6,0.3411764705882353,0.2106,13.67,1.053
+Cassetti su grafo grado 5,conteggio,XOR,170,1432,certificato,lineare / B_gen.py,4100,5.4,,14280,UNSAT,0.6,0.3411764705882353,0.2106,13.67,1.053
+Cassetti su grafo grado 5,conteggio,catena di Tseitin,375,529,certificato,passaggio prudente / B_gen.py,1879,2.2,,14280,UNSAT,0.6,0.3411764705882353,0.2106,13.67,1.053
+Cassetti su grafo grado 5,conteggio,XOR sovrapposto,171,1352,certificato,lineare / B_gen.py,4029,5.4,,14280,UNSAT,0.6,0.3411764705882353,0.2106,13.67,1.053
+Cassetti su grafo grado 5,conteggio,al massimo uno binario,125,262,certificato,al massimo uno / B_gen.py,1820,2.7,,14280,UNSAT,0.6,0.3411764705882353,0.2106,13.67,1.053
+Scacchiera mutilata 6,conteggio,in chiaro,56,172,certificato,accoppiamento / B_gen.py,241,3.2,,46,UNSAT,0.42857142857142855,0.17857142857142858,0.2231,3.87,0.969
+Scacchiera mutilata 6,conteggio,negate,56,172,certificato,passaggio + fusione a coppie + fusione E + accoppiamento + lineare + logaritmica + al massimo uno / B_gen.py,272,6.4,,46,UNSAT,0.42857142857142855,0.17857142857142858,0.2231,3.87,0.969
+Scacchiera mutilata 6,conteggio,XOR,112,928,certificato,passaggio + fusione a coppie + fusione E + accoppiamento + lineare + logaritmica + al massimo uno / B_gen.py,1924,11.3,,46,UNSAT,0.42857142857142855,0.17857142857142858,0.2231,3.87,0.969
+Scacchiera mutilata 6,conteggio,catena di Tseitin,272,388,certificato,passaggio + accoppiamento / B_gen.py,435,6.7,,46,UNSAT,0.42857142857142855,0.17857142857142858,0.2231,3.87,0.969
+Scacchiera mutilata 6,conteggio,XOR sovrapposto,113,878,non risolta,-,0,13.4,gauss_gen.py: generatore rifiuta: un gruppo non e' esattamente un'equa,46,UNSAT,0.42857142857142855,0.17857142857142858,0.2231,3.87,0.969
+Scacchiera mutilata 6,conteggio,al massimo uno binario,112,240,certificato,passaggio + accoppiamento / B_gen.py,411,6.3,,46,UNSAT,0.42857142857142855,0.17857142857142858,0.2231,3.87,0.969
+Scacchiera mutilata 8,conteggio,in chiaro,108,344,certificato,accoppiamento / B_gen.py,1002,3.3,,1002,UNSAT,0.4444444444444444,0.10185185185185185,0.1903,7.83,1.033
+Scacchiera mutilata 8,conteggio,negate,108,344,certificato,passaggio + fusione a coppie + fusione E + accoppiamento + lineare + logaritmica + al massimo uno / B_gen.py,1108,7.6,,1002,UNSAT,0.4444444444444444,0.10185185185185185,0.1903,7.83,1.033
+Scacchiera mutilata 8,conteggio,XOR,216,1888,certificato,passaggio + fusione a coppie + fusione E + accoppiamento + lineare + logaritmica + al massimo uno / B_gen.py,4507,22.1,,1002,UNSAT,0.4444444444444444,0.10185185185185185,0.1903,7.83,1.033
+Scacchiera mutilata 8,conteggio,catena di Tseitin,544,780,certificato,passaggio + accoppiamento / B_gen.py,1569,11.6,,1002,UNSAT,0.4444444444444444,0.10185185185185185,0.1903,7.83,1.033
+Scacchiera mutilata 8,conteggio,XOR sovrapposto,217,1842,non risolta,-,0,23.4,gauss_gen.py: generatore rifiuta: un gruppo non e' esattamente un'equa,1002,UNSAT,0.4444444444444444,0.10185185185185185,0.1903,7.83,1.033
+Scacchiera mutilata 8,conteggio,al massimo uno binario,220,476,certificato,passaggio + accoppiamento / B_gen.py,1353,6.9,,1002,UNSAT,0.4444444444444444,0.10185185185185185,0.1903,7.83,1.033
+Conteggio modulo 3,conteggio,in chiaro,35,742,non risolta,-,0,28.1,gauss_gen.py: generatore rifiuta: un gruppo non e' esattamente un'equa,57,UNSAT,0.8857142857142857,0.9142857142857143,0.0,15.19,0.733
+Conteggio modulo 3,conteggio,negate,35,742,non risolta,-,0,28.5,gauss_gen.py: generatore rifiuta: un gruppo non e' esattamente un'equa,57,UNSAT,0.8857142857142857,0.9142857142857143,0.0,15.19,0.733
+Conteggio modulo 3,conteggio,XOR,35,742,non applicabile,-,0,0,riscrittura esplosiva su clausole da 15 letterali,57,UNSAT,0.8857142857142857,0.9142857142857143,0.0,15.19,0.733
+Conteggio modulo 3,conteggio,catena di Tseitin,868,1575,non risolta,-,0,262.7,gauss_gen.py: generatore rifiuta: un gruppo non e' esattamente un'equa,57,UNSAT,0.8857142857142857,0.9142857142857143,0.0,15.19,0.733
+Conteggio modulo 3,conteggio,XOR sovrapposto,35,742,non applicabile,-,0,0,riscrittura esplosiva su clausole da 15 letterali,57,UNSAT,0.8857142857142857,0.9142857142857143,0.0,15.19,0.733
+Conteggio modulo 3,conteggio,al massimo uno binario,181,661,non risolta,-,0,46.2,gauss_gen.py: generatore rifiuta: gruppo troppo grande (15 variabili),57,UNSAT,0.8857142857142857,0.9142857142857143,0.0,15.19,0.733
+Conteggio modulo 4,conteggio,in chiaro,126,13869,oltre il tempo,-,0,14080.8,nessuna combinazione completata entro 420 s,316,UNSAT,0.9682539682539683,,0.0,71.03,
+Conteggio modulo 4,conteggio,negate,126,13869,oltre il tempo,-,0,420.6,nessuna combinazione completata entro 420 s,316,UNSAT,0.9682539682539683,,0.0,71.03,

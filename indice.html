@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>P vs NP: la corsa ai traguardi</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2 8h9M8 4l4 4-4 4' stroke='%231a5fb4' stroke-width='2' fill='none'/%3E%3C/svg%3E">
+<style>
+  :root { --testo:#1c1c1c; --tenue:#5b5b5b; --linea:#d6d6d6; --sfondo:#f7f6f3;
+          --blu:#1a5fb4; --verde:#0b6e4f; --ocra:#9a6700; --rosso:#b3261e; --viola:#6a3d9a; --oro:#8a6d1f; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family:"Segoe UI", system-ui, sans-serif; color:var(--testo); background:var(--sfondo); line-height:1.5; }
+  header, main, footer { max-width: 1120px; margin: 0 auto; padding: 0 26px; }
+  header { padding-top: 34px; }
+  h1 { font-size: 31px; margin: 0 0 8px; }
+  header p.occhiello { color: var(--tenue); font-size: 16px; max-width: 760px; margin: 0 0 4px; }
+  h2 { font-size: 21px; margin: 40px 0 6px; padding-top: 12px; border-top: 1px solid var(--linea); }
+  h2 + p { color: var(--tenue); margin: 0 0 14px; font-size: 15px; }
+  a { color: var(--blu); }
+  .griglia { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); }
+  .carta { background:#fff; border:1px solid var(--linea); border-left: 6px solid var(--c, #999); border-radius: 10px;
+           padding: 14px 16px; text-decoration: none; color: inherit; display:block; }
+  .carta:hover { border-color: #999; box-shadow: 0 3px 12px rgba(0,0,0,.07); }
+  .carta h3 { margin: 0 0 4px; font-size: 16.5px; }
+  .carta p { margin: 0; font-size: 13.8px; color: #333; }
+  .riga-meta { display:flex; justify-content: space-between; align-items:center; gap: 10px; margin-top: 9px;
+               font-size: 12px; color: var(--tenue); }
+  .stelle { color: #b45309; letter-spacing: 1.5px; font-size: 13px; }
+  .porta { font-size: 11.5px; background:#f0efea; border-radius: 999px; padding: 2px 9px; }
+  .traguardi { display:grid; gap:10px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+  .traguardo { background:#fdf6e3; border: 2px solid var(--oro); border-radius: 10px; padding: 12px 14px; }
+  .traguardo b { display:block; font-size: 16px; margin-bottom: 3px; }
+  .traguardo span { font-size: 13.4px; color:#444; }
+  .mappe { display:grid; gap:10px; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+  .mappa { background:#fff; border:1px solid var(--linea); border-radius:10px; padding: 13px 15px; text-decoration:none; color:inherit; }
+  .mappa:hover { border-color:#999; }
+  .mappa b { display:block; font-size: 15.5px; margin-bottom: 3px; }
+  .mappa span { font-size: 13.4px; color: #444; }
+  ul.doc { list-style:none; padding:0; margin:0; display:grid; gap:7px; grid-template-columns: repeat(auto-fit, minmax(300px,1fr)); }
+  ul.doc li { background:#fff; border:1px solid var(--linea); border-radius:8px; padding:9px 12px; font-size:14px; }
+  ul.doc b { display:block; }
+  ul.doc span { color: var(--tenue); font-size: 13px; }
+  .avviso { background:#fdf3d8; border-left: 6px solid var(--ocra); border-radius: 8px; padding: 12px 16px; margin: 18px 0 0; font-size: 14.5px; }
+  footer { color: var(--tenue); font-size: 13px; padding-top: 20px; padding-bottom: 46px; margin-top: 34px; border-top: 1px solid var(--linea); }
+</style>
+</head>
+<body>
+<header>
+  <h1>P vs NP: la corsa ai traguardi</h1>
+  <p class="occhiello">Il diario di un'esplorazione fatta da un non specialista insieme a un assistente IA.
+  Qui ci sono i traguardi, le strade percorse, quelle che si sono chiuse, e per ogni problema ancora aperto
+  una scheda che dice da dove partire.</p>
+  <div class="avviso"><b>Avvertenza.</b> Nessun esperimento qui dentro dimostra niente su P vs NP. Un esperimento
+  puo' uccidere un'ipotesi, non confermarla. Dove un risultato sembrava nuovo e si e' rivelato gia' noto,
+  l'abbiamo scritto invece di toglierlo.</div>
+</header>
+
+<main>
+  <h2>I traguardi</h2>
+  <p>Dove si vuole arrivare. Due sono i grandi, due sono piu' vicini.</p>
+  <div class="traguardi">
+    <div class="traguardo"><b>P &ne; NP</b><span>Un limite inferiore superpolinomiale per un problema di NP. E' dove puntano quasi tutte le strade ancora vive.</span></div>
+    <div class="traguardo"><b>P = NP</b><span>Un algoritmo veloce per SAT, con dimostrazione su ogni istanza. Nessuna strada nota ci punta.</span></div>
+    <div class="traguardo"><b>Sapere in quale dei cinque mondi viviamo</b><span>Traguardo intermedio reale: deciderebbe se la crittografia esiste davvero.</span></div>
+    <div class="traguardo"><b>Solver verificati piu' forti</b><span>Traguardo pratico, alla nostra portata. In piccolo ci siamo gia' arrivati.</span></div>
+  </div>
+
+  <h2>I problemi da risolvere</h2>
+  <p>Ognuno ha la sua scheda: che cos'e', a che punto siamo, che cosa e' gia' fallito, che cosa servirebbe,
+  da dove partire, e la sua corsa dedicata. Le stelle dicono quanto e' duro.</p>
+  <div class="griglia" id="problemi"></div>
+
+  <h2>Le tre mappe</h2>
+  <p>Tre modi di guardare la stessa ricerca.</p>
+  <div class="mappe">
+    <a class="mappa" href="mappa_flusso.html"><b>La corsa verso i traguardi</b><span>Da sinistra a destra il tempo logico: dove ogni strada nasce, quanto vive, dove si chiude, cosa genera.</span></a>
+    <a class="mappa" href="mappa_traguardi.html"><b>Le strade per colonne</b><span>Dalle nostre idee ai ponti teorici fino ai traguardi.</span></a>
+    <a class="mappa" href="mappa_ricerca.html"><b>Tutte le strade in dettaglio</b><span>L'albero completo, con lo stato di ciascuna e su cosa si basa.</span></a>
+  </div>
+
+  <h2>Da leggere</h2>
+  <p>Il racconto, il metodo e le guide.</p>
+  <ul class="doc">
+    <li><b><a href="articolo.md">L'articolo</a></b><span>Il racconto di tutto il percorso, senza formule. Se leggi una cosa sola, leggi questa.</span></li>
+    <li><b><a href="05_conoscenza_e_metacomplessita/guida_studio.html">Guida di studio</a></b><span>Dalle basi allo stato dell'arte sulla meta-complessita', con domande di autoverifica.</span></li>
+    <li><b><a href="piano_ricerca.md">Il metodo</a></b><span>Sei controlli per uccidere o promuovere un'ipotesi, e lo stato di tutte le strade percorse.</span></li>
+    <li><b><a href="strade_in_corso.md">Che cosa approfondire</a></b><span>Priorita' e strade chiuse, per decidere dove spendere il tempo.</span></li>
+    <li><b><a href="SFIDE.md">Le sfide aperte</a></b><span>Contributi precisi che servono davvero. La prima e' rompere il nostro sistema.</span></li>
+    <li><b><a href="DIARIO.md">Il diario</a></b><span>Giorno per giorno, comprese le cose che non hanno funzionato.</span></li>
+  </ul>
+</main>
+
+<footer id="piede"></footer>
+
+<script src="problemi_dati.js"></script>
+<script>
+const COLORI = { 2: "var(--verde)", 3: "var(--ocra)", 4: "var(--blu)", 5: "var(--rosso)" };
+const contenitore = document.getElementById("problemi");
+const ordinati = [...PROBLEMI].sort((a, b) => a.stelle - b.stelle);
+ordinati.forEach(p => {
+  const a = document.createElement("a");
+  a.className = "carta";
+  a.href = "problema.html?id=" + p.id;
+  a.style.setProperty("--c", COLORI[p.stelle] || "#999");
+  a.innerHTML = `<h3>${p.titolo}</h3><p>${p.sommario}</p>
+    <div class="riga-meta">
+      <span class="stelle" title="quanto e' duro">${"\u2605".repeat(p.stelle)}${"\u2606".repeat(5 - p.stelle)}</span>
+      <span class="porta">porta a: ${p.porta}</span>
+    </div>`;
+  contenitore.append(a);
+});
+const nostri = PROBLEMI.filter(p => p.chi.includes("noi")).length;
+document.getElementById("piede").innerHTML =
+  `<b>${PROBLEMI.length}</b> problemi con scheda, di cui <b>${nostri}</b> su cui stiamo lavorando noi. ` +
+  `Ogni scheda ha la sua corsa dedicata, che cresce man mano che approfondiamo. ` +
+  `Codice e dati: <a href="https://github.com/atat84/pnp-esplorazione">github.com/atat84/pnp-esplorazione</a>.`;
+</script>
+</body>
+</html>

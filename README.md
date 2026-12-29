@@ -14,14 +14,21 @@ il codice, i dati, e soprattutto l'elenco delle strade che si sono chiuse.
 
 | | |
 |---|---|
+| **[indice.html](indice.html)** | **Il punto di partenza.** I traguardi, i dieci problemi aperti con la loro scheda, le mappe e i documenti. Si apre con un doppio clic. |
 | **[articolo.md](articolo.md)** | Il racconto, in prima persona e senza formule. Se leggi una cosa sola, leggi questa. |
 | **[mappa_flusso.html](mappa_flusso.html)** | La corsa verso i traguardi: dove ogni strada è nata, quanto è vissuta, dove si è chiusa, cosa ha generato. Dieci strade aperte hanno una **scheda del mistero** con cosa è già fallito e da dove partire. |
 | **[mappa_traguardi.html](mappa_traguardi.html)** | La stessa storia per colonne, dalle nostre strade ai quattro traguardi. |
 | **[mappa_ricerca.html](mappa_ricerca.html)** | Tutte le strade in dettaglio, ad albero, con lo stato di ciascuna. |
 | **[strade_in_corso.md](strade_in_corso.md)** | Che cosa conviene approfondire adesso e che cosa è chiuso. |
 
-Le tre mappe si aprono con un doppio clic: sono pagine singole, senza niente
-da installare.
+Tutte le pagine si aprono con un doppio clic: sono pagine singole, senza
+niente da installare.
+
+**Le schede dei problemi.** Ogni problema ancora aperto ha una pagina sua, con
+che cos'e', a che punto siamo, che cosa e' gia' stato provato e perche' e'
+fallito, che cosa servirebbe, da dove partire con ipotesi gia' abbozzate, e
+una **corsa dedicata** che mostra come quel problema si e' sviluppato e dove
+porta. Si arriva da [indice.html](indice.html).
 
 ## Che cosa c'è dentro
 

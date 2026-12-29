@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scheda del problema</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='7' fill='%23b45309'/%3E%3Ctext x='8' y='12' font-size='11' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='bold'%3E?%3C/text%3E%3C/svg%3E">
+<style>
+  :root { --testo:#1c1c1c; --tenue:#5b5b5b; --linea:#d6d6d6; --sfondo:#f7f6f3;
+          --blu:#1a5fb4; --verde:#0b6e4f; --ocra:#9a6700; --rosso:#b3261e; --oro:#8a6d1f; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family:"Segoe UI", system-ui, sans-serif; color:var(--testo); background:var(--sfondo); line-height:1.55; }
+  header, main, footer { max-width: 1060px; margin: 0 auto; padding: 0 26px; }
+  header { padding-top: 22px; }
+  .briciole { font-size: 13.5px; color: var(--tenue); margin-bottom: 10px; }
+  .briciole a { color: var(--blu); text-decoration: none; }
+  h1 { font-size: 30px; margin: 0 0 6px; }
+  .riga-capo { display:flex; flex-wrap:wrap; gap: 10px 16px; align-items:center; margin-bottom: 8px; }
+  .stelle { color:#b45309; letter-spacing:2px; font-size:17px; }
+  .porta { background:#111; color:#fff; border-radius:999px; padding:3px 12px; font-size:12.5px; }
+  .chi { font-size:12.5px; color:var(--tenue); text-transform:uppercase; letter-spacing:.04em; }
+  .sommario { font-size: 17px; max-width: 800px; margin: 0 0 6px; }
+  h2 { font-size: 20px; margin: 34px 0 8px; padding-top: 11px; border-top: 1px solid var(--linea); }
+  p, li { font-size: 15.3px; }
+  a { color: var(--blu); }
+  .analogia { background:#fff; border-left: 6px solid var(--ocra); border-radius: 9px; padding: 13px 17px; margin: 14px 0; }
+  .analogia b { display:block; font-size: 15.5px; margin-bottom: 3px; }
+  table { border-collapse: collapse; width: 100%; background:#fff; font-size: 14.6px; margin: 8px 0; }
+  th, td { border: 1px solid var(--linea); padding: 8px 10px; text-align: left; vertical-align: top; }
+  th { background:#f0efea; }
+  .ipotesi { background:#fff; border:1px solid var(--linea); border-left: 6px solid var(--blu); border-radius: 9px;
+             padding: 12px 16px; margin: 11px 0; }
+  .ipotesi h3 { margin: 0 0 5px; font-size: 16.5px; }
+  .ipotesi dl { margin: 6px 0 0; display: grid; grid-template-columns: max-content 1fr; gap: 3px 12px; }
+  .ipotesi dt { font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--tenue); padding-top: 3px; }
+  .ipotesi dd { margin: 0; font-size: 14.6px; }
+  .corsa { background:#fff; border:1px solid var(--linea); border-radius: 10px; padding: 8px 10px 14px; overflow-x: auto; }
+  svg { display:block; }
+  .fascia { fill: #f3f2ee; }
+  .fascia-nome { font-size: 11.5px; font-weight:700; fill:#3a3a3a; text-transform:uppercase; letter-spacing:.04em; }
+  .nodo-t { font-size: 12.4px; fill:#1c1c1c; }
+  .nodo-d { font-size: 11.4px; fill:#555; }
+  .legenda { display:flex; gap:14px; flex-wrap:wrap; font-size:12.5px; color:var(--tenue); margin: 6px 0 2px; }
+  .legenda i { font-style:normal; display:inline-flex; align-items:center; gap:5px; }
+  .pallino { width:11px; height:11px; border-radius:3px; display:inline-block; }
+  .altri-problemi { display:grid; gap:9px; grid-template-columns: repeat(auto-fit, minmax(250px,1fr)); }
+  .altri-problemi a { background:#fff; border:1px solid var(--linea); border-radius:8px; padding:9px 12px;
+                      text-decoration:none; color:inherit; font-size:14px; }
+  .altri-problemi a:hover { border-color:#999; }
+  .altri-problemi span { color:#b45309; letter-spacing:1px; font-size:12px; display:block; }
+  footer { color: var(--tenue); font-size: 13px; padding-top: 16px; padding-bottom: 44px; margin-top: 30px; border-top: 1px solid var(--linea); }
+</style>
+</head>
+<body>
+<header>
+  <div class="briciole"><a href="indice.html">&larr; tutti i problemi</a></div>
+  <div id="capo"></div>
+</header>
+<main id="corpo"></main>
+<footer id="piede"></footer>
+
+<script src="problemi_dati.js"></script>
+<script>
+const STATI = {
+  fatto:     { nome: "fatto",              c: "#3d3d3d", bg: "#ececec" },
+  corso:     { nome: "lo stiamo facendo",  c: "#1a5fb4", bg: "#e6effb" },
+  aperto:    { nome: "aperto",             c: "#9a6700", bg: "#fdf3d8" },
+  chiuso:    { nome: "si e' chiuso",       c: "#b3261e", bg: "#fbeceb" },
+  traguardo: { nome: "traguardo",          c: "#8a6d1f", bg: "#fdf6e3" },
+};
+const id = new URLSearchParams(location.search).get("id");
+const p = PROBLEMI.find(x => x.id === id) || PROBLEMI[0];
+document.title = p.titolo + " | P vs NP";
+
+const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x !== undefined) e.innerHTML = x; return e; };
+const lista = v => "<ul>" + v.map(x => "<li>" + x + "</li>").join("") + "</ul>";
+
+// intestazione
+document.getElementById("capo").innerHTML = `
+  <h1>${p.titolo}</h1>
+  <div class="riga-capo">
+    <span class="stelle" title="quanto e' duro">${"\u2605".repeat(p.stelle)}${"\u2606".repeat(5 - p.stelle)}</span>
+    <span class="porta">se si risolve, porta a: ${p.porta}</span>
+    <span class="chi">${p.chi === "noi" ? "ci lavoriamo noi" : p.chi === "altri" ? "ricerca di altri" : "noi e altri"}</span>
+  </div>
+  <p class="sommario">${p.sommario}</p>`;
+
+// corpo
+const c = document.getElementById("corpo");
+c.append(el("div", "analogia", `<b>${p.analogia.titolo}</b>${p.analogia.testo}`));
+
+c.append(el("h2", "", "Il problema"));
+p.problema.forEach(t => c.append(el("p", "", t)));
+
+c.append(el("h2", "", "A che punto siamo"));
+p.stato_attuale.forEach(t => c.append(el("p", "", t)));
+
+c.append(el("h2", "", "Che cosa &egrave; gi&agrave; stato provato"));
+c.append(el("table", "", "<tr><th>Tentativo</th><th>Come &egrave; andata</th></tr>" +
+  p.provato.map(x => `<tr><td>${x.cosa}</td><td>${x.esito}</td></tr>`).join("")));
+
+c.append(el("h2", "", "Che cosa servirebbe"));
+c.append(el("div", "", lista(p.serve)));
+
+c.append(el("h2", "", "Da dove partire: le ipotesi"));
+c.append(el("p", "", "Ognuna ha il criterio di morte scritto prima, come nel nostro metodo. " +
+  "Non sono proposte da seguire alla cieca: sono appigli per inventarne altre."));
+p.ipotesi.forEach((h, i) => {
+  c.append(el("div", "ipotesi", `<h3>${i + 1}. ${h.nome}</h3>
+    <dl><dt>idea</dt><dd>${h.idea}</dd>
+        <dt>perch&eacute;</dt><dd>${h.perche}</dd>
+        <dt>muore se</dt><dd>${h.morte}</dd></dl>`));
+});
+
+c.append(el("h2", "", "La corsa dedicata"));
+c.append(el("p", "", "Da sinistra a destra: come si &egrave; sviluppato questo problema e dove porta. " +
+  "Cresce man mano che lo approfondiamo."));
+c.append(disegnaCorsa(p.corsa));
+
+c.append(el("h2", "", "Prima di cominciare"));
+c.append(el("p", "", "<b>Che cosa serve sapere:</b> " + p.prerequisiti));
+if (p.nostro) c.append(el("p", "", "<b>Che cosa abbiamo gi&agrave; noi:</b> " + p.nostro));
+if (p.letture && p.letture.length) {
+  c.append(el("h2", "", "Letture, in ordine"));
+  c.append(el("table", "", "<tr><th>Che cosa</th><th>Dove</th><th>Livello</th></tr>" +
+    p.letture.map(l => `<tr><td>${l.titolo}</td><td>${l.dove ? `<a href="${l.dove}">${l.dove}</a>` : "&ndash;"}</td><td>${l.livello}</td></tr>`).join("")));
+}
+
+c.append(el("h2", "", "Gli altri problemi"));
+const altri = el("div", "altri-problemi");
+PROBLEMI.filter(x => x.id !== p.id).sort((a, b) => a.stelle - b.stelle).forEach(x => {
+  const a = document.createElement("a");
+  a.href = "problema.html?id=" + x.id;
+  a.innerHTML = `<span>${"\u2605".repeat(x.stelle)}</span>${x.titolo}`;
+  altri.append(a);
+});
+c.append(altri);
+
+// --- la corsa dedicata -----------------------------------------------------
+function disegnaCorsa(corsa) {
+  const NS = "http://www.w3.org/2000/svg";
+  const mk = (t, a = {}, testo) => { const e = document.createElementNS(NS, t);
+    for (const k in a) e.setAttribute(k, a[k]); if (testo !== undefined) e.textContent = testo; return e; };
+  const LF = 200, AR = 84, SU = 42, W = 178, H = 70;
+  // righe: dentro una fase, i nodi si impilano
+  const perFase = corsa.fasi.map((_, i) => corsa.strade.filter(s => s.fase === i));
+  const pos = {};
+  perFase.forEach((gruppo, i) => gruppo.forEach((s, k) => {
+    pos[s.id] = { x: 12 + i * LF, y: SU + k * AR };
+  }));
+  const righe = Math.max(...perFase.map(g => g.length), 1);
+  const LARG = 12 + corsa.fasi.length * LF, ALT = SU + righe * AR + 10;
+  const svg = mk("svg", { viewBox: `0 0 ${LARG} ${ALT}`, width: LARG, height: ALT });
+  svg.append(mk("defs"));
+  svg.querySelector("defs").innerHTML = Object.entries(STATI).map(([k, v]) =>
+    `<marker id="p-${k}" markerWidth="8" markerHeight="7" refX="7.5" refY="3.5" orient="auto">
+       <polygon points="0 0, 8 3.5, 0 7" fill="${v.c}"/></marker>`).join("");
+  corsa.fasi.forEach((nome, i) => {
+    svg.append(mk("rect", { class: "fascia", x: 12 + i * LF - 6, y: 24, width: LF - 10, height: ALT - 30, rx: 6,
+                            fill: i % 2 ? "#f0efea" : "#f6f5f1" }));
+    svg.append(mk("text", { class: "fascia-nome", x: 12 + i * LF, y: 16 }, (i + 1) + ". " + nome));
+  });
+  // archi
+  corsa.strade.forEach(s => (s.genera || []).forEach(g => {
+    const a = pos[s.id], b = pos[g];
+    if (!a || !b) return;
+    const x1 = a.x + W, y1 = a.y + H / 2, x2 = b.x - 7, y2 = b.y + H / 2;
+    const xm = x1 + Math.max(8, (x2 - x1) / 2), r = 6, giu = y2 >= y1;
+    const d = Math.abs(y2 - y1) < 3
+      ? `M ${x1} ${y1} L ${x2} ${y2}`
+      : `M ${x1} ${y1} L ${xm - r} ${y1} Q ${xm} ${y1} ${xm} ${y1 + (giu ? r : -r)}`
+        + ` L ${xm} ${y2 + (giu ? -r : r)} Q ${xm} ${y2} ${xm + r} ${y2} L ${x2} ${y2}`;
+    svg.append(mk("path", { d, fill: "none", stroke: STATI[s.stato].c, "stroke-width": 1.6,
+                            "stroke-linejoin": "round", "marker-end": `url(#p-${s.stato})` }));
+  }));
+  // nodi
+  corsa.strade.forEach(s => {
+    const q = pos[s.id], st = STATI[s.stato];
+    const g = mk("g");
+    g.append(mk("rect", { x: q.x, y: q.y, width: W, height: H, rx: 8, fill: st.bg,
+                          stroke: st.c, "stroke-width": s.stato === "traguardo" ? 3 : 2 }));
+    const t = mk("text", { class: "nodo-t", x: q.x + 9, y: q.y + 17 });
+    let riga = "";
+    s.titolo.split(" ").forEach(w => {
+      const prova = riga ? riga + " " + w : w;
+      if (prova.length * 6.2 > W - 18 && riga) { t.append(mk("tspan", { x: q.x + 9, dy: t.childElementCount ? 13 : 0 }, riga)); riga = w; }
+      else riga = prova;
+    });
+    t.append(mk("tspan", { x: q.x + 9, dy: t.childElementCount ? 13 : 0 }, riga));
+    g.append(t);
+    const d = mk("text", { class: "nodo-d", x: q.x + 9, y: q.y + H - 26 });
+    let r2 = "", linee = 0;
+    s.testo.split(" ").forEach(w => {
+      const prova = r2 ? r2 + " " + w : w;
+      if (prova.length * 5.6 > W - 18 && r2) { if (linee < 1) { d.append(mk("tspan", { x: q.x + 9, dy: linee ? 11 : 0 }, r2)); linee++; } r2 = w; }
+      else r2 = prova;
+    });
+    if (linee < 2) d.append(mk("tspan", { x: q.x + 9, dy: linee ? 11 : 0 }, r2.length > 34 ? r2.slice(0, 33) + "\u2026" : r2));
+    g.append(d);
+    const titolo = mk("title"); titolo.textContent = s.titolo + " \u2014 " + s.testo + " (" + st.nome + ")";
+    g.append(titolo);
+    svg.append(g);
+  });
+  const scatola = document.createElement("div");
+  const leg = document.createElement("div");
+  leg.className = "legenda";
+  leg.innerHTML = Object.values(STATI).map(v =>
+    `<i><span class="pallino" style="background:${v.bg};border:2px solid ${v.c}"></span>${v.nome}</i>`).join("");
+  scatola.append(leg);
+  const box = document.createElement("div");
+  box.className = "corsa";
+  box.append(svg);
+  scatola.append(box);
+  return scatola;
+}
+
+document.getElementById("piede").innerHTML =
+  `<a href="indice.html">Tutti i problemi</a> &middot; <a href="mappa_flusso.html">La corsa generale</a> &middot; ` +
+  `<a href="articolo.md">L'articolo</a> &middot; ` +
+  `<a href="https://github.com/atat84/pnp-esplorazione">il repository</a>`;
+</script>
+</body>
+</html>

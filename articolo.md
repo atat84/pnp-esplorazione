@@ -109,4 +109,4 @@ Alla fine ho rimesso sul tavolo l'intuizione da cui ero partito, scritta meglio:
 
 La domanda che mi resta in testa è più precisa di quella da cui sono partito: esiste, per ogni problema, una conoscenza breve che lo rende facile, e un modo economico per trovarla? Nessuno lo sa. Quasi tutti gli esperti pensano di no. Dimostrarlo, in un senso o nell'altro, vale ancora un milione di dollari.
 
-*Il codice degli esperimenti, i dati e la mappa sono disponibili qui: [inserire il link]. Correzioni e critiche sono benvenute: è il motivo per cui pubblico.*
+*Il codice degli esperimenti, i dati e le mappe sono qui: https://github.com/atat84/pnp-esplorazione . Correzioni e critiche sono benvenute: è il motivo per cui pubblico. Nel repository c'è anche un elenco di sfide aperte, a cominciare dalla più divertente: rompere il sistema che ho costruito.*
