@@ -47,6 +47,7 @@
   <div class="briciole"><a href="indice.html">Indice</a> · <a href="problema.html?id=algoritmi">Algoritmi che danno limiti inferiori</a> · Lo scenario</div>
   <h1>Contare "modulo soglia"?</h1>
   <p class="sommario">Un esempio concreto con 6 interruttori, passo passo: perché il trucco funziona contando modulo 3, perché si rompe sulle soglie, e che cosa succede provando a contare "modulo soglia" o a trasformare tutto prima del calcolo.</p>
+  <p style="font-size:14.5px">Prima volta? Parti dal <a href="circuito_esempio.html">circuito interattivo con 4 soglie</a>: mostra che cosa si cerca e perché è difficile.</p>
   <p style="font-size:13.5px;color:var(--tenue)">Ogni formula di questa pagina è controllata su tutti gli ingressi da <a href="codice/modulo_soglia.py">codice/modulo_soglia.py</a>.</p>
 </header>
 <main>
@@ -198,9 +199,11 @@
   <tr><td>massimo e più</td><td class="ok">non serve</td><td class="ok">sì</td><td class="no">il motore non è più veloce</td></tr>
   <tr><td>trasformare prima</td><td>dipende</td><td>sì</td><td class="forse">tutte pagano in profondità o in fili</td></tr>
   <tr><td>polinomi a sorte</td><td class="forse">più corta: circa radice di k</td><td class="ok">sì, quasi sempre</td><td class="forse">viva solo con poche soglie</td></tr>
-  <tr><td>cascata: restrizioni + polinomi a sorte</td><td>?</td><td>?</td><td class="forse">laboratorio H, da fare</td></tr>
+  <tr><td>cascata: fissare, buttare, spegnere</td><td class="ok">non serve</td><td class="ok">sì</td><td class="no">vince con pochi fili; oltre il lineare niente (<a href="04_storia_e_ipotesi/laboratorio_cascata.md">H</a>)</td></tr>
+  <tr><td>limiti combinati (frazioni)</td><td class="ok">non serve</td><td class="ok">sì</td><td class="no">oltre il lineare "tutti a metà" accontenta tutte (H2)</td></tr>
+  <tr><td>limiti non lineari (Sherali-Adams)</td><td class="ok">non serve</td><td class="ok">sì</td><td class="forse">risparmio ottimista che cresce con n, ma ogni controllo costa (<a href="04_storia_e_ipotesi/laboratorio_struttura.md">struttura contro casualità</a>)</td></tr>
 </table>
-<p>Lo schema è sempre lo stesso: <b>formula corta e capacità di vedere la soglia non stanno insieme</b>. Ogni idea guadagna una delle due e paga con l'altra. Per questo il problema è aperto da più di dieci anni. I laboratori lo hanno confermato in tre mondi diversi: per vedere "almeno t accesi" serve grado almeno t, con polinomi esatti, con un orologio o con tanti. Solo i polinomi a sorte scendono sotto, e solo se le soglie sono poche. La casella ancora aperta alla nostra portata è la cascata di metodi (laboratorio H).</p>
+<p>Lo schema è sempre lo stesso: <b>formula corta e capacità di vedere la soglia non stanno insieme</b>. Ogni idea guadagna una delle due e paga con l'altra. Per questo il problema è aperto da più di dieci anni. I laboratori lo hanno confermato in tre mondi diversi: per vedere "almeno t accesi" serve grado almeno t, con polinomi esatti, con un orologio o con tanti. Solo i polinomi a sorte scendono sotto, e solo se le soglie sono poche. La casella ancora aperta alla nostra portata sono i limiti non lineari: l'unico segnale positivo oltre il lineare, da verificare pagandone il costo.</p>
 
 </main>
 <footer><a href="indice.html">Indice</a> · <a href="problema.html?id=algoritmi">La scheda del problema</a> · <a href="04_storia_e_ipotesi/laboratorio_motori.md">Il laboratorio dei motori</a> · <a href="codice/modulo_soglia.py">Le verifiche</a></footer>

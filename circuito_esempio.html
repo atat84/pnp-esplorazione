@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Un circuito a soglia, passo passo</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='7' r='5' fill='%23f5c518' stroke='%239a6700'/%3E%3Crect x='6' y='12' width='4' height='3' fill='%23555'/%3E%3C/svg%3E">
+<style>
+  :root { --testo:#1c1c1c; --tenue:#5b5b5b; --linea:#d6d6d6; --sfondo:#f7f6f3;
+          --blu:#1a5fb4; --verde:#0b6e4f; --ocra:#9a6700; --rosso:#b3261e; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family:"Segoe UI", system-ui, sans-serif; color:var(--testo); background:var(--sfondo); line-height:1.55; }
+  header, main, footer { max-width: 1000px; margin: 0 auto; padding: 0 26px; }
+  header { padding-top: 22px; }
+  .briciole { font-size: 13.5px; color: var(--tenue); margin-bottom: 10px; }
+  .briciole a { color: var(--blu); text-decoration: none; }
+  h1 { font-size: 29px; margin: 0 0 6px; }
+  .sommario { font-size: 17px; max-width: 820px; margin: 0 0 6px; }
+  h2 { font-size: 20px; margin: 34px 0 8px; padding-top: 11px; border-top: 1px solid var(--linea); }
+  p, li { font-size: 15.3px; }
+  a { color: var(--blu); }
+  .riquadro { background:#fff; border:1px solid var(--linea); border-radius:10px; padding: 12px 16px; margin: 12px 0; }
+  .analogia { background:#fff; border-left: 6px solid var(--ocra); border-radius: 9px; padding: 12px 17px; margin: 14px 0; }
+  .parole { display:grid; grid-template-columns: max-content 1fr; gap: 6px 14px; }
+  .parole dt { font-weight: 600; }
+  .parole dd { margin: 0; }
+  .figura { background:#fff; border:1px solid var(--linea); border-radius:10px; padding: 10px; margin: 12px 0; overflow-x:auto; }
+  .comandi { display:flex; flex-wrap:wrap; gap:8px; margin: 8px 0 2px; align-items:center; }
+  button { font: inherit; font-size: 14px; border:1px solid #b9b9b9; background:#fff; border-radius:8px; padding:6px 12px; cursor:pointer; }
+  button:hover { background:#f0efea; }
+  .esito { font-weight:600; margin-left: 6px; }
+  .formula { font-family: Consolas, "Cascadia Mono", monospace; background:#f3f2ee; border-radius:7px; padding: 8px 12px; font-size: 14.5px; margin: 8px 0; white-space: pre; overflow-x:auto; }
+  table { border-collapse: collapse; background:#fff; font-size: 13.5px; margin: 8px 0; }
+  th, td { border: 1px solid var(--linea); padding: 4px 9px; text-align: center; }
+  th { background:#f0efea; }
+  tr.sol td { background:#e6f4ea; font-weight:600; }
+  td.si { color: var(--verde); } td.no { color: #b9b9b9; }
+  .tabella-64 { max-height: 360px; overflow-y: auto; display:inline-block; border:1px solid var(--linea); border-radius:8px; }
+  .colonne { display:grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items:start; }
+  .albero td { font-variant-numeric: tabular-nums; }
+  svg text { font-family: "Segoe UI", system-ui, sans-serif; }
+  .interr { cursor: pointer; }
+  footer { padding: 30px 26px 40px; font-size: 13.5px; color: var(--tenue); }
+  @media (max-width: 760px) { .colonne { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="briciole"><a href="indice.html">Indice</a> · <a href="scenario_soglie.html">Contare modulo soglia?</a> · Un circuito passo passo</div>
+  <h1>Un circuito a soglia, passo passo</h1>
+  <p class="sommario">Sei interruttori, quattro soglie, una lampadina. Gioca con gli interruttori, poi guarda i tre modi di cercare la risposta e perché il terzo esplode quando le soglie condividono gli interruttori.</p>
+</header>
+<main>
+
+<h2>1. Le parole</h2>
+<div class="riquadro">
+<dl class="parole">
+  <dt>Interruttore</dt><dd>Un <b>ingresso</b> del circuito: vale 1 (acceso) o 0 (spento). È quello che possiamo scegliere noi. Qui sono sei: x1 … x6. Sì, sono gli ingressi delle porte logiche del primo livello.</dd>
+  <dt>Soglia</dt><dd>Una <b>porta a soglia</b>: legge alcuni interruttori, moltiplica ognuno per un peso, somma, e <b>scatta</b> se la somma arriva a un numero fissato. Le soglie sono <b>date dal problema</b>: non si cambiano.</dd>
+  <dt>Fili condivisi</dt><dd>Una soglia può leggere quanti interruttori vuole, e <b>lo stesso interruttore può andare a più soglie</b>. Qui x1 va ad A, C e D. Tutta la difficoltà nasce da qui.</dd>
+  <dt>Lampadina</dt><dd>Si accende solo se scattano <b>tutte</b> le soglie (una porta E sopra le soglie).</dd>
+  <dt>La domanda</dt><dd><b>Esiste</b> una combinazione degli interruttori che accende la lampadina? E quante sono?</dd>
+</dl>
+</div>
+
+<h2>2. Il circuito: provalo</h2>
+<p>Clicca gli interruttori. Ogni soglia mostra la sua somma: diventa verde quando scatta.</p>
+<div class="figura">
+  <svg id="circuito" viewBox="0 0 940 470" width="940" height="470"></svg>
+  <div class="comandi">
+    <button id="spegni">Spegni tutto</button>
+    <button id="caso">Prova a caso</button>
+    <button id="soluzione">Mostrami una soluzione</button>
+    <span id="tentativi" style="color:var(--tenue);font-size:13.5px"></span>
+    <span class="esito" id="esito"></span>
+  </div>
+</div>
+<div class="riquadro">
+  <div class="formula" id="formule"></div>
+  <p style="margin:6px 0 0">Prese una per una le soglie sono facili: ognuna scatta su circa metà delle 64 combinazioni (<span id="singole"></span>). Tutte insieme scattano solo su <b id="nsol"></b> combinazioni su 64. È il punto chiave: <b>facili da sole, rare insieme</b>.</p>
+</div>
+
+<h2>3. Primo modo: la forza bruta</h2>
+<p>Si provano tutte le combinazioni, una per una. Con 6 interruttori sono 2⁶ = 64: si fa in un attimo. Con 100 sarebbero 2¹⁰⁰, più dei granelli di sabbia della Terra moltiplicati per un miliardo.</p>
+<div class="tabella-64"><table id="t64"></table></div>
+
+<h2>4. Secondo modo: la cascata (scegliere uno alla volta e buttare i rami morti)</h2>
+<p>Si sceglie x1, poi x2, e così via. Dopo ogni scelta si controlla ogni soglia: "anche con il meglio che resta, ce la può ancora fare?". Se una soglia non può più farcela, quel ramo si butta con tutti i suoi discendenti.</p>
+<div class="colonne">
+  <div>
+    <table class="albero" id="albero"></table>
+  </div>
+  <div class="riquadro" style="margin-top:8px">
+    <b>Esempio di ramo buttato.</b> Se scelgo x1 = 0 e x2 = 0, la soglia A (x1 + x2 + x3 ≥ 2) ha già perso: anche accendendo x3 arriva a 1. Tutte le 16 combinazioni che iniziano con 00 si scartano in un colpo.
+    <p style="margin:8px 0 0">Funziona bene quando le soglie si decidono presto. Con pesi tutti uguali e tante soglie, invece, ognuna resta "ancora possibile" fino quasi alla fine, e si pota poco (<a href="04_storia_e_ipotesi/laboratorio_cascata.md">laboratorio H</a>).</p>
+  </div>
+</div>
+
+<h2>5. Terzo modo: contare con le somme, senza guardare le combinazioni</h2>
+<p><b>Con una soglia sola è immediato.</b> A legge x1, x2, x3 e vuole almeno 2 accesi:</p>
+<div class="formula">combinazioni di (x1,x2,x3) con almeno 2 accesi:  C(3,2) + C(3,3) = 3 + 1 = 4   (su 8)
+gli altri tre interruttori sono liberi:          4 × 2³ = 32   (su 64)</div>
+<p><b>Se le soglie usassero interruttori diversi, basterebbe moltiplicare.</b> Ma qui A e B condividono x3, A e C condividono x1, e così via. Sapere che A scatta 32 volte e B 32 volte non dice quante volte scattano <i>insieme</i>. Bisogna seguire le somme di tutte le soglie <b>contemporaneamente</b>: si aggiunge un interruttore alla volta e si tiene un registro "con queste somme (A, B, C, D) ci sono tante combinazioni".</p>
+<div class="colonne">
+  <div><table id="stati"></table></div>
+  <div class="riquadro" style="margin-top:8px">
+    <b>Che cosa succede crescendo.</b> Il registro tiene una riga per ogni quaterna di somme diversa. Qui è piccolo perché le soglie sono 4 e leggono pochi interruttori. Con m soglie le righe possibili diventano fino a (somme possibili per soglia)<sup>m</sup>: l'esponente è il numero di soglie.
+    <p style="margin:8px 0 0">Nel nostro <a href="04_storia_e_ipotesi/laboratorio_motori.md">laboratorio dei motori</a>, con 22 interruttori: 1 soglia, 445 righe; 4 soglie, circa un milione; 6 soglie, il registro esplode.</p>
+  </div>
+</div>
+
+<h2>6. Il quadro</h2>
+<table>
+  <tr><th>modo</th><th>che cosa guarda</th><th>quando va bene</th><th>quando esplode</th></tr>
+  <tr><td>forza bruta</td><td>ogni combinazione</td><td>pochi interruttori</td><td>sempre: 2ⁿ</td></tr>
+  <tr><td>cascata</td><td>scelte parziali, butta i rami morti</td><td>soglie che si decidono presto (pochi fili, pesi diversi)</td><td>tante soglie con pesi uguali</td></tr>
+  <tr><td>contare con le somme</td><td>le somme di tutte le soglie insieme</td><td>poche soglie</td><td>tante soglie che condividono interruttori</td></tr>
+</table>
+<p>Un circuito vero ha 100 o 1.000 interruttori e migliaia di soglie, spesso su più livelli (soglie che leggono altre soglie). La domanda di questa pagina, <b>"esiste una combinazione che accende la lampadina?"</b>, è il problema su cui si gioca il metodo di Williams per i circuiti a soglia: basterebbe un modo garantito di rispondere un po' più in fretta della forza bruta per dimostrare un nuovo limite inferiore.</p>
+
+</main>
+<footer><a href="indice.html">Indice</a> · <a href="scenario_soglie.html">Contare modulo soglia?</a> · <a href="problema.html?id=algoritmi">La scheda del problema</a></footer>
+
+<script>
+const N = 6;
+const SOGLIE = [
+  { nome: "A", pesi: [1, 1, 1, 0, 0, 0], t: 2, frase: "almeno 2 tra x1, x2, x3" },
+  { nome: "B", pesi: [0, 0, 1, 1, 1, 0], t: 2, frase: "almeno 2 tra x3, x4, x5" },
+  { nome: "C", pesi: [1, 0, 0, 1, 0, 1], t: 2, frase: "almeno 2 tra x1, x4, x6" },
+  { nome: "D", pesi: [-1, 0, -1, 0, -1, -1], t: -2, frase: "al massimo 2 tra x1, x3, x5, x6" },
+];
+const NS = "http://www.w3.org/2000/svg";
+const mk = (tag, att, testo) => { const e = document.createElementNS(NS, tag); for (const k in att) e.setAttribute(k, att[k]); if (testo !== undefined) e.textContent = testo; return e; };
+const somma = (g, x) => g.pesi.reduce((a, w, i) => a + w * x[i], 0);
+const scatta = (g, x) => somma(g, x) >= g.t;
+const bit = (c) => Array.from({ length: N }, (_, i) => (c >> (N - 1 - i)) & 1);
+const tutte = Array.from({ length: 1 << N }, (_, c) => bit(c));
+const soluzioni = tutte.filter(x => SOGLIE.every(g => scatta(g, x)));
+
+let x = [0, 0, 0, 0, 0, 0], tentativi = 0;
+const XI = i => 110 + i * 140, YI = 405;
+const XG = j => 70 + j * 220, YG = 205, WG = 190, HG = 82;
+const XL = 470, YL = 52;
+
+function disegna() {
+  const svg = document.getElementById("circuito");
+  svg.innerHTML = "";
+  const accesaL = SOGLIE.every(g => scatta(g, x));
+  // fili soglia -> lampadina
+  SOGLIE.forEach((g, j) => {
+    const on = scatta(g, x);
+    svg.append(mk("path", { d: `M${XG(j) + WG / 2},${YG} C${XG(j) + WG / 2},${YG - 60} ${XL},${YL + 90} ${XL},${YL + 30}`,
+      stroke: on ? "#0b6e4f" : "#c9c9c9", "stroke-width": on ? 3 : 2, fill: "none" }));
+  });
+  // fili interruttore -> soglia
+  SOGLIE.forEach((g, j) => {
+    const usati = g.pesi.map((w, i) => [w, i]).filter(([w]) => w !== 0);
+    usati.forEach(([w, i], k) => {
+      const xa = XG(j) + 25 + k * ((WG - 50) / Math.max(usati.length - 1, 1));
+      const on = x[i] === 1;
+      svg.append(mk("path", { d: `M${XI(i)},${YI - 22} C${XI(i)},${YI - 100} ${xa},${YG + HG + 70} ${xa},${YG + HG}`,
+        stroke: on ? "#1a5fb4" : "#cfcfcf", "stroke-width": on ? 2.6 : 1.6, fill: "none", opacity: 0.9 }));
+      svg.append(mk("text", { x: xa, y: YG + HG + 15, "text-anchor": "middle", "font-size": 11.5, fill: w < 0 ? "#b3261e" : "#1a5fb4", "font-weight": 600 },
+        (w > 0 ? "+" : "−") + Math.abs(w)));
+    });
+  });
+  // soglie
+  SOGLIE.forEach((g, j) => {
+    const s = somma(g, x), on = s >= g.t;
+    svg.append(mk("rect", { x: XG(j), y: YG, width: WG, height: HG, rx: 12, fill: on ? "#e6f4ea" : "#fff", stroke: on ? "#0b6e4f" : "#555", "stroke-width": 2 }));
+    svg.append(mk("text", { x: XG(j) + 12, y: YG + 22, "font-size": 15, "font-weight": 700 }, "soglia " + g.nome));
+    svg.append(mk("text", { x: XG(j) + 12, y: YG + 42, "font-size": 12, fill: "#555" }, g.frase));
+    svg.append(mk("text", { x: XG(j) + 12, y: YG + 66, "font-size": 14, fill: on ? "#0b6e4f" : "#b3261e", "font-weight": 600 },
+      `somma ${s} ${on ? "≥" : "<"} ${g.t} → ${on ? "scatta" : "no"}`));
+  });
+  // lampadina
+  svg.append(mk("circle", { cx: XL, cy: YL, r: 28, fill: accesaL ? "#f5c518" : "#eee", stroke: accesaL ? "#9a6700" : "#999", "stroke-width": 2 }));
+  if (accesaL) for (let a = 0; a < 8; a++) {
+    const ang = a * Math.PI / 4;
+    svg.append(mk("line", { x1: XL + 34 * Math.cos(ang), y1: YL + 34 * Math.sin(ang), x2: XL + 46 * Math.cos(ang), y2: YL + 46 * Math.sin(ang), stroke: "#e0a800", "stroke-width": 3 }));
+  }
+  svg.append(mk("text", { x: XL + 60, y: YL - 4, "font-size": 13.5, "font-weight": 600 }, "lampadina = A e B e C e D"));
+  svg.append(mk("text", { x: XL + 60, y: YL + 15, "font-size": 12.5, fill: "#555" }, "si accende solo se scattano tutte"));
+  // interruttori
+  for (let i = 0; i < N; i++) {
+    const g = mk("g", { class: "interr", transform: `translate(${XI(i) - 34},${YI - 20})` });
+    g.append(mk("rect", { width: 68, height: 34, rx: 17, fill: x[i] ? "#1a5fb4" : "#ccc" }));
+    g.append(mk("circle", { cx: x[i] ? 51 : 17, cy: 17, r: 13, fill: "#fff" }));
+    g.append(mk("text", { x: 34, y: 54, "text-anchor": "middle", "font-size": 14, "font-weight": 600 }, `x${i + 1} = ${x[i]}`));
+    g.addEventListener("click", () => { x[i] = 1 - x[i]; tentativi++; disegna(); });
+    svg.append(g);
+  }
+  document.getElementById("esito").textContent = accesaL ? "La lampadina è accesa: hai trovato una soluzione!" : "";
+  document.getElementById("esito").style.color = accesaL ? "#0b6e4f" : "";
+  document.getElementById("tentativi").textContent = `combinazione ${x.join("")} · mosse: ${tentativi}`;
+}
+
+document.getElementById("spegni").onclick = () => { x = [0, 0, 0, 0, 0, 0]; disegna(); };
+document.getElementById("caso").onclick = () => { x = x.map(() => Math.random() < 0.5 ? 1 : 0); tentativi++; disegna(); };
+let qualeSol = 0;
+document.getElementById("soluzione").onclick = () => { x = soluzioni[qualeSol++ % soluzioni.length].slice(); disegna(); };
+
+// formule e conteggi
+document.getElementById("formule").textContent = SOGLIE.map(g => {
+  const termini = g.pesi.map((w, i) => w === 0 ? "" : (w > 0 ? " + " : " − ") + (Math.abs(w) > 1 ? Math.abs(w) + "·" : "") + "x" + (i + 1)).join("").replace(/^ \+ /, "").replace(/^ − /, "−");
+  return `soglia ${g.nome}:  ${termini} ≥ ${g.t}`;
+}).join("\n");
+document.getElementById("singole").textContent = SOGLIE.map(g => `${g.nome}: ${tutte.filter(x => scatta(g, x)).length}`).join(", ");
+document.getElementById("nsol").textContent = soluzioni.length;
+
+// tabella delle 64
+(function () {
+  const t = document.getElementById("t64");
+  t.innerHTML = "<tr><th>#</th>" + Array.from({ length: N }, (_, i) => `<th>x${i + 1}</th>`).join("") + SOGLIE.map(g => `<th>${g.nome}</th>`).join("") + "<th>lampadina</th></tr>";
+  tutte.forEach((x, c) => {
+    const sc = SOGLIE.map(g => scatta(g, x)), ok = sc.every(Boolean);
+    const tr = document.createElement("tr");
+    if (ok) tr.className = "sol";
+    tr.innerHTML = `<td>${c + 1}</td>` + x.map(v => `<td>${v}</td>`).join("") + sc.map(s => `<td class="${s ? "si" : "no"}">${s ? "sì" : "no"}</td>`).join("") + `<td>${ok ? "ACCESA" : ""}</td>`;
+    t.append(tr);
+  });
+})();
+
+// cascata: rami vivi a ogni livello
+(function () {
+  const t = document.getElementById("albero");
+  t.innerHTML = "<tr><th>interruttori scelti</th><th>rami possibili</th><th>rami ancora vivi</th></tr>";
+  let vivi = [[]];
+  t.innerHTML += `<tr><td>0</td><td>1</td><td>1</td></tr>`;
+  for (let l = 1; l <= N; l++) {
+    const nuovi = [];
+    vivi.forEach(p => [0, 1].forEach(v => {
+      const q = p.concat(v);
+      const ok = SOGLIE.every(g => {
+        let s = 0, meglio = 0;
+        g.pesi.forEach((w, i) => { if (i < q.length) s += w * q[i]; else if (w > 0) meglio += w; });
+        return s + meglio >= g.t;
+      });
+      if (ok) nuovi.push(q);
+    }));
+    vivi = nuovi;
+    t.innerHTML += `<tr><td>${l}</td><td>${1 << l}</td><td><b>${vivi.length}</b></td></tr>`;
+  }
+  t.innerHTML += `<tr><td colspan="3" style="text-align:left">Alla fine restano esattamente le ${soluzioni.length} soluzioni.</td></tr>`;
+})();
+
+// contare con le somme: registro delle quaterne
+(function () {
+  const t = document.getElementById("stati");
+  t.innerHTML = "<tr><th>interruttori aggiunti</th><th>righe del registro (quaterne di somme diverse)</th><th>combinazioni rappresentate</th></tr>";
+  let reg = new Map([["0,0,0,0", 1]]);
+  t.innerHTML += `<tr><td>0</td><td>1</td><td>1</td></tr>`;
+  for (let i = 0; i < N; i++) {
+    const nuovo = new Map();
+    reg.forEach((c, k) => {
+      const s = k.split(",").map(Number);
+      [0, 1].forEach(v => {
+        const s2 = s.map((val, j) => val + v * SOGLIE[j].pesi[i]).join(",");
+        nuovo.set(s2, (nuovo.get(s2) || 0) + c);
+      });
+    });
+    reg = nuovo;
+    t.innerHTML += `<tr><td>${i + 1}</td><td><b>${reg.size}</b></td><td>${1 << (i + 1)}</td></tr>`;
+  }
+  let buone = 0;
+  reg.forEach((c, k) => { const s = k.split(",").map(Number); if (s.every((v, j) => v >= SOGLIE[j].t)) buone += c; });
+  t.innerHTML += `<tr><td colspan="3" style="text-align:left">Si sommano le righe in cui tutte e quattro le somme superano la soglia: <b>${buone}</b> combinazioni, le stesse della forza bruta.</td></tr>`;
+})();
+
+disegna();
+</script>
+</body>
+</html>

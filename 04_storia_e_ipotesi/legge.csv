@@ -1,0 +1,19 @@
+errore,k,famiglia,grado,campione,finestra,taglia
+1/3,101,a sorte,39,17,11,
+1/3,101,progressioni,39,17,11,10100
+1/3,101,passo fisso,63,17,23,5
+1/3,211,a sorte,59,25,17,
+1/3,211,progressioni,68,32,18,44310
+1/3,211,passo fisso,178,16,81,13
+1/3,401,a sorte,96,36,30,
+1/3,401,progressioni,102,36,33,160400
+1/3,401,passo fisso,401,,,
+1/30,101,a sorte,86,50,18,
+1/30,101,progressioni,93,41,26,10100
+1/30,101,passo fisso,101,,,
+1/30,211,a sorte,141,65,38,
+1/30,211,progressioni,152,52,50,44310
+1/30,211,passo fisso,211,,,
+1/30,401,a sorte,229,85,72,
+1/30,401,progressioni,237,113,62,160400
+1/30,401,passo fisso,401,,,

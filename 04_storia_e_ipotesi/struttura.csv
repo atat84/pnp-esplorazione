@@ -1,0 +1,29 @@
+tipo,pesi,n,stati_stimati,struttura,casualita,scelta,arbitro
+banda,1,16,4.6,7.29,0.4,struttura,7.29
+banda,1,20,4.6,10.73,2.47,struttura,10.73
+banda,1,24,4.6,14.38,4.99,struttura,14.38
+banda,1,28,4.6,17.82,6.48,struttura,17.82
+banda,1000,16,31.4,8.4,12.34,struttura,8.4
+banda,1000,20,31.1,11.88,8.4,struttura,11.88
+banda,1000,24,30.0,15.26,9.84,struttura,15.26
+banda,1000,28,31.1,18.66,16.18,struttura,18.66
+banda + 2 dense,1,16,23.1,2.71,1.23,struttura,2.71
+banda + 2 dense,1,20,34.9,2.94,3.98,struttura,2.94
+banda + 2 dense,1,24,40.3,5.98,3.81,struttura,5.98
+banda + 2 dense,1,28,47.6,7.41,4.9,casualita',4.77
+banda + 2 dense,1000,16,146.3,4.59,3.6,struttura,4.59
+banda + 2 dense,1000,20,186.4,8.35,5.8,struttura,8.35
+banda + 2 dense,1000,24,213.1,11.02,11.74,struttura,11.02
+banda + 2 dense,1000,28,235.5,13.39,11.52,struttura,13.39
+banda + n/4 dense,1,16,34.5,2.02,0.17,struttura,2.02
+banda + n/4 dense,1,20,46.3,3.0,2.46,struttura,3.0
+banda + n/4 dense,1,24,60.2,4.25,5.5,struttura,4.25
+banda + n/4 dense,1,28,64.9,8.09,8.33,struttura,8.09
+banda + n/4 dense,1000,16,182.2,3.4,1.73,struttura,3.4
+banda + n/4 dense,1000,20,231.9,6.26,4.05,struttura,6.26
+banda + n/4 dense,1000,24,290.3,10.56,7.01,struttura,10.56
+banda + n/4 dense,1000,28,335.1,9.41,9.2,struttura,9.41
+casuale denso,1,16,256.0,-1.58,0.0,struttura,-1.58
+casuale denso,1,20,384.7,-1.16,-0.05,casualita',-0.82
+casuale denso,1000,16,821.2,-0.39,0.06,struttura,-0.39
+casuale denso,1000,20,1175.2,-0.24,-0.01,struttura,-0.24

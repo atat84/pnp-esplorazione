@@ -55,3 +55,103 @@ Conteggio modulo 3,conteggio,XOR sovrapposto,35,742,non applicabile,-,0,0,riscri
 Conteggio modulo 3,conteggio,al massimo uno binario,181,661,non risolta,-,0,46.2,gauss_gen.py: generatore rifiuta: gruppo troppo grande (15 variabili),57,UNSAT,0.8857142857142857,0.9142857142857143,0.0,15.19,0.733
 Conteggio modulo 4,conteggio,in chiaro,126,13869,oltre il tempo,-,0,14080.8,nessuna combinazione completata entro 420 s,316,UNSAT,0.9682539682539683,,0.0,71.03,
 Conteggio modulo 4,conteggio,negate,126,13869,oltre il tempo,-,0,420.6,nessuna combinazione completata entro 420 s,316,UNSAT,0.9682539682539683,,0.0,71.03,
+Conteggio modulo 4,conteggio,XOR,126,13869,non applicabile,-,0,0,riscrittura esplosiva su clausole da 56 letterali,316,UNSAT,0.9682539682539683,,0.0,71.03,
+Conteggio modulo 4,conteggio,catena di Tseitin,14481,28224,oltre il tempo,-,0,420.3,nessuna combinazione completata entro 420 s,316,UNSAT,0.9682539682539683,,0.0,71.03,
+Conteggio modulo 4,conteggio,XOR sovrapposto,126,13869,non applicabile,-,0,0,riscrittura esplosiva su clausole da 56 letterali,316,UNSAT,0.9682539682539683,,0.0,71.03,
+Conteggio modulo 4,conteggio,al massimo uno binario,2394,8920,oltre il tempo,-,0,420.6,nessuna combinazione completata entro 420 s,316,UNSAT,0.9682539682539683,,0.0,71.03,
+Parita' grafo grado 3,lineare,in chiaro,36,96,certificato,nessuno / A_gen.py,2971,5.4,,303,UNSAT,0.3333333333333333,0.16666666666666666,0.0,5.28,1.306
+Parita' grafo grado 3,lineare,negate,36,96,certificato,nessuno / A_gen.py,2875,5.0,,303,UNSAT,0.3333333333333333,0.16666666666666666,0.0,5.28,1.306
+Parita' grafo grado 3,lineare,XOR,72,768,certificato,nessuno / A_gen.py,9163,13.4,,303,UNSAT,0.3333333333333333,0.16666666666666666,0.0,5.28,1.306
+Parita' grafo grado 3,lineare,catena di Tseitin,228,288,certificato,passaggio / A_gen.py,2947,3.6,,303,UNSAT,0.3333333333333333,0.16666666666666666,0.0,5.28,1.306
+Parita' grafo grado 3,lineare,XOR sovrapposto,73,664,certificato,nessuno / gauss_gen.py,7345,16.4,,303,UNSAT,0.3333333333333333,0.16666666666666666,0.0,5.28,1.306
+Parita' grafo grado 3,lineare,al massimo uno binario,36,96,certificato,nessuno / A_gen.py,2755,5.1,,303,UNSAT,0.3333333333333333,0.16666666666666666,0.0,5.28,1.306
+Parita' grafo grado 4,lineare,in chiaro,32,128,certificato,nessuno / A_gen.py,2699,3.1,,5899,UNSAT,0.5,0.34375,0.0,8.23,1.0
+Parita' grafo grado 4,lineare,negate,32,128,certificato,nessuno / A_gen.py,2747,3.2,,5899,UNSAT,0.5,0.34375,0.0,8.23,1.0
+Parita' grafo grado 4,lineare,XOR,64,2048,certificato,nessuno / A_gen.py,15995,56.7,,5899,UNSAT,0.5,0.34375,0.0,8.23,1.0
+Parita' grafo grado 4,lineare,catena di Tseitin,416,512,certificato,passaggio / A_gen.py,3179,12.2,,5899,UNSAT,0.5,0.34375,0.0,8.23,1.0
+Parita' grafo grado 4,lineare,XOR sovrapposto,65,1504,certificato,nessuno / gauss_gen.py,9101,22.7,,5899,UNSAT,0.5,0.34375,0.0,8.23,1.0
+Parita' grafo grado 4,lineare,al massimo uno binario,32,128,certificato,nessuno / A_gen.py,2843,2.1,,5899,UNSAT,0.5,0.34375,0.0,8.23,1.0
+Parita' grafo grado 4 (24),lineare,in chiaro,48,192,certificato,nessuno / A_gen.py,4843,3.2,,69606,UNSAT,0.5,0.3125,0.0,10.29,1.0
+Parita' grafo grado 4 (24),lineare,negate,48,192,certificato,nessuno / A_gen.py,4939,3.3,,69606,UNSAT,0.5,0.3125,0.0,10.29,1.0
+Parita' grafo grado 4 (24),lineare,XOR,96,3072,certificato,nessuno / A_gen.py,25723,119.4,,69606,UNSAT,0.5,0.3125,0.0,10.29,1.0
+Parita' grafo grado 4 (24),lineare,catena di Tseitin,624,768,certificato,passaggio / A_gen.py,5395,12.9,,69606,UNSAT,0.5,0.3125,0.0,10.29,1.0
+Parita' grafo grado 4 (24),lineare,XOR sovrapposto,97,2752,certificato,nessuno / gauss_gen.py,17617,21.2,,69606,UNSAT,0.5,0.3125,0.0,10.29,1.0
+Parita' grafo grado 4 (24),lineare,al massimo uno binario,48,192,certificato,nessuno / A_gen.py,4627,3.0,,69606,UNSAT,0.5,0.3125,0.0,10.29,1.0
+Urquhart griglia 4x4,lineare,in chiaro,32,128,certificato,nessuno / A_gen.py,2771,2.1,,13366,UNSAT,0.5,0.34375,0.0,8.16,1.0
+Urquhart griglia 4x4,lineare,negate,32,128,certificato,nessuno / A_gen.py,2795,2.0,,13366,UNSAT,0.5,0.34375,0.0,8.16,1.0
+Urquhart griglia 4x4,lineare,XOR,64,2048,certificato,nessuno / A_gen.py,16283,16.2,,13366,UNSAT,0.5,0.34375,0.0,8.16,1.0
+Urquhart griglia 4x4,lineare,catena di Tseitin,416,512,certificato,passaggio / A_gen.py,3179,3.9,,13366,UNSAT,0.5,0.34375,0.0,8.16,1.0
+Urquhart griglia 4x4,lineare,XOR sovrapposto,65,1664,certificato,nessuno / gauss_gen.py,9873,8.7,,13366,UNSAT,0.5,0.34375,0.0,8.16,1.0
+Urquhart griglia 4x4,lineare,al massimo uno binario,32,128,certificato,nessuno / A_gen.py,2795,2.1,,13366,UNSAT,0.5,0.34375,0.0,8.16,1.0
+Urquhart griglia 5x5,lineare,in chiaro,50,200,certificato,nessuno / A_gen.py,4991,3.4,,62161,UNSAT,0.5,0.3,0.0,13.37,1.0
+Urquhart griglia 5x5,lineare,negate,50,200,certificato,nessuno / A_gen.py,4895,3.2,,62161,UNSAT,0.5,0.3,0.0,13.37,1.0
+Urquhart griglia 5x5,lineare,XOR,100,3200,certificato,nessuno / A_gen.py,26351,39.3,,62161,UNSAT,0.5,0.3,0.0,13.37,1.0
+Urquhart griglia 5x5,lineare,catena di Tseitin,650,800,certificato,passaggio / A_gen.py,5423,11.1,,62161,UNSAT,0.5,0.3,0.0,13.37,1.0
+Urquhart griglia 5x5,lineare,XOR sovrapposto,101,2880,certificato,nessuno / gauss_gen.py,19117,26.2,,62161,UNSAT,0.5,0.3,0.0,13.37,1.0
+Urquhart griglia 5x5,lineare,al massimo uno binario,50,200,certificato,nessuno / A_gen.py,4895,3.6,,62161,UNSAT,0.5,0.3,0.0,13.37,1.0
+XOR + 3-SAT,misto,in chiaro,60,384,non risolta,-,0,7.8,gauss_gen.py: generatore rifiuta: un gruppo non e' esattamente un'equa,27,UNSAT,0.48333333333333334,0.6666666666666666,0.2231,2.7,1.0
+XOR + 3-SAT,misto,negate,60,384,non risolta,-,0,12.7,gauss_gen.py: generatore rifiuta: un gruppo non e' esattamente un'equa,27,UNSAT,0.48333333333333334,0.6666666666666666,0.2231,2.7,1.0
+XOR + 3-SAT,misto,XOR,120,3072,non risolta,-,0,81.9,gauss_gen.py: generatore rifiuta: un gruppo non e' esattamente un'equa,27,UNSAT,0.48333333333333334,0.6666666666666666,0.2231,2.7,1.0
+XOR + 3-SAT,misto,catena di Tseitin,828,1152,non risolta,-,0,43.2,gauss_gen.py: generatore rifiuta: un gruppo non e' esattamente un'equa,27,UNSAT,0.48333333333333334,0.6666666666666666,0.2231,2.7,1.0
+XOR + 3-SAT,misto,XOR sovrapposto,121,2968,non risolta,-,0,38.0,gauss_gen.py: generatore rifiuta: un gruppo non e' esattamente un'equa,27,UNSAT,0.48333333333333334,0.6666666666666666,0.2231,2.7,1.0
+XOR + 3-SAT,misto,al massimo uno binario,60,384,non risolta,-,0,6.8,gauss_gen.py: generatore rifiuta: un gruppo non e' esattamente un'equa,27,UNSAT,0.48333333333333334,0.6666666666666666,0.2231,2.7,1.0
+Ordinamento 7,ordine,in chiaro,42,259,non risolta,-,0,6.4,gauss_gen.py: generatore rifiuta: un gruppo non e' esattamente un'equa,164,UNSAT,0.6666666666666666,0.7380952380952381,0.0,6.16,0.944
+Ordinamento 7,ordine,negate,42,259,non risolta,-,0,6.0,gauss_gen.py: generatore rifiuta: un gruppo non e' esattamente un'equa,164,UNSAT,0.6666666666666666,0.7380952380952381,0.0,6.16,0.944
+Ordinamento 7,ordine,XOR,84,2296,non risolta,-,0,144.3,gauss_gen.py: generatore rifiuta: un gruppo non e' esattamente un'equa,164,UNSAT,0.6666666666666666,0.7380952380952381,0.0,6.16,0.944
+Ordinamento 7,ordine,catena di Tseitin,539,756,non risolta,-,0,45.9,gauss_gen.py: generatore rifiuta: un gruppo non e' esattamente un'equa,164,UNSAT,0.6666666666666666,0.7380952380952381,0.0,6.16,0.944
+Ordinamento 7,ordine,XOR sovrapposto,85,2034,non risolta,-,0,102.3,gauss_gen.py: generatore rifiuta: un gruppo non e' esattamente un'equa,164,UNSAT,0.6666666666666666,0.7380952380952381,0.0,6.16,0.944
+Ordinamento 7,ordine,al massimo uno binario,42,238,non risolta,-,0,6.0,gauss_gen.py: generatore rifiuta: un gruppo non e' esattamente un'equa,164,UNSAT,0.6666666666666666,0.7380952380952381,0.0,6.16,0.944
+Ordinamento 9,ordine,in chiaro,72,585,non risolta,-,0,7.4,gauss_gen.py: generatore rifiuta: un gruppo non e' esattamente un'equa,1422,UNSAT,0.7222222222222222,0.7083333333333334,0.0,11.34,0.958
+Ordinamento 9,ordine,negate,72,585,non risolta,-,0,7.9,gauss_gen.py: generatore rifiuta: un gruppo non e' esattamente un'equa,1422,UNSAT,0.7222222222222222,0.7083333333333334,0.0,11.34,0.958
+Ordinamento 9,ordine,XOR,72,585,non applicabile,-,0,0,riscrittura esplosiva su clausole da 8 letterali,1422,UNSAT,0.7222222222222222,0.7083333333333334,0.0,11.34,0.958
+Ordinamento 9,ordine,catena di Tseitin,1215,1728,non risolta,-,0,71.5,gauss_gen.py: generatore rifiuta: un gruppo non e' esattamente un'equa,1422,UNSAT,0.7222222222222222,0.7083333333333334,0.0,11.34,0.958
+Ordinamento 9,ordine,XOR sovrapposto,72,585,non applicabile,-,0,0,riscrittura esplosiva su clausole da 8 letterali,1422,UNSAT,0.7222222222222222,0.7083333333333334,0.0,11.34,0.958
+Ordinamento 9,ordine,al massimo uno binario,72,549,non risolta,-,0,7.5,gauss_gen.py: generatore rifiuta: un gruppo non e' esattamente un'equa,1422,UNSAT,0.7222222222222222,0.7083333333333334,0.0,11.34,0.958
+Sassolini piramide 5,implicazione,in chiaro,30,47,non risolta,-,0,4.9,gauss_gen.py: generatore rifiuta: un gruppo non e' esattamente un'equa,42,UNSAT,0.4,0.3,0.2811,3.83,0.837
+Sassolini piramide 5,implicazione,negate,30,47,non risolta,-,0,5.0,gauss_gen.py: generatore rifiuta: un gruppo non e' esattamente un'equa,42,UNSAT,0.4,0.3,0.2811,3.83,0.837
+Sassolini piramide 5,implicazione,XOR,60,664,oltre il tempo,-,0,420.4,nessuna combinazione completata entro 420 s,42,UNSAT,0.4,0.3,0.2811,3.83,0.837
+Sassolini piramide 5,implicazione,catena di Tseitin,155,172,non risolta,-,0,7.5,gauss_gen.py: generatore rifiuta: un gruppo non e' esattamente un'equa,42,UNSAT,0.4,0.3,0.2811,3.83,0.837
+Sassolini piramide 5,implicazione,XOR sovrapposto,61,532,non risolta,-,0,13.9,gauss_gen.py: generatore rifiuta: un gruppo non e' esattamente un'equa,42,UNSAT,0.4,0.3,0.2811,3.83,0.837
+Sassolini piramide 5,implicazione,al massimo uno binario,30,47,non risolta,-,0,5.3,gauss_gen.py: generatore rifiuta: un gruppo non e' esattamente un'equa,42,UNSAT,0.4,0.3,0.2811,3.83,0.837
+Sassolini piramide 7,implicazione,in chiaro,56,93,non risolta,-,0,5.4,gauss_gen.py: generatore rifiuta: un gruppo non e' esattamente un'equa,127,UNSAT,0.42857142857142855,0.23214285714285715,0.2535,4.13,0.92
+Sassolini piramide 7,implicazione,negate,56,93,non risolta,-,0,5.2,gauss_gen.py: generatore rifiuta: un gruppo non e' esattamente un'equa,127,UNSAT,0.42857142857142855,0.23214285714285715,0.2535,4.13,0.92
+Sassolini piramide 7,implicazione,XOR,112,1376,oltre il tempo,-,0,420.4,nessuna combinazione completata entro 420 s,127,UNSAT,0.42857142857142855,0.23214285714285715,0.2535,4.13,0.92
+Sassolini piramide 7,implicazione,catena di Tseitin,315,352,non risolta,-,0,7.0,gauss_gen.py: generatore rifiuta: un gruppo non e' esattamente un'equa,127,UNSAT,0.42857142857142855,0.23214285714285715,0.2535,4.13,0.92
+Sassolini piramide 7,implicazione,XOR sovrapposto,113,1260,non risolta,-,0,33.1,gauss_gen.py: generatore rifiuta: un gruppo non e' esattamente un'equa,127,UNSAT,0.42857142857142855,0.23214285714285715,0.2535,4.13,0.92
+Sassolini piramide 7,implicazione,al massimo uno binario,56,93,non risolta,-,0,5.1,gauss_gen.py: generatore rifiuta: un gruppo non e' esattamente un'equa,127,UNSAT,0.42857142857142855,0.23214285714285715,0.2535,4.13,0.92
+"Ramsey R(4,4) su 18",ricerca,in chiaro,153,6120,non risolta,-,0,189.2,gauss_gen.py: generatore rifiuta: un gruppo non e' esattamente un'equa,2009601,limite,0.9215686274509803,,0.0,28.88,
+"Ramsey R(4,4) su 18",ricerca,negate,153,6120,non risolta,-,0,141.5,gauss_gen.py: generatore rifiuta: un gruppo non e' esattamente un'equa,2009601,limite,0.9215686274509803,,0.0,28.88,
+"Ramsey R(4,4) su 18",ricerca,XOR,153,6120,non applicabile,-,0,0,riscrittura esplosiva su clausole da 6 letterali,2009601,limite,0.9215686274509803,,0.0,28.88,
+"Ramsey R(4,4) su 18",ricerca,catena di Tseitin,30753,36720,oltre il tempo,-,0,420.4,nessuna combinazione completata entro 420 s,2009601,limite,0.9215686274509803,,0.0,28.88,
+"Ramsey R(4,4) su 18",ricerca,XOR sovrapposto,153,6120,non applicabile,-,0,0,riscrittura esplosiva su clausole da 6 letterali,2009601,limite,0.9215686274509803,,0.0,28.88,
+"Ramsey R(4,4) su 18",ricerca,al massimo uno binario,153,6120,non risolta,-,0,125.4,gauss_gen.py: generatore rifiuta: un gruppo non e' esattamente un'equa,2009601,limite,0.9215686274509803,,0.0,28.88,
+Somma di sottoinsiemi,aritmetica,in chiaro,88,601,non risolta,-,0,8.4,gauss_gen.py: generatore rifiuta: un gruppo non e' esattamente un'equa,226,UNSAT,0.4090909090909091,0.18181818181818182,0.5078,5.02,0.9
+Somma di sottoinsiemi,aritmetica,negate,88,601,non risolta,-,0,8.5,gauss_gen.py: generatore rifiuta: un gruppo non e' esattamente un'equa,226,UNSAT,0.4090909090909091,0.18181818181818182,0.5078,5.02,0.9
+Somma di sottoinsiemi,aritmetica,XOR,176,9178,non risolta,-,0,80.4,gauss_gen.py: fusione: non riesco a derivare una clausola fusa,226,UNSAT,0.4090909090909091,0.18181818181818182,0.5078,5.02,0.9
+Somma di sottoinsiemi,aritmetica,catena di Tseitin,1816,2329,non risolta,-,0,191.3,gauss_gen.py: generatore rifiuta: un gruppo non e' esattamente un'equa,226,UNSAT,0.4090909090909091,0.18181818181818182,0.5078,5.02,0.9
+Somma di sottoinsiemi,aritmetica,XOR sovrapposto,177,8778,non risolta,-,0,202.8,gauss_gen.py: generatore rifiuta: un gruppo non e' esattamente un'equa,226,UNSAT,0.4090909090909091,0.18181818181818182,0.5078,5.02,0.9
+Somma di sottoinsiemi,aritmetica,al massimo uno binario,88,601,non risolta,-,0,18.1,gauss_gen.py: generatore rifiuta: un gruppo non e' esattamente un'equa,226,UNSAT,0.4090909090909091,0.18181818181818182,0.5078,5.02,0.9
+Fattorizzazione di un primo,aritmetica,in chiaro,108,548,non risolta,-,0,15.6,gauss_gen.py: generatore rifiuta: un gruppo non e' esattamente un'equa,29,UNSAT,0.4444444444444444,0.1574074074074074,0.4759,2.34,0.893
+Fattorizzazione di un primo,aritmetica,negate,108,548,non risolta,-,0,15.5,gauss_gen.py: generatore rifiuta: un gruppo non e' esattamente un'equa,29,UNSAT,0.4444444444444444,0.1574074074074074,0.4759,2.34,0.893
+Fattorizzazione di un primo,aritmetica,XOR,216,7096,non risolta,-,0,75.3,gauss_gen.py: fusione: non riesco a derivare una clausola fusa,29,UNSAT,0.4444444444444444,0.1574074074074074,0.4759,2.34,0.893
+Fattorizzazione di un primo,aritmetica,catena di Tseitin,1484,1924,non risolta,-,0,102.5,gauss_gen.py: generatore rifiuta: un gruppo non e' esattamente un'equa,29,UNSAT,0.4444444444444444,0.1574074074074074,0.4759,2.34,0.893
+Fattorizzazione di un primo,aritmetica,XOR sovrapposto,217,6018,non risolta,-,0,95.0,gauss_gen.py: generatore rifiuta: un gruppo non e' esattamente un'equa,29,UNSAT,0.4444444444444444,0.1574074074074074,0.4759,2.34,0.893
+Fattorizzazione di un primo,aritmetica,al massimo uno binario,108,548,non risolta,-,0,7.6,gauss_gen.py: generatore rifiuta: un gruppo non e' esattamente un'equa,29,UNSAT,0.4444444444444444,0.1574074074074074,0.4759,2.34,0.893
+Casuale 3-SAT n=60 (UNSAT),casuale,in chiaro,60,270,non risolta,-,0,6.2,gauss_gen.py: generatore rifiuta: un gruppo non e' esattamente un'equa,64,UNSAT,0.5,0.6666666666666666,0.2443,3.97,1.002
+Casuale 3-SAT n=60 (UNSAT),casuale,negate,60,270,non risolta,-,0,6.1,gauss_gen.py: generatore rifiuta: un gruppo non e' esattamente un'equa,64,UNSAT,0.5,0.6666666666666666,0.2443,3.97,1.002
+Casuale 3-SAT n=60 (UNSAT),casuale,XOR,120,2160,non risolta,-,0,31.3,gauss_gen.py: fusione: non riesco a derivare una clausola fusa,64,UNSAT,0.5,0.6666666666666666,0.2443,3.97,1.002
+Casuale 3-SAT n=60 (UNSAT),casuale,catena di Tseitin,600,810,non risolta,-,0,18.9,gauss_gen.py: generatore rifiuta: un gruppo non e' esattamente un'equa,64,UNSAT,0.5,0.6666666666666666,0.2443,3.97,1.002
+Casuale 3-SAT n=60 (UNSAT),casuale,XOR sovrapposto,121,2080,non risolta,-,0,39.9,gauss_gen.py: generatore rifiuta: un gruppo non e' esattamente un'equa,64,UNSAT,0.5,0.6666666666666666,0.2443,3.97,1.002
+Casuale 3-SAT n=60 (UNSAT),casuale,al massimo uno binario,60,270,non risolta,-,0,6.2,gauss_gen.py: generatore rifiuta: un gruppo non e' esattamente un'equa,64,UNSAT,0.5,0.6666666666666666,0.2443,3.97,1.002
+Casuale 3-SAT n=100 (UNSAT),casuale,in chiaro,100,450,non risolta,-,0,7.1,gauss_gen.py: generatore rifiuta: un gruppo non e' esattamente un'equa,373,UNSAT,0.51,0.68,0.2405,5.5,1.001
+Casuale 3-SAT n=100 (UNSAT),casuale,negate,100,450,non risolta,-,0,7.0,gauss_gen.py: generatore rifiuta: un gruppo non e' esattamente un'equa,373,UNSAT,0.51,0.68,0.2405,5.5,1.001
+Casuale 3-SAT n=100 (UNSAT),casuale,XOR,200,3600,non risolta,-,0,69.5,gauss_gen.py: generatore rifiuta: un gruppo non e' esattamente un'equa,373,UNSAT,0.51,0.68,0.2405,5.5,1.001
+Casuale 3-SAT n=100 (UNSAT),casuale,catena di Tseitin,1000,1350,non risolta,-,0,55.3,gauss_gen.py: generatore rifiuta: un gruppo non e' esattamente un'equa,373,UNSAT,0.51,0.68,0.2405,5.5,1.001
+Casuale 3-SAT n=100 (UNSAT),casuale,XOR sovrapposto,201,3504,non risolta,-,0,57.7,gauss_gen.py: generatore rifiuta: un gruppo non e' esattamente un'equa,373,UNSAT,0.51,0.68,0.2405,5.5,1.001
+Casuale 3-SAT n=100 (UNSAT),casuale,al massimo uno binario,100,450,non risolta,-,0,7.1,gauss_gen.py: generatore rifiuta: un gruppo non e' esattamente un'equa,373,UNSAT,0.51,0.68,0.2405,5.5,1.001
+Casuale 4-SAT 9.9,casuale,in chiaro,50,495,non risolta,-,0,7.9,gauss_gen.py: generatore rifiuta: un gruppo non e' esattamente un'equa,2541,UNSAT,0.76,0.9,0.0583,7.0,1.0
+Casuale 4-SAT 9.9,casuale,negate,50,495,non risolta,-,0,8.0,gauss_gen.py: generatore rifiuta: un gruppo non e' esattamente un'equa,2541,UNSAT,0.76,0.9,0.0583,7.0,1.0
+Casuale 4-SAT 9.9,casuale,XOR,100,7920,oltre il tempo,-,0,420.4,nessuna combinazione completata entro 420 s,2541,UNSAT,0.76,0.9,0.0583,7.0,1.0
+Casuale 4-SAT 9.9,casuale,catena di Tseitin,1535,1980,non risolta,-,0,168.6,gauss_gen.py: generatore rifiuta: un gruppo non e' esattamente un'equa,2541,UNSAT,0.76,0.9,0.0583,7.0,1.0
+Casuale 4-SAT 9.9,casuale,XOR sovrapposto,101,7052,oltre il tempo,-,0,420.4,nessuna combinazione completata entro 420 s,2541,UNSAT,0.76,0.9,0.0583,7.0,1.0
+Casuale 4-SAT 9.9,casuale,al massimo uno binario,50,495,non risolta,-,0,8.1,gauss_gen.py: generatore rifiuta: un gruppo non e' esattamente un'equa,2541,UNSAT,0.76,0.9,0.0583,7.0,1.0

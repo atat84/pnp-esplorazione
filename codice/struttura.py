@@ -1,283 +1,202 @@
+"""Laboratorio: struttura contro casualita'.
+
+Idea (dicotomia): un circuito o ha STRUTTURA (le soglie si toccano poco e in
+modo ordinato) e allora si decompone, oppure e' DISORDINATO e allora si usano
+limiti che guardano tutte le soglie insieme. Il caso di mezzo e' il banco di prova.
+
+Problema: n interruttori, m soglie, tutte devono scattare; si contano le soluzioni.
+
+Circuiti (la struttura e' NASCOSTA: i nomi degli interruttori sono rimescolati):
+  - banda: la soglia i legge gli interruttori i, i+1, ..., i+w-1 (una catena);
+  - banda + poche dense: la catena piu' 2 soglie che leggono tutti gli interruttori;
+  - banda + tante dense: la catena piu' n/4 soglie dense;
+  - casuale denso: n^1,5 soglie che leggono tutto.
+
+Motori:
+  - STRUTTURA: si ritrova un ordine degli interruttori (Cuthill-McKee sul grafo
+    "stessa soglia") e si va interruttore per interruttore ricordando solo le somme
+    delle soglie ancora APERTE (lette in parte); una soglia finita si controlla e si
+    dimentica. Rami che non possono piu' far scattare una soglia aperta si buttano.
+  - CASUALITA': la cascata con limiti combinati (laboratorio H2).
+  - ARBITRO: prova il motore della struttura con un budget piccolo di stati; se
+    esplode ripiega sulla casualita'. Il lavoro sprecato nel tentativo si conta.
+Lavoro contato in operazioni; riferimento: forza bruta che si ferma alla prima
+soglia che non scatta.
 """
-Due misure sulla STRUTTURA delle formule, per chiudere il capitolo del
-"layer di riduzione".
-
-1. COMPRESSIONE. Quanto si restringe una formula con il pre-processamento
-   standard (propagazione delle unita' + eliminazione per risoluzione delle
-   variabili di passaggio)? Se un "layer" che riscrive le istanze in forma
-   semplice esistesse, dovrebbe far calare il rapporto letterali_dopo /
-   letterali_prima verso zero al crescere di n sulle famiglie dure. Si
-   misura anche se la compressione cambia la difficolta' (conflitti CDCL
-   prima e dopo).
-
-2. TREEWIDTH. L'idea "spezzare la formula in pezzi piccoli tenuti insieme
-   dai vincoli, risolverli in parallelo e ricomporre" ha un nome:
-   decomposizione ad albero. Il costo di quel metodo e' 2^(larghezza) volte
-   un polinomio, dove la larghezza (treewidth) e' la taglia del pezzo piu'
-   grande che resta legato al resto. Si misura sul grafo delle variabili
-   (due variabili sono vicine se stanno nella stessa clausola):
-     - un limite superiore con l'euristica min-fill (una decomposizione
-       vera, quindi un costo che si potrebbe davvero pagare);
-     - un limite inferiore con la degenerazione del grafo (nessuna
-       decomposizione, per quanto astuta, scende sotto);
-     - il numero di pezzi gia' indipendenti dopo il pre-processamento.
-   Se la larghezza cresce come una frazione fissa di n, il metodo costa
-   2^(c*n) su quella famiglia, cioe' e' esponenziale come la forza bruta.
-
-Uso (dalla cartella del tema):  ..\\.venv\\Scripts\\python ..\\codice\\struttura.py [cartella SATLIB]
-Produce: struttura.csv e struttura.png
-"""
-
 import csv
-import os
-import random
-import statistics
+import math
 import sys
-import time
 
-import matplotlib
+import numpy as np
+from scipy.sparse import csr_matrix
+from scipy.sparse.csgraph import reverse_cuthill_mckee
 
-matplotlib.use("Agg")
-import matplotlib.pyplot as plt
+sys.path.insert(0, __file__.rsplit("\\", 1)[0].rsplit("/", 1)[0])
+from cascata import RNG, forza_bruta_conta, forza_bruta_equa, frequenza_scatto  # noqa: E402
+from cascata_lp import cascata_combinata  # noqa: E402
 
-from backdoor import leggi_cnf
-from esperimento_sat import cassetti, parita, regine, sat_casuale
-from instradatore import cdcl, pre_elabora
-
-LIMITE_CDCL = 2_000_000
-
-
-# --------------------------------------------------------------------------
-# Grafo delle variabili
-# --------------------------------------------------------------------------
-
-def grafo_primale(clausole):
-    vicini = {}
-    for c in clausole:
-        vs = {abs(l) for l in c}
-        for v in vs:
-            vicini.setdefault(v, set()).update(vs - {v})
-    return vicini
+sys.stdout.reconfigure(encoding="utf-8")
+TETTO_STATI = 300_000          # oltre, il motore della struttura si dichiara esploso
+BUDGET_ARBITRO = 20_000        # stati concessi al tentativo dell'arbitro prima di ripiegare
 
 
-def componenti(vicini):
-    visti, quante = set(), 0
-    for radice in vicini:
-        if radice in visti:
-            continue
-        quante += 1
-        pila = [radice]
-        visti.add(radice)
-        while pila:
-            v = pila.pop()
-            for u in vicini[v]:
-                if u not in visti:
-                    visti.add(u)
-                    pila.append(u)
-    return quante
+def costruisci(n, supporti, peso):
+    m = len(supporti)
+    W = np.zeros((m, n), dtype=np.int64)
+    for g, S in enumerate(supporti):
+        W[g, S] = RNG.integers(1, peso + 1, size=len(S)) * RNG.choice((-1, 1), size=len(S))
+    q = 2.0 ** (-n / m)                        # zona critica: circa una soluzione attesa
+    prova = RNG.integers(0, 2, size=(20000, n))
+    t = np.quantile(prova @ W.T, 1 - q, axis=0, method="higher").astype(np.int64)
+    t = np.minimum(t, np.clip(W, 0, None).sum(axis=1))
+    perm = RNG.permutation(n)                  # struttura nascosta
+    return W[:, perm], t
 
 
-def treewidth_min_fill(vicini):
-    """Limite superiore: elimina a ogni passo il nodo che aggiunge meno
-    archi tra i suoi vicini; la larghezza e' il massimo grado al momento
-    dell'eliminazione."""
-    g = {v: set(n) for v, n in vicini.items()}
-    larghezza = 0
-    while g:
-        migliore, costo_migliore = None, None
-        for v, n in g.items():
-            lista = list(n)
-            costo = sum(1 for i in range(len(lista)) for j in range(i + 1, len(lista))
-                        if lista[j] not in g[lista[i]])
-            if costo_migliore is None or costo < costo_migliore:
-                migliore, costo_migliore = v, costo
-                if costo == 0:
-                    break
-        n = g.pop(migliore)
-        larghezza = max(larghezza, len(n))
-        for u in n:
-            g[u].discard(migliore)
-            g[u].update(n - {u})
-    return larghezza
+def circuito(tipo, n, peso, w=4):
+    banda = [list(range(i, min(i + w, n))) for i in range(n - w + 1)]
+    densa = lambda: list(range(n))
+    if tipo == "banda":
+        sup = banda
+    elif tipo == "banda + 2 dense":
+        sup = banda + [densa() for _ in range(2)]
+    elif tipo == "banda + n/4 dense":
+        sup = banda + [densa() for _ in range(n // 4)]
+    else:
+        sup = [densa() for _ in range(int(n ** 1.5))]
+    return costruisci(n, sup, peso)
 
 
-def degenerazione(vicini):
-    """Limite inferiore: il massimo, su tutti i sottografi, del grado minimo.
-    Si ottiene togliendo sempre il nodo di grado minimo."""
-    g = {v: set(n) for v, n in vicini.items()}
-    minimo_massimo = 0
-    while g:
-        v = min(g, key=lambda x: len(g[x]))
-        minimo_massimo = max(minimo_massimo, len(g[v]))
-        for u in g.pop(v):
-            g[u].discard(v)
-    return minimo_massimo
+def ordine_strutturale(W):
+    A = (W != 0).astype(np.int64)
+    G = csr_matrix((A.T @ A) > 0)
+    return reverse_cuthill_mckee(G, symmetric_mode=True)
 
 
-# --------------------------------------------------------------------------
-# Misura di una formula
-# --------------------------------------------------------------------------
-
-def misura(famiglia, parametro, variabili, clausole):
-    lett_prima = sum(len(c) for c in clausole)
-    var_prima = len({abs(l) for c in clausole for l in c})
-    ridotta, _, _ = pre_elabora(clausole)
-    lett_dopo = sum(len(c) for c in ridotta)
-    var_dopo = len({abs(l) for c in ridotta for l in c})
-    g = grafo_primale(ridotta)
-    pezzi = componenti(g) if g else 0
-    t0 = time.perf_counter()
-    tw_sup = treewidth_min_fill(g) if g else 0
-    tw_inf = degenerazione(g) if g else 0
-    tempo_tw = time.perf_counter() - t0
-    _, _, conflitti_prima = cdcl(clausole)
-    _, _, conflitti_dopo = cdcl(ridotta) if ridotta else (True, {}, 1)
-    riga = dict(famiglia=famiglia, parametro=parametro,
-                variabili=var_prima, clausole=len(clausole), letterali=lett_prima,
-                variabili_dopo=var_dopo, clausole_dopo=len(ridotta), letterali_dopo=lett_dopo,
-                compressione=lett_dopo / lett_prima if lett_prima else 0,
-                pezzi=pezzi, tw_sup=tw_sup, tw_inf=tw_inf,
-                tw_sup_su_n=tw_sup / var_prima if var_prima else 0,
-                tw_inf_su_n=tw_inf / var_prima if var_prima else 0,
-                conflitti_prima=conflitti_prima, conflitti_dopo=conflitti_dopo,
-                tempo_tw=round(tempo_tw, 2))
-    print(f"{famiglia:<18} {str(parametro):<18} n={var_prima:>4} "
-          f"compr={riga['compressione']:.2f} pezzi={pezzi:>2} "
-          f"tw=[{tw_inf},{tw_sup}] tw/n={riga['tw_sup_su_n']:.2f} "
-          f"confl {conflitti_prima}->{conflitti_dopo}", flush=True)
-    return riga
+def stima_stati(W, ordine):
+    """log2 del numero massimo di vettori di somme delle soglie aperte, stimato dall'alto."""
+    pos = np.empty(len(ordine), dtype=int); pos[ordine] = np.arange(len(ordine))
+    peggio = 0.0
+    nz = [np.nonzero(W[g])[0] for g in range(W.shape[0])]
+    inizio = [pos[s].min() for s in nz]
+    fine = [pos[s].max() for s in nz]
+    for i in range(len(ordine)):
+        tot = 0.0
+        for g, s in enumerate(nz):
+            if inizio[g] <= i < fine[g]:
+                letti = s[pos[s] <= i]
+                tot += math.log2(np.abs(W[g, letti]).sum() + 1)
+        peggio = max(peggio, tot)
+    return peggio
 
 
-def mediana(righe):
-    out = dict(righe[0])
-    for k, v in righe[0].items():
-        if isinstance(v, (int, float)) and k != "parametro":
-            out[k] = statistics.median(r[k] for r in righe)
-    return out
-
-
-def famiglie_nostre():
-    random.seed(2026)
-    for n in range(3, 11):
-        yield misura("Cassetti", n, *cassetti(n))
-    for n in (10, 20, 30, 40, 60, 80, 100):
-        v, _, c = parita(n)
-        yield misura("Parita'", n, v, c)
-    for n in (4, 6, 8, 10, 12, 14):
-        yield misura("Regine", n, *regine(n))
-    for n in (20, 40, 60, 80, 100, 150, 200):
-        yield mediana([misura("Casuale 4.26", n, *sat_casuale(n)) for _ in range(3)])
-
-
-def famiglie_reali(cartella, quante=3):
-    random.seed(7)
-    for famiglia in sorted(os.listdir(cartella)):
-        percorso = os.path.join(cartella, famiglia)
-        if not os.path.isdir(percorso):
-            continue
-        file = sorted(f for f in os.listdir(percorso) if f.endswith(".cnf"))
-        for nome in sorted(random.sample(file, min(quante, len(file)))):
-            v, c = leggi_cnf(os.path.join(percorso, nome))
-            if v > 1500:
-                continue
-            yield misura("SATLIB " + famiglia, nome, v, c)
-
-
-# --------------------------------------------------------------------------
-# Grafico
-# --------------------------------------------------------------------------
-
-def disegna(righe):
-    import math
-    fig, assi = plt.subplots(2, 2, figsize=(13, 10))
-    nostre = [r for r in righe if not r["famiglia"].startswith("SATLIB")]
-    reali = [r for r in righe if r["famiglia"].startswith("SATLIB")]
-    famiglie = sorted({r["famiglia"] for r in nostre})
-    colori = dict(zip(famiglie, plt.cm.tab10.colors))
-
-    ax = assi[0][0]
-    for f in famiglie:
-        rs = [r for r in nostre if r["famiglia"] == f]
-        ax.plot([r["variabili"] for r in rs], [r["compressione"] for r in rs],
-                "o-", label=f, color=colori[f])
-    for r in reali:
-        ax.plot(r["variabili"], r["compressione"], "x", color="gray")
-    ax.plot([], [], "x", color="gray", label="SATLIB")
-    ax.axhline(1, color="black", lw=0.6, alpha=0.5)
-    ax.set_xscale("log"); ax.set_ylim(0, 1.6)
-    ax.set_xlabel("variabili"); ax.set_ylabel("letterali dopo / prima (sopra 1: la formula cresce)")
-    ax.set_title("A. Compressione del pre-processamento")
-    ax.legend(fontsize=8)
-
-    ax = assi[0][1]
-    for f in famiglie:
-        rs = [r for r in nostre if r["famiglia"] == f]
-        ax.plot([r["variabili"] for r in rs], [r["tw_sup_su_n"] for r in rs],
-                "o-", label=f + " (sup)", color=colori[f])
-        ax.plot([r["variabili"] for r in rs], [r["tw_inf_su_n"] for r in rs],
-                "o--", color=colori[f], alpha=0.5)
-    for r in reali:
-        ax.plot(r["variabili"], r["tw_sup_su_n"], "x", color="gray")
-    ax.plot([], [], "--", color="black", alpha=0.5, label="tratteggio: limite inferiore")
-    ax.set_xscale("log"); ax.set_ylim(0, 1.05)
-    ax.set_xlabel("variabili"); ax.set_ylabel("treewidth / variabili")
-    ax.set_title("B. Larghezza d'albero in rapporto a n")
-    ax.legend(fontsize=7)
-
-    ax = assi[1][0]
-    for f in famiglie:
-        rs = [r for r in nostre if r["famiglia"] == f]
-        ax.plot([r["tw_sup"] for r in rs],
-                [math.log2(max(1, r["conflitti_dopo"])) for r in rs],
-                "o", label=f, color=colori[f])
-    for r in reali:
-        ax.plot(r["tw_sup"], math.log2(max(1, r["conflitti_dopo"])), "x", color="gray")
-    ax.set_xscale("log")
-    ax.set_xlabel("treewidth (limite superiore)"); ax.set_ylabel("log2 conflitti CDCL")
-    ax.set_title("C. Larghezza contro fatica del solver")
-    ax.legend(fontsize=8)
-
-    ax = assi[1][1]
-    for f in famiglie:
-        rs = [r for r in nostre if r["famiglia"] == f]
-        ax.plot([r["variabili"] for r in rs], [r["pezzi"] for r in rs],
-                "o-", label=f, color=colori[f])
-    for r in reali:
-        ax.plot(r["variabili"], r["pezzi"], "x", color="gray")
-    ax.set_xscale("log")
-    ax.set_xlabel("variabili"); ax.set_ylabel("pezzi indipendenti dopo il pre-processamento")
-    ax.set_title("D. Quanti pezzi separati ci sono davvero")
-    ax.legend(fontsize=8)
-
-    fig.suptitle("Struttura delle formule: compressione e decomposizione", fontsize=14)
-    fig.tight_layout()
-    fig.savefig("struttura.png", dpi=130)
-
-
-def rileggi():
-    with open("struttura.csv", encoding="utf-8") as f:
-        righe = []
-        for r in csv.DictReader(f):
-            for k, v in r.items():
-                if k not in ("famiglia", "parametro"):
-                    r[k] = float(v)
-            righe.append(r)
-    return righe
+def motore_struttura(n, W, t, ordine, tetto=None):
+    tetto = TETTO_STATI if tetto is None else tetto
+    """Programmazione dinamica sulle somme delle soglie aperte. Restituisce (lavoro, soluzioni) o (None, None)."""
+    m = W.shape[0]
+    Wo = W[:, ordine]
+    attive = Wo != 0
+    fine = np.array([np.nonzero(attive[g])[0].max() if attive[g].any() else -1 for g in range(m)])
+    pos = np.clip(Wo, 0, None); neg = np.clip(Wo, None, 0)
+    resto_max = np.concatenate([np.cumsum(pos[:, ::-1], axis=1)[:, ::-1], np.zeros((m, 1), np.int64)], axis=1)
+    # soglie vuote: controllo immediato
+    if np.any((fine < 0) & (t > 0)):
+        return 1.0, 0
+    stati = {tuple(np.zeros(m, dtype=np.int64)): 1}
+    lavoro = 0.0
+    chiuse = np.zeros(m, dtype=bool)
+    for i in range(n):
+        col = Wo[:, i]
+        nuove = {}
+        aperte = ~chiuse
+        for s, c in stati.items():
+            s = np.array(s)
+            for v in (0, 1):
+                s2 = s + v * col
+                lavoro += float(aperte.sum())
+                # rami morti: una soglia aperta non puo' piu' arrivare
+                if np.any(aperte & (s2 + resto_max[:, i + 1] < t)):
+                    continue
+                k = tuple(s2)
+                nuove[k] = nuove.get(k, 0) + c
+        # soglie che finiscono qui: gia' controllate (resto_max = 0), si dimenticano
+        finite = (fine == i)
+        chiuse |= finite
+        compatte = {}
+        for k, c in nuove.items():
+            a = np.array(k); a[chiuse] = 0
+            kk = tuple(a)
+            compatte[kk] = compatte.get(kk, 0) + c
+        stati = compatte
+        if len(stati) > tetto:
+            return None, lavoro
+    return lavoro + len(stati), int(sum(stati.values()))
 
 
 def main():
-    if "--solo-grafico" in sys.argv:
-        disegna(rileggi())
-        return
-    righe = list(famiglie_nostre())
-    if len(sys.argv) > 1 and os.path.isdir(sys.argv[1]):
-        righe += list(famiglie_reali(sys.argv[1]))
-    with open("struttura.csv", "w", newline="", encoding="utf-8") as f:
-        w = csv.DictWriter(f, fieldnames=list(righe[0].keys()))
-        w.writeheader()
-        w.writerows(righe)
+    print("Controllo: il motore della struttura conta le stesse soluzioni della forza bruta (n=16)", flush=True)
+    for tipo in ("banda", "banda + 2 dense", "banda + n/4 dense"):
+        W, t = circuito(tipo, 16, 3)
+        lav, sol = motore_struttura(16, W, t, ordine_strutturale(W))
+        fb = forza_bruta_conta(16, W, t)
+        assert sol == fb, (tipo, sol, fb)
+        print(f"  {tipo:<20} {sol} soluzioni, uguali alla forza bruta", flush=True)
+
+    righe = []
+    print("\nInterruttori risparmiati (log2 forza bruta equa / lavoro); '-' = il motore esplode", flush=True)
+    print("  tipo                pesi    n   stati stimati   struttura   casualita'   arbitro sceglie   arbitro", flush=True)
+    for tipo in ("banda", "banda + 2 dense", "banda + n/4 dense", "casuale denso"):
+        for peso in (1, 1000):
+            for n in (16, 20, 24, 28):
+                if tipo == "casuale denso" and n > 20:
+                    continue
+                W, t = circuito(tipo, n, peso)
+                q = frequenza_scatto(n, W, t)
+                base = forza_bruta_equa(n, W, t)
+                ordine = ordine_strutturale(W)
+                stima = stima_stati(W, ordine)
+                lav_s, _ = motore_struttura(n, W, t, ordine)
+                r_c, _, _ = cascata_combinata(n, W, t, q, True)
+                lav_c = min(r_c.values())
+                prova_s, spreco = motore_struttura(n, W, t, ordine, tetto=BUDGET_ARBITRO)
+                if prova_s is not None:
+                    scelta, lav_a = "struttura", prova_s
+                else:
+                    scelta, lav_a = "casualita'", spreco + lav_c
+                rs = math.log2(base / lav_s) if lav_s else None
+                rc = math.log2(base / max(lav_c, 1))
+                ra = math.log2(base / max(lav_a, 1))
+                righe.append(dict(tipo=tipo, pesi=peso, n=n, stati_stimati=round(stima, 1),
+                                  struttura=None if rs is None else round(rs, 2), casualita=round(rc, 2),
+                                  scelta=scelta, arbitro=round(ra, 2)))
+                cs = f"{rs:6.1f} ({100 * rs / n:>3.0f}%)" if rs is not None else "      -     "
+                print(f"  {tipo:<18} {peso:>5}  {n:>3}   2^{stima:>5.1f}    {cs}  {rc:6.1f} ({100 * rc / n:>3.0f}%)   {scelta:<12}  {ra:6.1f} ({100 * ra / n:>3.0f}%)", flush=True)
+
+    with open("struttura.csv", "w", newline="", encoding="utf-8") as fh:
+        w = csv.DictWriter(fh, fieldnames=list(righe[0].keys())); w.writeheader(); w.writerows(righe)
     disegna(righe)
-    print("scritti struttura.csv e struttura.png")
+    print("\nscritti struttura.csv e struttura.png")
+
+
+def disegna(righe):
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    tipi = list(dict.fromkeys(r["tipo"] for r in righe))
+    fig, assi = plt.subplots(1, 2, figsize=(14, 5.2), sharey=True)
+    colori = dict(zip(tipi, ("tab:green", "tab:blue", "tab:orange", "tab:red")))
+    for ax, peso in zip(assi, (1, 1000)):
+        for tp in tipi:
+            rr = [r for r in righe if r["tipo"] == tp and r["pesi"] == peso]
+            ax.plot([r["n"] for r in rr], [100 * r["arbitro"] / r["n"] for r in rr], "o-", color=colori[tp], label=f"{tp}: arbitro")
+            ax.plot([r["n"] for r in rr], [100 * r["casualita"] / r["n"] for r in rr], "x:", color=colori[tp], alpha=0.7, label=f"{tp}: solo casualità")
+        ax.axhline(0, color="black", lw=0.6)
+        ax.set_xlabel("interruttori (n)"); ax.set_title(f"pesi fino a {peso}")
+        ax.legend(fontsize=7)
+    assi[0].set_ylabel("interruttori risparmiati (% di n)")
+    fig.suptitle("Struttura contro casualità: l'arbitro sceglie il motore")
+    fig.tight_layout()
+    fig.savefig("struttura.png", dpi=110)
 
 
 if __name__ == "__main__":

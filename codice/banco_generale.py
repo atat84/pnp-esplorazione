@@ -44,7 +44,8 @@ from rosso2 import amo_binario, catena_tseitin, xor_sovrapposto  # noqa: E402
 CARTELLA = "generale"
 GENERATORI = [os.path.join("proposte_llm", "famiglie_sconosciute", "B_gen.py"),
               os.path.join("proposte_llm", "famiglie_sconosciute", "A_gen.py"),
-              os.path.join(os.path.dirname(os.path.abspath(__file__)), "gauss_gen.py")]
+              os.path.join(os.path.dirname(os.path.abspath(__file__)), "gauss_gen.py"),
+              os.path.join(os.path.dirname(os.path.abspath(__file__)), "gauss_mod_gen.py")]
 
 LIMITE_CLAUSOLE = 120_000
 LIMITE_SECONDI = 420        # per istanza: oltre, si passa avanti

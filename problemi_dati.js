@@ -100,7 +100,7 @@ const PROBLEMI = [
     { nome: "L'aritmetica resta fuori", idea: "Somma di sottoinsiemi e fattorizzazione non hanno ne' conteggio ne' parita': hanno numeri. Potrebbero servire dimostrazioni di tipo aritmetico.", perche: "Sono le due famiglie piu' lontane dalle altre.", morte: "Se risultano risolte dal layer esistente, non c'e' niente di speciale." }
   ],
   prerequisiti: "Nessuno: il codice e' nostro e gira. Serve solo pazienza mentre il banco finisce.",
-  nostro: "Il banco e' in codice/banco_generale.py, il catalogo in codice/catalogo.py, la libreria in codice/normalizzatori.py. La documentazione in 04_storia_e_ipotesi/normalizzatori.md.",
+  nostro: "Banco finito: 156 prove su 26 famiglie, 68 certificate. Le non risolte sono di tre tipi: facili ma senza un generatore (sassolini, ordinamento, aritmetica), conteggi in un modulo diverso da 2 (ora il generatore gauss_mod_gen.py certifica il modulo 3), davvero difficili (Ramsey, casuali). Il banco e' in codice/banco_generale.py, il catalogo in codice/catalogo.py, la libreria in codice/normalizzatori.py. La documentazione in 04_storia_e_ipotesi/normalizzatori.md.",
   letture: [
     { titolo: "La libreria di normalizzatori", dove: "04_storia_e_ipotesi/normalizzatori.md", livello: "accessibile" },
     { titolo: "Le sette porte chiuse", dove: "03_layer_di_riduzione/esclusioni.md", livello: "accessibile" }
@@ -110,9 +110,12 @@ const PROBLEMI = [
     strade: [
       { id: "c0", fase: 0, stato: "fatto", titolo: "Normalizzatori con certificato", testo: "Otto trasformazioni che riportano una formula alla forma naturale.", genera: ["c1"] },
       { id: "c1", fase: 1, stato: "fatto", titolo: "39 riscritture su 39", testo: "Tre famiglie, tutte le riscritture note del progetto.", genera: ["c2"] },
-      { id: "c2", fase: 2, stato: "corso", titolo: "26 famiglie classiche", testo: "In esecuzione adesso, sei scritture ciascuna.", genera: ["c3", "c4"] },
+      { id: "c2", fase: 2, stato: "fatto", titolo: "26 famiglie classiche", testo: "156 prove: 68 certificate, 69 non risolte, 9 oltre il tempo.", genera: ["c3", "c4"] },
       { id: "c3", fase: 3, stato: "fatto", titolo: "Prima scoperta: l'accoppiamento", testo: "La scacchiera mutilata e' un conteggio travestito. Normalizzatore aggiunto.", genera: ["c5"] },
-      { id: "c4", fase: 3, stato: "aperto", titolo: "Che cosa hanno in comune le non risolte", testo: "Misurate con backdoor, regolarita', larghezza imparata.", genera: ["c5"] },
+      { id: "c4", fase: 3, stato: "fatto", titolo: "Che cosa hanno in comune le non risolte", testo: "Manca una struttura di conteggio riconosciuta (uno a uno o modulo 2).", genera: ["c6", "c7", "c8"] },
+      { id: "c6", fase: 3, stato: "fatto", titolo: "Gauss modulo q", testo: "Nuovo generatore: conteggio modulo 3 certificato (7.409 lemmi).", genera: ["c5"] },
+      { id: "c7", fase: 3, stato: "aperto", titolo: "Rete di sicurezza", testo: "Le facili senza struttura: usare la prova del risolutore.", genera: ["c5"] },
+      { id: "c8", fase: 3, stato: "aperto", titolo: "Le davvero difficili", testo: "Ramsey e casuali grandi: nessuno conosce prove corte.", genera: ["c5"] },
       { id: "c5", fase: 4, stato: "traguardo", titolo: "Certificati dove i solver falliscono", testo: "Traguardo pratico, gia' raggiunto in piccolo.", genera: [] }
     ]
   }
@@ -221,6 +224,10 @@ const PROBLEMI = [
     { titolo: "Il nostro laboratorio dei motori", dove: "04_storia_e_ipotesi/laboratorio_motori.md", livello: "accessibile" },
     { titolo: "Il nostro laboratorio dei polinomi approssimati", dove: "04_storia_e_ipotesi/laboratorio_approssimati.md", livello: "accessibile" },
     { titolo: "Il nostro laboratorio dei tanti orologi", dove: "04_storia_e_ipotesi/laboratorio_orologi.md", livello: "accessibile" },
+    { titolo: "Il circuito interattivo con 4 soglie", dove: "circuito_esempio.html", livello: "accessibile" },
+    { titolo: "Laboratori H e H2: la cascata e i limiti combinati", dove: "04_storia_e_ipotesi/laboratorio_cascata.md", livello: "accessibile" },
+    { titolo: "Il caso con una legge", dove: "04_storia_e_ipotesi/laboratorio_legge.md", livello: "accessibile" },
+    { titolo: "Struttura contro casualita'", dove: "04_storia_e_ipotesi/laboratorio_struttura.md", livello: "accessibile" },
     { titolo: "Williams, Non-Uniform ACC Circuit Lower Bounds (solo l'introduzione)", dove: "", livello: "avanzato" },
     { titolo: "La rassegna Algorithms versus Circuit Lower Bounds, che elenca i problemi aperti", dove: "", livello: "intermedio" }
   ],
@@ -236,9 +243,13 @@ const PROBLEMI = [
       { id: "a9", fase: 3, stato: "fatto", titolo: "Laboratorio: il trucco rifatto", testo: "ACC: 17 s contro 0,003 s. Soglie: migliaia di termini contro 106.", genera: ["a6"] },
       { id: "a10", fase: 3, stato: "chiuso", titolo: "Motori polinomi e Fourier", testo: "Vogliono la forma appiattita: una soglia su 18 ingressi fa 98 mila termini.", genera: ["a6"] },
       { id: "a11", fase: 3, stato: "chiuso", titolo: "Motori stati e meta' strada", testo: "Usano le soglie dirette, ma con 12 soglie tornano alla forza bruta.", genera: ["a6"] },
-      { id: "a12", fase: 3, stato: "corso", titolo: "Polinomi a sorte", testo: "Grado verso la radice di k, ma impilando regge solo poche soglie.", genera: ["a14"] },
+      { id: "a12", fase: 3, stato: "corso", titolo: "Polinomi a sorte", testo: "Grado verso la radice di k, ma impilando regge solo poche soglie.", genera: ["a14", "a18"] },
       { id: "a13", fase: 3, stato: "chiuso", titolo: "Tanti orologi piccoli", testo: "Dimostrato: con formule simmetriche serve grado almeno t.", genera: ["a6"] },
-      { id: "a14", fase: 4, stato: "aperto", titolo: "La cascata di metodi", testo: "Restrizioni casuali poi polinomi a sorte: laboratorio H.", genera: ["a8"] },
+      { id: "a14", fase: 3, stato: "chiuso", titolo: "La cascata (H)", testo: "Pochi fili: vince. Oltre il lineare: il risparmio sparisce.", genera: ["a15", "a17"] },
+      { id: "a15", fase: 3, stato: "chiuso", titolo: "Limiti combinati (H2)", testo: "Aiutano nel lineare; oltre, 'tutti a meta'' accontenta tutte.", genera: ["a16"] },
+      { id: "a16", fase: 4, stato: "aperto", titolo: "Limiti non lineari", testo: "Sherali-Adams: risparmio ottimista che cresce con n. Da pagare.", genera: ["a8"] },
+      { id: "a17", fase: 3, stato: "chiuso", titolo: "Struttura contro casualita'", testo: "Vince sulla struttura; il caso denso resta tutto da fare.", genera: ["a16"] },
+      { id: "a18", fase: 3, stato: "fatto", titolo: "Il caso con una legge", testo: "Le progressioni sostituiscono la sorte quasi gratis.", genera: ["a16"] },
       { id: "a6", fase: 4, stato: "aperto", titolo: "Un appiattimento per le soglie", testo: "Il vero collo di bottiglia. Se cade, l'algoritmo viene dietro.", genera: ["a8"] },
       { id: "a7", fase: 4, stato: "aperto", titolo: "Abbassare il guadagno richiesto", testo: "Migliorare il lemma dei testimoni facili.", genera: ["a8"] },
       { id: "a8", fase: 5, stato: "traguardo", titolo: "P diverso da NP", testo: "E' l'unica famiglia di tecniche che schiva tutte e tre le barriere note.", genera: [] }
