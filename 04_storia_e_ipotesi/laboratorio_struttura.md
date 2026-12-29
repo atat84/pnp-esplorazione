@@ -1,8 +1,8 @@
 # Struttura contro casualità
 
-Codice: [codice/struttura.py](../codice/struttura.py) (e, per la parte non lineare, [codice/nonlineare.py](../codice/nonlineare.py)). Dati: [struttura.csv](struttura.csv).
+Codice: [codice/dicotomia.py](../codice/dicotomia.py) (e, per la parte non lineare, [codice/nonlineare.py](../codice/nonlineare.py)). Dati: [dicotomia.csv](dicotomia.csv).
 
-![L'arbitro sceglie il motore](struttura.png)
+![L'arbitro sceglie il motore](dicotomia.png)
 
 ## L'idea
 
