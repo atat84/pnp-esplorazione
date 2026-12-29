@@ -208,15 +208,16 @@ const PROBLEMI = [
   ipotesi: [
     { nome: "Appiattire con polinomi approssimati", idea: "Il trucco che appiattisce i circuiti ACC li trasforma in polinomi. Per le soglie esistono polinomi approssimati di grado basso: forse bastano, perche' l'algoritmo non deve essere perfetto.", perche: "Esiste gia' una versione del risultato che tollera l'errore.", morte: "Se il grado cresce troppo con la profondita', la dimensione esplode e non si guadagna piu' niente." },
     { nome: "Trovare il gradino piu' basso del muro", idea: "Tra i circuiti ACC e quelli a soglia ci sono famiglie intermedie. Trovare la piu' piccola in cui il metodo si rompe.", perche: "E' come si e' mossa tutta la complessita' delle dimostrazioni.", morte: "Se per ogni famiglia intermedia il motivo del fallimento e' sempre lo stesso, non c'e' un gradino basso." },
-    { nome: "Cambiare il motore del conteggio", idea: "Il secondo trucco usa la moltiplicazione veloce di matrici. Esistono altri modi di fare conti su tutte le combinazioni insieme.", perche: "E' il pezzo meno esplorato, perche' per ACC uno strumento c'era gia'.", morte: "Se tutti gli strumenti richiedono comunque la forma a due livelli, siamo tornati all'appiattimento." },
+    { nome: "Cambiare il motore del conteggio", idea: "Il secondo trucco usa la moltiplicazione veloce di matrici. Esistono altri modi di fare conti su tutte le combinazioni insieme.", perche: "E' il pezzo meno esplorato, perche' per ACC uno strumento c'era gia'.", morte: "Se tutti gli strumenti richiedono comunque la forma a due livelli, siamo tornati all'appiattimento. MORTA in laboratorio proprio cosi': polinomi e Fourier vogliono la forma appiattita, stati e meta' strada dipendono dal numero di soglie." },
     { nome: "Abbassare il guadagno richiesto", idea: "Migliorare il lemma che collega la potenza dei circuiti alla compressione delle soluzioni, cosi' serve un algoritmo meno bravo.", perche: "E' la direzione dei risultati del 2018 e del 2020.", morte: "Se il guadagno richiesto non scende comunque sotto una soglia raggiungibile." },
     { nome: "Il laboratorio", idea: "Non dimostrare: misurare. Costruire in piccolo i due trucchi e guardare dove si rompono davvero.", perche: "E' quello che abbiamo fatto con mcsp.py, e due volte ha prodotto intuizione utile.", morte: "Nessuno: e' una misura." }
   ],
   prerequisiti: "Che cos'e' un circuito e perche' contare le porte misura la difficolta'. Nella sezione 10 di 05_conoscenza_e_metacomplessita/approfondimenti.md.",
-  nostro: "La preparazione completa, con tutte le analogie e i dettagli, e' in 04_storia_e_ipotesi/algoritmi_limiti.md.",
+  nostro: "Preparazione in 04_storia_e_ipotesi/algoritmi_limiti.md. Laboratorio fatto (ipotesi C e F): il trucco di ACC rifatto in piccolo funziona, le soglie lo rompono perche' crescono verso tutti i termini, quattro motori alternativi provati e tutti fermi davanti allo stesso muro. Risultati in 04_storia_e_ipotesi/laboratorio_motori.md.",
   documento: "04_storia_e_ipotesi/algoritmi_limiti.md",
   letture: [
     { titolo: "La nostra preparazione completa", dove: "04_storia_e_ipotesi/algoritmi_limiti.md", livello: "accessibile" },
+    { titolo: "Il nostro laboratorio dei motori", dove: "04_storia_e_ipotesi/laboratorio_motori.md", livello: "accessibile" },
     { titolo: "Williams, Non-Uniform ACC Circuit Lower Bounds (solo l'introduzione)", dove: "", livello: "avanzato" },
     { titolo: "La rassegna Algorithms versus Circuit Lower Bounds, che elenca i problemi aperti", dove: "", livello: "intermedio" }
   ],
@@ -227,8 +228,11 @@ const PROBLEMI = [
       { id: "a1", fase: 0, stato: "fatto", titolo: "Il lemma dei testimoni facili", testo: "Se i circuiti fossero onnipotenti, anche le soluzioni si comprimerebbero.", genera: ["a2"] },
       { id: "a2", fase: 1, stato: "fatto", titolo: "Circuiti ACC, 2011", testo: "Appiattimento in due livelli, poi valutazione in blocco. Primo limite nuovo dopo decenni.", genera: ["a3", "a4"] },
       { id: "a3", fase: 1, stato: "fatto", titolo: "Rafforzato tre volte, 2018-2022", testo: "Bersaglio piu' vicino a NP, difficolta' in media, validita' quasi ovunque.", genera: ["a7"] },
-      { id: "a4", fase: 2, stato: "chiuso", titolo: "Il muro delle soglie", testo: "Per i circuiti a soglia il teorema di appiattimento non esiste.", genera: ["a5", "a6"] },
+      { id: "a4", fase: 2, stato: "chiuso", titolo: "Il muro delle soglie", testo: "Per i circuiti a soglia il teorema di appiattimento non esiste.", genera: ["a5", "a9", "a10", "a11"] },
       { id: "a5", fase: 3, stato: "chiuso", titolo: "Sfruttare la scarsita' dei fili", testo: "Funziona con pochi collegamenti, e si sa che oltre non si puo'.", genera: ["a7"] },
+      { id: "a9", fase: 3, stato: "fatto", titolo: "Laboratorio: il trucco rifatto", testo: "ACC: 17 s contro 0,003 s. Soglie: migliaia di termini contro 106.", genera: ["a6"] },
+      { id: "a10", fase: 3, stato: "chiuso", titolo: "Motori polinomi e Fourier", testo: "Vogliono la forma appiattita: una soglia su 18 ingressi fa 98 mila termini.", genera: ["a6"] },
+      { id: "a11", fase: 3, stato: "chiuso", titolo: "Motori stati e meta' strada", testo: "Usano le soglie dirette, ma con 12 soglie tornano alla forza bruta.", genera: ["a6"] },
       { id: "a6", fase: 4, stato: "aperto", titolo: "Un appiattimento per le soglie", testo: "Il vero collo di bottiglia. Se cade, l'algoritmo viene dietro.", genera: ["a8"] },
       { id: "a7", fase: 4, stato: "aperto", titolo: "Abbassare il guadagno richiesto", testo: "Migliorare il lemma dei testimoni facili.", genera: ["a8"] },
       { id: "a8", fase: 5, stato: "traguardo", titolo: "P diverso da NP", testo: "E' l'unica famiglia di tecniche che schiva tutte e tre le barriere note.", genera: [] }

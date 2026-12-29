@@ -189,13 +189,18 @@ function disegnaCorsa(corsa) {
     t.append(mk("tspan", { x: q.x + 9, dy: t.childElementCount ? 13 : 0 }, riga));
     g.append(t);
     const d = mk("text", { class: "nodo-d", x: q.x + 9, y: q.y + H - 26 });
-    let r2 = "", linee = 0;
+    // la descrizione va a capo; si mostrano le prime due righe, il resto nel riquadro al passaggio del mouse
+    const linee = []; let r2 = "";
     s.testo.split(" ").forEach(w => {
       const prova = r2 ? r2 + " " + w : w;
-      if (prova.length * 5.6 > W - 18 && r2) { if (linee < 1) { d.append(mk("tspan", { x: q.x + 9, dy: linee ? 11 : 0 }, r2)); linee++; } r2 = w; }
+      if (prova.length * 5.6 > W - 18 && r2) { linee.push(r2); r2 = w; }
       else r2 = prova;
     });
-    if (linee < 2) d.append(mk("tspan", { x: q.x + 9, dy: linee ? 11 : 0 }, r2.length > 34 ? r2.slice(0, 33) + "\u2026" : r2));
+    if (r2) linee.push(r2);
+    linee.slice(0, 2).forEach((l, i) => {
+      const ultima = i === 1 && linee.length > 2;
+      d.append(mk("tspan", { x: q.x + 9, dy: i ? 11 : 0 }, ultima ? l.replace(/[.,;:]?$/, "") + "\u2026" : l));
+    });
     g.append(d);
     const titolo = mk("title"); titolo.textContent = s.titolo + " \u2014 " + s.testo + " (" + st.nome + ")";
     g.append(titolo);

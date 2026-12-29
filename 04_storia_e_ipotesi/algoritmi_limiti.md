@@ -383,3 +383,8 @@ In ordine, dal più semplice:
 Nota pratica: per gli articoli 3 e 4, leggi solo l'introduzione e gli
 enunciati. Le dimostrazioni richiedono anni di preparazione e non servono per
 capire dove sta il muro.
+
+## Risultati del laboratorio
+
+Le ipotesi C e F sono state provate: vedi [laboratorio_motori.md](laboratorio_motori.md).
+In breve, l'ipotesi C è morta per la causa prevista: ogni motore veloce vuole la forma appiattita.
