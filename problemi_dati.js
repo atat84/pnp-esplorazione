@@ -231,6 +231,8 @@ const PROBLEMI = [
     { titolo: "Struttura contro casualita'", dove: "04_storia_e_ipotesi/laboratorio_struttura.md", livello: "accessibile" },
     { titolo: "Le strade della semplificazione (Fourier, SVD, bisimulazione...)", dove: "04_storia_e_ipotesi/laboratorio_semplificazioni.md", livello: "accessibile" },
     { titolo: "Il percettrone binario e il segno del margine", dove: "04_storia_e_ipotesi/laboratorio_percettrone.md", livello: "accessibile" },
+    { titolo: "Tutte le idee per l'appiattimento, ripensate per il filone 2", dove: "04_storia_e_ipotesi/laboratorio_filone2.md", livello: "accessibile" },
+    { titolo: "La pipeline per la struttura nascosta", dove: "04_storia_e_ipotesi/laboratorio_pipeline.md", livello: "accessibile" },
     { titolo: "Williams, Non-Uniform ACC Circuit Lower Bounds (solo l'introduzione)", dove: "", livello: "avanzato" },
     { titolo: "La rassegna Algorithms versus Circuit Lower Bounds, che elenca i problemi aperti", dove: "", livello: "intermedio" }
   ],

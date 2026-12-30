@@ -1,0 +1,25 @@
+circuito,offuscamento,n,soglie_prima,interruttori_prima,rango_prima,soglie_dopo,interruttori_dopo,rango_dopo,risparmio_prima,risparmio_dopo,percorso
+banda,nessuno,16,13,16,11,13,16,11,7.4,7.4,(niente)
+banda,nessuno,20,17,20,14,17,20,14,11.1,11.1,riordina
+banda,permuta + nega,16,13,16,12,13,16,12,7.1,7.1,riordina
+banda,permuta + nega,20,17,20,14,17,20,14,11.3,11.3,(niente)
+banda,permuta + nega + scala + ridondanti,16,26,16,11,13,16,11,6.6,7.7,aggrega soglie -> riordina
+banda,permuta + nega + scala + ridondanti,20,34,20,13,17,20,13,10.3,11.2,aggrega soglie
+prototipi,nessuno,16,48,16,4,4,16,4,2.0,4.3,aggrega soglie
+prototipi,nessuno,20,60,20,4,4,20,4,2.6,5.1,aggrega soglie
+prototipi,permuta + nega,16,48,16,4,4,16,4,2.0,4.0,aggrega soglie
+prototipi,permuta + nega,20,60,20,4,4,20,4,2.3,4.9,aggrega soglie
+prototipi,permuta + nega + scala + ridondanti,16,96,16,4,19,16,4,3.0,3.5,aggrega soglie
+prototipi,permuta + nega + scala + ridondanti,20,120,20,4,19,20,4,3.3,4.1,aggrega soglie
+gemelli,nessuno,16,32,16,4,32,4,4,4.9,4.9,rinormalizza interruttori
+gemelli,nessuno,20,40,20,5,39,5,5,6.5,6.8,riordina -> aggrega soglie -> rinormalizza interruttori
+gemelli,permuta + nega,16,32,16,4,32,8,4,3.0,3.0,rinormalizza interruttori
+gemelli,permuta + nega,20,40,20,5,40,10,5,5.5,5.5,rinormalizza interruttori
+gemelli,permuta + nega + scala + ridondanti,16,64,16,4,32,8,4,2.6,3.6,aggrega soglie -> rinormalizza interruttori
+gemelli,permuta + nega + scala + ridondanti,20,80,20,5,40,9,5,4.5,5.6,aggrega soglie -> riordina -> rinormalizza interruttori
+denso casuale,nessuno,16,64,16,16,64,16,16,0.4,0.4,(niente)
+denso casuale,nessuno,20,89,20,20,89,20,20,0.6,0.6,(niente)
+denso casuale,permuta + nega,16,64,16,16,64,16,16,0.2,0.2,(niente)
+denso casuale,permuta + nega,20,89,20,20,89,20,20,0.6,0.6,(niente)
+denso casuale,permuta + nega + scala + ridondanti,16,128,16,16,64,16,16,-0.2,0.1,aggrega soglie
+denso casuale,permuta + nega + scala + ridondanti,20,178,20,19,89,20,19,-0.1,0.7,aggrega soglie
