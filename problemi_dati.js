@@ -197,7 +197,8 @@ const PROBLEMI = [
   stato_attuale: [
     "Nel 2011 ha funzionato per i circuiti ACC, che sanno contare a modulo: primo limite inferiore nuovo dopo decenni.",
     "Dal 2011 al 2022 il risultato e' stato rafforzato tre volte: bersaglio piu' vicino a NP nel 2018, difficolta' anche in media nel 2019, validita' quasi ovunque nel 2020.",
-    "Si e' fermato sui circuiti a soglia, cioe' quelli che funzionano come i neuroni artificiali."
+    "Si era fermato sui circuiti a soglia, cioe' quelli che funzionano come i neuroni artificiali. Nel 2026 Chen, Tal e Wang lo hanno spinto oltre: circa n^2,5 porte per i circuiti a soglia di profondita' 2, con un algoritmo che risparmia 2^(n^delta) sulla forza bruta. Nag ha esteso il risultato ai fili (circa n^3,5).",
+    "Al metodo basta un risparmio piccolo, 2^(n - n^delta), non una frazione fissa degli interruttori: un bersaglio piu' basso di quello che misuravano i nostri laboratori."
   ],
   provato: [
     { cosa: "Circuiti ACC (Williams 2011)", esito: "Riuscito. Due trucchi: un teorema li appiattisce in due livelli, poi si valutano tutte le combinazioni in blocco." },
@@ -231,6 +232,7 @@ const PROBLEMI = [
     { titolo: "Struttura contro casualita'", dove: "04_storia_e_ipotesi/laboratorio_struttura.md", livello: "accessibile" },
     { titolo: "Le strade della semplificazione (Fourier, SVD, bisimulazione...)", dove: "04_storia_e_ipotesi/laboratorio_semplificazioni.md", livello: "accessibile" },
     { titolo: "Il percettrone binario e il segno del margine", dove: "04_storia_e_ipotesi/laboratorio_percettrone.md", livello: "accessibile" },
+    { titolo: "La mappa del muro (con letteratura e casi di successo)", dove: "04_storia_e_ipotesi/mappa_del_muro.md", livello: "accessibile" },
     { titolo: "Tutte le idee per l'appiattimento, ripensate per il filone 2", dove: "04_storia_e_ipotesi/laboratorio_filone2.md", livello: "accessibile" },
     { titolo: "La pipeline per la struttura nascosta", dove: "04_storia_e_ipotesi/laboratorio_pipeline.md", livello: "accessibile" },
     { titolo: "Williams, Non-Uniform ACC Circuit Lower Bounds (solo l'introduzione)", dove: "", livello: "avanzato" },
