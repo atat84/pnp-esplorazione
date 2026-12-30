@@ -1,0 +1,34 @@
+famiglia,offuscamento,prima_invariante,prima_larghezza,prima_simmetria,prima_comprimibilita,dopo_invariante,dopo_larghezza,dopo_simmetria,dopo_comprimibilita,percorso,motore,risparmio_pipeline,risparmio_cdcl,n
+Parita' grafo grado 3,nessuno,modulo 2,6,21,1.046,modulo 2,6,21,1.003,sottoassunzione,invariante,32.8,28.1,36
+Parita' grafo grado 3,rinomina + segni,modulo 2,7,36,0.994,modulo 2,7,36,0.994,(niente),invariante,32.8,26.8,36
+Parita' grafo grado 3,rinomina + segni + tseitin,,8,228,0.982,modulo 2,7,36,0.988,elimina collegamenti -> ordine spettrale,invariante,34.4,26.1,36
+Urquhart griglia 4x4,nessuno,modulo 2,11,4,1.093,modulo 2,11,4,0.984,ordine Cuthill-McKee -> ordine spettrale,invariante,30.0,18.3,32
+Urquhart griglia 4x4,rinomina + segni,modulo 2,11,20,1.025,modulo 2,11,20,0.983,sottoassunzione,invariante,30.0,19.2,32
+Urquhart griglia 4x4,rinomina + segni + tseitin,,416,416,1.005,modulo 2,11,32,0.974,elimina collegamenti -> ordine spettrale,invariante,32.0,17.8,32
+Conteggio modulo 3,nessuno,modulo 3,32,1,0.977,modulo 3,32,1,0.977,(niente),invariante,36.6,29.2,35
+Conteggio modulo 3,rinomina + segni,,32,35,0.987,modulo 3,32,1,0.984,polarita' -> ordine spettrale,invariante,36.6,29.4,35
+Conteggio modulo 3,rinomina + segni + tseitin,,868,754,0.993,modulo 3,32,1,0.975,elimina collegamenti -> polarita',invariante,37.7,28.8,35
+Scacchiera mutilata 6,nessuno,modulo 3,10,14,0.882,modulo 3,10,14,0.882,(niente),invariante,52.5,50.5,56
+Scacchiera mutilata 6,rinomina + segni,modulo 3,10,56,1.002,modulo 3,10,14,0.872,ordine Cuthill-McKee -> polarita',invariante,52.5,50.8,56
+Scacchiera mutilata 6,rinomina + segni + tseitin,,10,272,0.985,modulo 3,10,14,0.863,elimina collegamenti -> ordine Cuthill-McKee -> polarita',invariante,53.7,50.0,56
+Cassetti densi 7,nessuno,,35,1,1.0,,35,1,0.823,ordine spettrale,programmazione dinamica,15.2,43.1,56
+Cassetti densi 7,rinomina + segni,,35,56,0.99,,35,48,0.944,eliminazione generale -> ordine canonico,programmazione dinamica,15.5,43.0,56
+Cassetti densi 7,rinomina + segni + tseitin,,35,300,0.974,,35,48,0.943,eliminazione generale -> ordine Cuthill-McKee,programmazione dinamica,16.6,45.0,56
+Cassetti su grafo grado 3,nessuno,,12,63,1.008,,13,35,0.931,eliminazione generale -> ordine Cuthill-McKee,programmazione dinamica,45.2,57.3,63
+Cassetti su grafo grado 3,rinomina + segni,,13,63,1.003,,13,35,0.95,eliminazione generale -> sottoassunzione -> ordine canonico,programmazione dinamica,45.3,57.6,63
+Cassetti su grafo grado 3,rinomina + segni + tseitin,,13,197,0.995,,14,34,0.929,eliminazione generale -> sottoassunzione -> ordine Cuthill-McKee,programmazione dinamica,45.4,57.4,63
+Sassolini piramide 5,nessuno,,9,9,0.774,,8,7,0.901,eliminazione generale,programmazione dinamica,18.1,24.6,30
+Sassolini piramide 5,rinomina + segni,,9,26,0.981,,8,18,0.901,eliminazione generale -> ordine Cuthill-McKee,programmazione dinamica,18.1,24.6,30
+Sassolini piramide 5,rinomina + segni + tseitin,,9,155,1.026,,8,15,0.936,eliminazione generale -> ordine Cuthill-McKee,programmazione dinamica,20.0,24.0,30
+Ordinamento 7,nessuno,,31,1,0.963,,31,1,0.958,sottoassunzione,programmazione dinamica,5.7,34.6,42
+Ordinamento 7,rinomina + segni,,31,42,0.994,,31,42,0.977,sottoassunzione -> ordine spettrale,programmazione dinamica,5.7,35.0,42
+Ordinamento 7,rinomina + segni + tseitin,,539,532,1.008,,31,42,0.965,elimina collegamenti -> sottoassunzione -> ordine Cuthill-McKee,programmazione dinamica,7.3,34.6,42
+XOR + 3-SAT,nessuno,,40,60,0.974,,40,60,0.974,(niente),programmazione dinamica,14.1,55.2,60
+XOR + 3-SAT,rinomina + segni,,40,60,0.997,,40,60,0.997,(niente),programmazione dinamica,14.1,55.7,60
+XOR + 3-SAT,rinomina + segni + tseitin,,828,828,1.003,,40,60,0.999,elimina collegamenti,programmazione dinamica,15.7,56.4,60
+Casuale 3-SAT n=60 (UNSAT),nessuno,,40,60,0.993,,40,59,0.989,eliminazione generale,programmazione dinamica,14.1,54.0,60
+Casuale 3-SAT n=60 (UNSAT),rinomina + segni,,40,60,1.03,,40,59,0.991,eliminazione generale -> ordine canonico,programmazione dinamica,14.1,53.9,60
+Casuale 3-SAT n=60 (UNSAT),rinomina + segni + tseitin,,600,600,0.986,,40,59,0.993,eliminazione generale,programmazione dinamica,15.7,53.6,60
+Casuale 4-SAT 9.9,nessuno,,45,50,0.989,,45,50,0.989,(niente),programmazione dinamica,-0.6,38.7,50
+Casuale 4-SAT 9.9,rinomina + segni,,46,50,1.01,,45,50,0.983,ordine spettrale -> sottoassunzione,programmazione dinamica,-0.6,38.5,50
+Casuale 4-SAT 9.9,rinomina + segni + tseitin,,1535,1535,0.998,,45,50,0.99,elimina collegamenti,programmazione dinamica,1.4,38.2,50
