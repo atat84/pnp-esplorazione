@@ -1,6 +1,6 @@
 # Riassunto delle strade: dove siamo e che cosa conviene approfondire
 
-Aggiornato il 28 dicembre 2026. Accompagna `mappa_traguardi.html` (il grafo
+Aggiornato il 30 dicembre 2026. Accompagna `mappa_traguardi.html` (il grafo
 da sinistra a destra) e `mappa_ricerca.html` (tutte le 99 strade in
 dettaglio). Qui c'è solo quello che serve per decidere dove spendere il
 tempo.
@@ -9,15 +9,16 @@ tempo.
 
 | Strada | Stato | Che cosa resta da fare | Costo | Vale la pena? |
 |---|---|---|---|---|
-| **Pubblicare e aprire il canale** | pronto, mai fatto | creare il repository, pubblicare, chiedere contributi mirati | basso | **sì, prima di tutto** |
-| **Layer: normalizzatori e generatori** | 39 su 39 sulle riscritture note | spingerlo su tutto il catalogo, elencare le non risolte, capire cosa hanno in comune | medio | **sì, in corso** |
-| **Pipeline propone/verifica** | funziona, due famiglie nascoste risolte | provarla su famiglie non da manuale, misurare quando smette | medio | sì, in coda |
-| **Meta-complessità** | documentata, laboratorio avviato | studio, non esperimenti; eventualmente un secondo articolo | basso (tempo di lettura) | sì, lentamente |
-| **Casuali insoddisfacibili** | tutte le trasformazioni standard morte | niente di nuovo da provare con i nostri mezzi | — | no |
-| **Instradatore come strada verso P = NP** | chiusa (5 giri + 2 rossi) | niente | — | no |
-| **Layer come dimostrazione** | chiusa (13 forme, due analisi) | niente | — | no |
-| **Euristica imparata** | mai fatta | esito previsto dal teorema | medio | no, se non per curiosità |
-| **Limiti inferiori sui circuiti** | provato in miniatura | serve matematica vera, non esperimenti | alto | no per noi |
+| **Layer a tre livelli** (invarianti, generatori, rete di sicurezza) | 156 prove sul catalogo; invarianti e rete chiudono quasi tutte le non risolte | rilanciare il banco del catalogo con i tre livelli e la pipeline davanti | basso (ore di calcolo) | **sì, primo passo di domani** |
+| **Pipeline della struttura nascosta** | 9 strutture offuscate su 9, nessun falso allarme | metterla davanti al layer nel banco; correggere la ricerca golosa (polarita' prima della rinormalizzazione) | basso | sì |
+| **Motore veloce: limiti non lineari** | in corsa, misure salvate fino a n = 24 | lasciarlo arrivare a n = 28-40 e leggere se il risparmio cresce o si piega | solo tempo macchina | sì, e' l'unica misura aperta del filone 2 |
+| **Articolo "una mappa del muro"** | materiale pronto (laboratori di 29 e 30 dicembre) | scriverlo quando il motore veloce ha dato il verdetto | medio | **sì** |
+| **Invarianti di grado piu' alto** | il cercatore fa solo il grado 1 | calcolo polinomiale di grado 2-3 nel layer | medio | si', per il layer |
+| **Pubblicare e aprire il canale** | repository pubblico attivo | piano editoriale in `interno/` | basso | sì |
+| **Meta-complessità** | documentata | studio, non esperimenti | basso | sì, lentamente |
+| **Filone 2: altre idee di appiattimento** | una ventina provate, tutte allo stesso muro | niente di nuovo senza un'idea che usi davvero il fatto che le variabili sono 0/1 con margine negativo | — | solo con un'idea nuova |
+| **Senza simmetria** (orologi composti, "la maggioranza sta in ACC?") | aperta, solo teoria | matematica vera | alto | no per noi, per ora |
+| **Casuali insoddisfacibili**, **instradatore**, **layer come dimostrazione** | chiuse | niente | — | no |
 
 ## Le tre che consiglio, in ordine
 
