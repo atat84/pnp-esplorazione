@@ -52,3 +52,13 @@ Il lemma qui sopra è stato scritto nel linguaggio dell'assistente di dimostrazi
 Enunciato formale: in qualunque anello commutativo R, se D < t e la somma Σ_{i ≤ D} c_i·C(s, i) vale 0 per ogni s < t, allora c_j = 0 per ogni j ≤ D. Corollario per ZMod m (un orologio a m ore).
 
 La dimostrazione dipende solo dagli assiomi standard (`propext`, `Classical.choice`, `Quot.sound`) e non contiene passaggi lasciati in sospeso (`sorry`). È un lemma piccolo, probabilmente già noto come risultato di folklore: la novità sta nella verifica formale, prima del progetto. Per ricontrollarlo: installare Lean (elan), poi nella cartella `lean/orologi` eseguire `lake exe cache get` e `lake env lean LemmaOrologi.lean`.
+
+## Lo spiraglio non simmetrico, chiuso in profondità 2 (2 gennaio 2027)
+
+Riaperto con la regola della caparbietà: la dimostrazione di sopra valeva solo per le formule **simmetriche**. Una formula non simmetrica di grado basso, su un orologio composto come il 6, potrebbe riconoscere la soglia?
+
+**No, con un lemma più forte e più semplice** ([lean/orologi/LemmaPalla.lean](../lean/orologi/LemmaPalla.lean), verificato con Lean 4 + Mathlib, solo assiomi standard). Una formula multilineare qualsiasi si scrive P(T) = Σ_{S ⊆ T} c(S). Se ha grado minore di t e vale 0 su ogni ingresso con meno di t interruttori accesi (la "palla di Hamming"), allora tutti i coefficienti sono 0, in qualunque anello commutativo. Dimostrazione: induzione sulla grandezza di S (inversione di Möbius), come una scala.
+
+**Conseguenza.** Un circuito di profondità 2, "orologio modulo m sopra porte E", che riconosce "almeno t accesi" ha bisogno di porte E con almeno t ingressi, per ogni m e con o senza simmetria. La domanda aperta "la maggioranza sta in ACC?" riguarda quindi solo circuiti più profondi: lì la composizione di più livelli sfugge a questo argomento.
+
+Onestà: è quasi certamente un fatto noto agli specialisti (è un'applicazione diretta dell'inversione di Möbius). Il valore sta nell'aver chiuso con un teorema verificato una strada che avevamo lasciato socchiusa.
