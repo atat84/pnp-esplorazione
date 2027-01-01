@@ -1,0 +1,474 @@
+{
+ "strade": [
+  {
+   "id": 0,
+   "ricetta": {
+    "prepara": [],
+    "potatura": "singoli"
+   },
+   "genitori": [],
+   "nota": "seme",
+   "stato": "morta",
+   "punteggio": 0.4777816359543813,
+   "esiti": {
+    "14": 0.03,
+    "14_peggiore": -0.12,
+    "16": 0.22,
+    "16_peggiore": 0.14,
+    "18": 0.43,
+    "18_peggiore": 0.2,
+    "crescita_per_interruttore": 0.081
+   },
+   "generazione": 0,
+   "ferma_da": 2
+  },
+  {
+   "id": 1,
+   "ricetta": {
+    "prepara": [],
+    "potatura": "lineare"
+   },
+   "genitori": [],
+   "nota": "seme",
+   "stato": "morta",
+   "punteggio": -0.2583267456629648,
+   "esiti": {
+    "14": -0.04,
+    "14_peggiore": -0.12,
+    "16": -0.03,
+    "16_peggiore": -0.09,
+    "18": -0.05,
+    "18_peggiore": -0.22,
+    "crescita_per_interruttore": -0.023
+   },
+   "generazione": 0,
+   "ferma_da": 2
+  },
+  {
+   "id": 2,
+   "ricetta": {
+    "prepara": [
+     "aggrega soglie"
+    ],
+    "potatura": "singoli"
+   },
+   "genitori": [],
+   "nota": "seme",
+   "stato": "morta",
+   "punteggio": 0.4777816359543813,
+   "esiti": {
+    "14": 0.02,
+    "14_peggiore": -0.12,
+    "16": 0.23,
+    "16_peggiore": 0.14,
+    "18": 0.42,
+    "18_peggiore": 0.2,
+    "crescita_per_interruttore": 0.081
+   },
+   "generazione": 0,
+   "ferma_da": 2
+  },
+  {
+   "id": 3,
+   "ricetta": {
+    "prepara": [
+     "aggrega soglie"
+    ],
+    "potatura": "lineare"
+   },
+   "genitori": [],
+   "nota": "seme",
+   "stato": "morta",
+   "punteggio": -0.2583267456629648,
+   "esiti": {
+    "14": -0.04,
+    "14_peggiore": -0.12,
+    "16": -0.03,
+    "16_peggiore": -0.09,
+    "18": -0.05,
+    "18_peggiore": -0.22,
+    "crescita_per_interruttore": -0.023
+   },
+   "generazione": 0,
+   "ferma_da": 2
+  },
+  {
+   "id": 4,
+   "ricetta": {
+    "prepara": [
+     "polarita'",
+     "riordina"
+    ],
+    "potatura": "singoli"
+   },
+   "genitori": [],
+   "nota": "seme",
+   "stato": "da valutare",
+   "punteggio": 0.49228341636111345,
+   "esiti": {
+    "14": 0.03,
+    "14_peggiore": -0.12,
+    "16": 0.22,
+    "16_peggiore": 0.14,
+    "18": 0.43,
+    "18_peggiore": 0.21,
+    "crescita_per_interruttore": 0.084
+   },
+   "generazione": 0,
+   "ferma_da": 1
+  },
+  {
+   "id": 5,
+   "ricetta": {
+    "prepara": [
+     "polarita'",
+     "riordina"
+    ],
+    "potatura": "lineare"
+   },
+   "genitori": [],
+   "nota": "seme",
+   "stato": "morta",
+   "punteggio": -0.24595888445829645,
+   "esiti": {
+    "14": -0.04,
+    "14_peggiore": -0.12,
+    "16": -0.03,
+    "16_peggiore": -0.09,
+    "18": -0.05,
+    "18_peggiore": -0.21,
+    "crescita_per_interruttore": -0.021
+   },
+   "generazione": 0,
+   "ferma_da": 2
+  },
+  {
+   "id": 6,
+   "ricetta": {
+    "prepara": [
+     "polarita'"
+    ],
+    "potatura": "singoli"
+   },
+   "genitori": [
+    0
+   ],
+   "nota": "mossa: aggiungi",
+   "stato": "morta",
+   "punteggio": 0.4786994869389436,
+   "esiti": {
+    "14": 0.03,
+    "14_peggiore": -0.12,
+    "16": 0.22,
+    "16_peggiore": 0.14,
+    "18": 0.43,
+    "18_peggiore": 0.2,
+    "crescita_per_interruttore": 0.081
+   },
+   "generazione": 0,
+   "ferma_da": 2
+  },
+  {
+   "id": 7,
+   "ricetta": {
+    "prepara": [
+     "riordina"
+    ],
+    "potatura": "singoli"
+   },
+   "genitori": [
+    0
+   ],
+   "nota": "mossa: aggiungi",
+   "stato": "da valutare",
+   "punteggio": 0.5008078515931862,
+   "esiti": {
+    "14": 0.02,
+    "14_peggiore": -0.13,
+    "16": 0.22,
+    "16_peggiore": 0.14,
+    "18": 0.43,
+    "18_peggiore": 0.21,
+    "crescita_per_interruttore": 0.086
+   },
+   "generazione": 0,
+   "ferma_da": 0
+  },
+  {
+   "id": 8,
+   "ricetta": {
+    "prepara": [
+     "polarita'",
+     "riordina",
+     "aggrega soglie"
+    ],
+    "potatura": "singoli"
+   },
+   "genitori": [
+    4
+   ],
+   "nota": "mossa: aggiungi",
+   "stato": "morta",
+   "punteggio": 0.49228341636111345,
+   "esiti": {
+    "14": 0.03,
+    "14_peggiore": -0.12,
+    "16": 0.22,
+    "16_peggiore": 0.14,
+    "18": 0.43,
+    "18_peggiore": 0.21,
+    "crescita_per_interruttore": 0.084
+   },
+   "generazione": 0,
+   "ferma_da": 2
+  },
+  {
+   "id": 9,
+   "ricetta": {
+    "prepara": [
+     "polarita'",
+     "riordina"
+    ],
+    "potatura": "mirato"
+   },
+   "genitori": [
+    4
+   ],
+   "nota": "mossa: potatura",
+   "stato": "morta",
+   "punteggio": -0.24595888445829645,
+   "esiti": {
+    "14": -0.03,
+    "14_peggiore": -0.12,
+    "16": -0.03,
+    "16_peggiore": -0.09,
+    "18": -0.05,
+    "18_peggiore": -0.21,
+    "crescita_per_interruttore": -0.021
+   },
+   "generazione": 0,
+   "ferma_da": 2
+  },
+  {
+   "id": 10,
+   "ricetta": {
+    "prepara": [
+     "riordina",
+     "normalizza righe"
+    ],
+    "potatura": "singoli"
+   },
+   "genitori": [
+    7
+   ],
+   "nota": "mossa: aggiungi",
+   "stato": "da valutare",
+   "punteggio": 0.5008078515931862,
+   "esiti": {
+    "14": 0.02,
+    "14_peggiore": -0.13,
+    "16": 0.22,
+    "16_peggiore": 0.14,
+    "18": 0.43,
+    "18_peggiore": 0.21,
+    "crescita_per_interruttore": 0.086
+   },
+   "generazione": 1,
+   "ferma_da": 0
+  },
+  {
+   "id": 11,
+   "ricetta": {
+    "prepara": [
+     "riordina"
+    ],
+    "potatura": "mirato"
+   },
+   "genitori": [
+    7
+   ],
+   "nota": "mossa: potatura",
+   "stato": "da valutare",
+   "punteggio": -0.24334797643238898,
+   "esiti": {
+    "14": -0.04,
+    "14_peggiore": -0.13,
+    "16": -0.03,
+    "16_peggiore": -0.09,
+    "18": -0.05,
+    "18_peggiore": -0.21,
+    "crescita_per_interruttore": -0.02
+   },
+   "generazione": 1,
+   "ferma_da": 1
+  },
+  {
+   "id": 12,
+   "ricetta": {
+    "prepara": [
+     "riordina"
+    ],
+    "potatura": "lineare"
+   },
+   "genitori": [
+    7
+   ],
+   "nota": "mossa: potatura",
+   "stato": "da valutare",
+   "punteggio": -0.24334797643238898,
+   "esiti": {
+    "14": -0.04,
+    "14_peggiore": -0.13,
+    "16": -0.03,
+    "16_peggiore": -0.09,
+    "18": -0.05,
+    "18_peggiore": -0.21,
+    "crescita_per_interruttore": -0.02
+   },
+   "generazione": 1,
+   "ferma_da": 1
+  },
+  {
+   "id": 13,
+   "ricetta": {
+    "prepara": [
+     "riordina",
+     "polarita'"
+    ],
+    "potatura": "singoli"
+   },
+   "genitori": [
+    7,
+    4
+   ],
+   "nota": "incrocio",
+   "stato": "da valutare",
+   "punteggio": 0.49228341636111345,
+   "esiti": {
+    "14": 0.03,
+    "14_peggiore": -0.12,
+    "16": 0.22,
+    "16_peggiore": 0.14,
+    "18": 0.43,
+    "18_peggiore": 0.21,
+    "crescita_per_interruttore": 0.084
+   },
+   "generazione": 1,
+   "ferma_da": 1
+  },
+  {
+   "id": 14,
+   "ricetta": {
+    "prepara": [
+     "riordina",
+     "normalizza righe"
+    ],
+    "potatura": "lineare"
+   },
+   "genitori": [
+    10
+   ],
+   "nota": "mossa: potatura",
+   "stato": "da valutare",
+   "punteggio": null,
+   "esiti": {},
+   "generazione": 2,
+   "ferma_da": 0
+  },
+  {
+   "id": 15,
+   "ricetta": {
+    "prepara": [
+     "riordina",
+     "normalizza righe"
+    ],
+    "potatura": "mirato"
+   },
+   "genitori": [
+    10
+   ],
+   "nota": "mossa: potatura",
+   "stato": "da valutare",
+   "punteggio": null,
+   "esiti": {},
+   "generazione": 2,
+   "ferma_da": 0
+  },
+  {
+   "id": 16,
+   "ricetta": {
+    "prepara": [
+     "normalizza righe"
+    ],
+    "potatura": "singoli"
+   },
+   "genitori": [
+    10
+   ],
+   "nota": "mossa: togli",
+   "stato": "da valutare",
+   "punteggio": null,
+   "esiti": {},
+   "generazione": 2,
+   "ferma_da": 0
+  },
+  {
+   "id": 17,
+   "ricetta": {
+    "prepara": [
+     "riordina",
+     "aggrega soglie"
+    ],
+    "potatura": "singoli"
+   },
+   "genitori": [
+    7
+   ],
+   "nota": "mossa: aggiungi",
+   "stato": "da valutare",
+   "punteggio": null,
+   "esiti": {},
+   "generazione": 2,
+   "ferma_da": 0
+  }
+ ],
+ "generazione": 3,
+ "avversario": [
+  {
+   "n": 14,
+   "risparmio_della_migliore": 0.08
+  },
+  {
+   "n": 16,
+   "risparmio_della_migliore": 0.25
+  },
+  {
+   "n": 18,
+   "risparmio_della_migliore": 0.55
+  },
+  {
+   "n": 14,
+   "risparmio_della_migliore": 0.04
+  },
+  {
+   "n": 16,
+   "risparmio_della_migliore": 0.16
+  },
+  {
+   "n": 18,
+   "risparmio_della_migliore": 0.43
+  },
+  {
+   "n": 14,
+   "risparmio_della_migliore": -0.15
+  },
+  {
+   "n": 16,
+   "risparmio_della_migliore": 0.11
+  },
+  {
+   "n": 18,
+   "risparmio_della_migliore": 0.36
+  }
+ ]
+}

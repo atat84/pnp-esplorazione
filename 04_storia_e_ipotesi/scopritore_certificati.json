@@ -1,0 +1,476 @@
+{
+ "strade": [
+  {
+   "id": 0,
+   "ricetta": {
+    "normalizzatori": [],
+    "generatore": "A_gen"
+   },
+   "genitori": [],
+   "nota": "seme",
+   "stato": "morta",
+   "punteggio": -83.52356195605701,
+   "esiti": {
+    "Cassetti densi 7": "fallita: generatore rifiuta: AssertionError: not a full XOR constrain",
+    "Parita' grafo grado 4": 2944,
+    "Scacchiera mutilata 6": "fallita: generatore rifiuta: AssertionError: not a full XOR constrain",
+    "Cassetti su grafo grado 4": "fallita: generatore rifiuta: AssertionError: not a full XOR constrain"
+   },
+   "generazione": 0,
+   "ferma_da": 2
+  },
+  {
+   "id": 1,
+   "ricetta": {
+    "normalizzatori": [],
+    "generatore": "B_gen"
+   },
+   "genitori": [],
+   "nota": "seme",
+   "stato": "morta",
+   "punteggio": -67.6343005724731,
+   "esiti": {
+    "Cassetti densi 7": 672,
+    "Parita' grafo grado 4": "fallita: generatore rifiuta: AssertionError: pigeon clauses must be p",
+    "Scacchiera mutilata 6": "fallita: generatore rifiuta: AssertionError: component is not a cliqu",
+    "Cassetti su grafo grado 4": 1211
+   },
+   "generazione": 0,
+   "ferma_da": 2
+  },
+  {
+   "id": 2,
+   "ricetta": {
+    "normalizzatori": [],
+    "generatore": "gauss_gen"
+   },
+   "genitori": [],
+   "nota": "seme",
+   "stato": "morta",
+   "punteggio": -83.70390357344466,
+   "esiti": {
+    "Cassetti densi 7": "fallita: generatore rifiuta: un gruppo non e' esattamente un'equazion",
+    "Parita' grafo grado 4": 3336,
+    "Scacchiera mutilata 6": "fallita: generatore rifiuta: un gruppo non e' esattamente un'equazion",
+    "Cassetti su grafo grado 4": "fallita: generatore rifiuta: un gruppo non e' esattamente un'equazion"
+   },
+   "generazione": 0,
+   "ferma_da": 2
+  },
+  {
+   "id": 3,
+   "ricetta": {
+    "normalizzatori": [],
+    "generatore": "gauss_mod_gen"
+   },
+   "genitori": [],
+   "nota": "seme",
+   "stato": "morta",
+   "punteggio": -96.0,
+   "esiti": {
+    "Cassetti densi 7": "fallita: generatore rifiuta: nessun gruppo 'esattamente uno' riconosc",
+    "Parita' grafo grado 4": "fallita: generatore rifiuta: nessun gruppo 'esattamente uno' riconosc",
+    "Scacchiera mutilata 6": "fallita: generatore rifiuta: modulo 2: serve q >= 3 (per q = 2 c'e' g",
+    "Cassetti su grafo grado 4": "fallita: generatore rifiuta: nessun gruppo 'esattamente uno' riconosc"
+   },
+   "generazione": 0,
+   "ferma_da": 2
+  },
+  {
+   "id": 4,
+   "ricetta": {
+    "normalizzatori": [],
+    "generatore": "invarianti"
+   },
+   "genitori": [],
+   "nota": "seme",
+   "stato": "morta",
+   "punteggio": -60.807354922057606,
+   "esiti": {
+    "Cassetti densi 7": "fallita: nessun invariante",
+    "Parita' grafo grado 4": 64,
+    "Scacchiera mutilata 6": 112,
+    "Cassetti su grafo grado 4": "fallita: nessun invariante"
+   },
+   "generazione": 0,
+   "ferma_da": 2
+  },
+  {
+   "id": 5,
+   "ricetta": {
+    "normalizzatori": [
+     "accoppiamento"
+    ],
+    "generatore": "B_gen"
+   },
+   "genitori": [],
+   "nota": "seme",
+   "stato": "viva",
+   "punteggio": -51.88696600492334,
+   "esiti": {
+    "Cassetti densi 7": 672,
+    "Parita' grafo grado 4": "fallita: generatore rifiuta: AssertionError: pigeon clauses must be p",
+    "Scacchiera mutilata 6": 305,
+    "Cassetti su grafo grado 4": 1211
+   },
+   "generazione": 0,
+   "ferma_da": 0
+  },
+  {
+   "id": 6,
+   "ricetta": {
+    "normalizzatori": [
+     "passaggio"
+    ],
+    "generatore": "A_gen"
+   },
+   "genitori": [],
+   "nota": "seme",
+   "stato": "morta",
+   "punteggio": -83.52356195605701,
+   "esiti": {
+    "Cassetti densi 7": "fallita: generatore rifiuta: AssertionError: not a full XOR constrain",
+    "Parita' grafo grado 4": 2944,
+    "Scacchiera mutilata 6": "fallita: generatore rifiuta: AssertionError: not a full XOR constrain",
+    "Cassetti su grafo grado 4": "fallita: generatore rifiuta: AssertionError: not a full XOR constrain"
+   },
+   "generazione": 0,
+   "ferma_da": 2
+  },
+  {
+   "id": 7,
+   "ricetta": {
+    "normalizzatori": [
+     "accoppiamento"
+    ],
+    "generatore": "A_gen"
+   },
+   "genitori": [
+    5
+   ],
+   "nota": "mossa: generatore",
+   "stato": "morta",
+   "punteggio": -83.52356195605701,
+   "esiti": {
+    "Cassetti densi 7": "fallita: generatore rifiuta: AssertionError: not a full XOR constrain",
+    "Parita' grafo grado 4": 2944,
+    "Scacchiera mutilata 6": "fallita: generatore rifiuta: AssertionError: not a full XOR constrain",
+    "Cassetti su grafo grado 4": "fallita: generatore rifiuta: AssertionError: not a full XOR constrain"
+   },
+   "generazione": 0,
+   "ferma_da": 2
+  },
+  {
+   "id": 8,
+   "ricetta": {
+    "normalizzatori": [
+     "fusione a coppie",
+     "accoppiamento"
+    ],
+    "generatore": "B_gen"
+   },
+   "genitori": [
+    5
+   ],
+   "nota": "mossa: aggiungi",
+   "stato": "viva",
+   "punteggio": -51.88696600492334,
+   "esiti": {
+    "Cassetti densi 7": 672,
+    "Parita' grafo grado 4": "fallita: generatore rifiuta: AssertionError: pigeon clauses must be p",
+    "Scacchiera mutilata 6": 305,
+    "Cassetti su grafo grado 4": 1211
+   },
+   "generazione": 0,
+   "ferma_da": 0
+  },
+  {
+   "id": 9,
+   "ricetta": {
+    "normalizzatori": [
+     "accoppiamento",
+     "passaggio prudente"
+    ],
+    "generatore": "B_gen"
+   },
+   "genitori": [
+    5
+   ],
+   "nota": "mossa: aggiungi",
+   "stato": "morta",
+   "punteggio": -51.88696600492334,
+   "esiti": {
+    "Cassetti densi 7": 672,
+    "Parita' grafo grado 4": "fallita: generatore rifiuta: AssertionError: pigeon clauses must be p",
+    "Scacchiera mutilata 6": 305,
+    "Cassetti su grafo grado 4": 1211
+   },
+   "generazione": 0,
+   "ferma_da": 2
+  },
+  {
+   "id": 10,
+   "ricetta": {
+    "normalizzatori": [
+     "passaggio prudente"
+    ],
+    "generatore": "invarianti"
+   },
+   "genitori": [
+    4
+   ],
+   "nota": "mossa: aggiungi",
+   "stato": "morta",
+   "punteggio": -96.0,
+   "esiti": {
+    "Cassetti densi 7": "fallita: il cercatore di invarianti lavora sulla formula originale",
+    "Parita' grafo grado 4": "fallita: il cercatore di invarianti lavora sulla formula originale",
+    "Scacchiera mutilata 6": "fallita: il cercatore di invarianti lavora sulla formula originale",
+    "Cassetti su grafo grado 4": "fallita: il cercatore di invarianti lavora sulla formula originale"
+   },
+   "generazione": 0,
+   "ferma_da": 2
+  },
+  {
+   "id": 11,
+   "ricetta": {
+    "normalizzatori": [
+     "accoppiamento"
+    ],
+    "generatore": "gauss_mod_gen"
+   },
+   "genitori": [
+    5
+   ],
+   "nota": "mossa: scambia",
+   "stato": "morta",
+   "punteggio": -96.0,
+   "esiti": {
+    "Cassetti densi 7": "fallita: generatore rifiuta: nessun gruppo 'esattamente uno' riconosc",
+    "Parita' grafo grado 4": "fallita: generatore rifiuta: nessun gruppo 'esattamente uno' riconosc",
+    "Scacchiera mutilata 6": "fallita: generatore rifiuta: nessun gruppo 'esattamente uno' riconosc",
+    "Cassetti su grafo grado 4": "fallita: generatore rifiuta: nessun gruppo 'esattamente uno' riconosc"
+   },
+   "generazione": 0,
+   "ferma_da": 2
+  },
+  {
+   "id": 12,
+   "ricetta": {
+    "normalizzatori": [
+     "accoppiamento",
+     "fusione a coppie"
+    ],
+    "generatore": "B_gen"
+   },
+   "genitori": [
+    5,
+    8
+   ],
+   "nota": "incrocio",
+   "stato": "viva",
+   "punteggio": -51.88696600492334,
+   "esiti": {
+    "Cassetti densi 7": 672,
+    "Parita' grafo grado 4": "fallita: generatore rifiuta: AssertionError: pigeon clauses must be p",
+    "Scacchiera mutilata 6": 305,
+    "Cassetti su grafo grado 4": 1211
+   },
+   "generazione": 1,
+   "ferma_da": 1
+  },
+  {
+   "id": 13,
+   "ricetta": {
+    "normalizzatori": [
+     "fusione E",
+     "accoppiamento"
+    ],
+    "generatore": "B_gen"
+   },
+   "genitori": [
+    5
+   ],
+   "nota": "mossa: aggiungi",
+   "stato": "viva",
+   "punteggio": -51.88696600492334,
+   "esiti": {
+    "Cassetti densi 7": 672,
+    "Parita' grafo grado 4": "fallita: generatore rifiuta: AssertionError: pigeon clauses must be p",
+    "Scacchiera mutilata 6": 305,
+    "Cassetti su grafo grado 4": 1211
+   },
+   "generazione": 1,
+   "ferma_da": 1
+  },
+  {
+   "id": 14,
+   "ricetta": {
+    "normalizzatori": [
+     "fusione",
+     "fusione a coppie",
+     "accoppiamento"
+    ],
+    "generatore": "B_gen"
+   },
+   "genitori": [
+    8
+   ],
+   "nota": "mossa: aggiungi",
+   "stato": "viva",
+   "punteggio": -51.88696600492334,
+   "esiti": {
+    "Cassetti densi 7": 672,
+    "Parita' grafo grado 4": "fallita: generatore rifiuta: AssertionError: pigeon clauses must be p",
+    "Scacchiera mutilata 6": 305,
+    "Cassetti su grafo grado 4": 1211
+   },
+   "generazione": 1,
+   "ferma_da": 1
+  },
+  {
+   "id": 15,
+   "ricetta": {
+    "normalizzatori": [
+     "fusione a coppie"
+    ],
+    "generatore": "B_gen"
+   },
+   "genitori": [
+    8
+   ],
+   "nota": "mossa: togli",
+   "stato": "viva",
+   "punteggio": -67.6343005724731,
+   "esiti": {
+    "Cassetti densi 7": 672,
+    "Parita' grafo grado 4": "fallita: generatore rifiuta: AssertionError: pigeon clauses must be p",
+    "Scacchiera mutilata 6": "fallita: generatore rifiuta: AssertionError: component is not a cliqu",
+    "Cassetti su grafo grado 4": 1211
+   },
+   "generazione": 1,
+   "ferma_da": 1
+  },
+  {
+   "id": 16,
+   "ricetta": {
+    "normalizzatori": [
+     "accoppiamento"
+    ],
+    "generatore": "gauss_gen"
+   },
+   "genitori": [
+    5
+   ],
+   "nota": "mossa: scambia",
+   "stato": "viva",
+   "punteggio": -83.70390357344466,
+   "esiti": {
+    "Cassetti densi 7": "fallita: generatore rifiuta: un gruppo non e' esattamente un'equazion",
+    "Parita' grafo grado 4": 3336,
+    "Scacchiera mutilata 6": "fallita: generatore rifiuta: un gruppo non e' esattamente un'equazion",
+    "Cassetti su grafo grado 4": "fallita: generatore rifiuta: un gruppo non e' esattamente un'equazion"
+   },
+   "generazione": 1,
+   "ferma_da": 1
+  },
+  {
+   "id": 17,
+   "ricetta": {
+    "normalizzatori": [
+     "fusione a coppie",
+     "accoppiamento"
+    ],
+    "generatore": "A_gen"
+   },
+   "genitori": [
+    8
+   ],
+   "nota": "mossa: generatore",
+   "stato": "da valutare",
+   "punteggio": null,
+   "esiti": {},
+   "generazione": 2,
+   "ferma_da": 0
+  },
+  {
+   "id": 18,
+   "ricetta": {
+    "normalizzatori": [
+     "fusione E",
+     "fusione a coppie",
+     "accoppiamento"
+    ],
+    "generatore": "B_gen"
+   },
+   "genitori": [
+    8
+   ],
+   "nota": "mossa: aggiungi",
+   "stato": "da valutare",
+   "punteggio": null,
+   "esiti": {},
+   "generazione": 2,
+   "ferma_da": 0
+  },
+  {
+   "id": 19,
+   "ricetta": {
+    "normalizzatori": [
+     "fusione a coppie",
+     "accoppiamento"
+    ],
+    "generatore": "gauss_gen"
+   },
+   "genitori": [
+    8
+   ],
+   "nota": "mossa: generatore",
+   "stato": "da valutare",
+   "punteggio": null,
+   "esiti": {},
+   "generazione": 2,
+   "ferma_da": 0
+  },
+  {
+   "id": 20,
+   "ricetta": {
+    "normalizzatori": [
+     "accoppiamento"
+    ],
+    "generatore": "invarianti"
+   },
+   "genitori": [
+    5
+   ],
+   "nota": "mossa: generatore",
+   "stato": "da valutare",
+   "punteggio": null,
+   "esiti": {},
+   "generazione": 2,
+   "ferma_da": 0
+  },
+  {
+   "id": 21,
+   "ricetta": {
+    "normalizzatori": [
+     "passaggio",
+     "fusione a coppie",
+     "accoppiamento"
+    ],
+    "generatore": "B_gen"
+   },
+   "genitori": [
+    8
+   ],
+   "nota": "mossa: aggiungi",
+   "stato": "da valutare",
+   "punteggio": null,
+   "esiti": {},
+   "generazione": 2,
+   "ferma_da": 0
+  }
+ ],
+ "generazione": 3,
+ "avversario": []
+}

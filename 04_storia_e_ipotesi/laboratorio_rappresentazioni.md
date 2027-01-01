@@ -52,3 +52,19 @@ Il filtro ha bisogno del **valore esatto** di una somma, e una disuguaglianza ("
 2. Si estende ai circuiti di **soglie con il segno di uguale**, fondendo le equazioni: è uno dei pochi strumenti che attaccano davvero il caso denso, senza struttura e critico.
 3. **Non si estende direttamente alle disuguaglianze con margine negativo**: indovinare le somme costa quanto si risparmia. È una nuova faccia dello stesso muro.
 4. Domanda aperta e interessante: esiste una versione delle rappresentazioni che usi le disuguaglianze **senza** indovinare le somme? Per esempio dividendo il margine tra le due mezze soluzioni (y prende "metà del margine", z il resto) e filtrando per intervalli invece che per resti. È la candidata per il prossimo laboratorio.
+
+## Il margine diviso (1 gennaio 2027)
+
+Codice: [codice/margine_diviso.py](../codice/margine_diviso.py). Dati: [margine_diviso.csv](margine_diviso.csv).
+
+**L'idea.** x = y + z, e ogni soglia "w·x ≥ t" si spezza in "w·y ≥ a" e "w·z ≥ t − a". Se valgono entrambe vale l'originale. Si costruiscono due liste corte (le y e le z) e si uniscono.
+
+**Il punto critico.** Una rappresentazione (y, z) della soluzione sopravvive solo se, **per ogni soglia**, w·y cade in una finestra larga quanto il **margine** della soluzione su quella soglia.
+
+**Risultati.**
+- Istanze con soluzione nascosta (n = 16, 20, 24; n e n^1,5 soglie; tre modi di dividere): **nessuna rappresentazione sopravvive**, su 70–924. Costo ottimista sempre oltre 2^39, contro 2^16–2^24 della forza bruta. Queste istanze però forzano molte soglie a margine zero, e penalizzano la tecnica.
+- Istanze **naturali** (soluzioni trovate con la forza bruta, n = 20), con la **miglior divisione possibile** scelta a posteriori conoscendo la soluzione: ancora **nessuna sopravvive**. Il margine mediano della soluzione è 0,3–1,3 volte la variabilità della somma di una soglia.
+
+**Il conto.** La finestra di una soglia contiene circa una rappresentazione su due o tre, cioè circa (0,4)^m per m soglie insieme. Le rappresentazioni sono circa 2^(n/2). Già con m intorno a 0,75·n soglie le finestre vincono sulle rappresentazioni, e la tecnica costa più della forza bruta.
+
+**Verdetto: morta nel caso difficile.** Il margine diviso potrebbe funzionare solo con poche soglie o margini larghi, cioè fuori dalla zona critica. Nello zaino la tecnica funziona perché c'è **una sola** equazione, e il filtro modulo M ha selettività esatta 1/M. Con tante disuguaglianze ogni soglia aggiunge il suo filtro, e il prodotto dei filtri uccide le rappresentazioni.
