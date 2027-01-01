@@ -41,6 +41,20 @@ Una ventina di idee diverse, provate in laboratorio, si fermano **sempre nello s
 
 **2. Il bersaglio era più basso di quello che inseguivamo.** Al metodo di Williams non serve risparmiare una **frazione** degli interruttori (2^((1−s)n)): basta 2^(n − n^δ), un risparmio che cresce come una potenza piccola di n. Le nostre percentuali misuravano un bersaglio molto più ambizioso. A taglie piccole (n ≤ 40) un risparmio di n^δ interruttori non si distingue da zero. Quindi i nostri esperimenti dicono dove **non** c'è un risparmio grande e facile, non che un risparmio piccolo sia impossibile. Chen, Tal e Wang lo hanno appena trovato.
 
+## Come ci sono riusciti davvero (letto sull'articolo, 1 gennaio 2027)
+
+Dall'articolo di Chen, Tal e Wang (sezioni 2, 4, 5). Teorema 1.2: un algoritmo **deterministico** che stima la probabilità di accensione dello XOR di due circuiti THR∘THR con O(n^(2,5−ε)) porte, in tempo O(2^(n − n^Ω(ε))). Basta questo, con il metodo di Williams (nella versione di Chen e Williams 2019, Bathie e Williams 2024), per il limite inferiore.
+
+1. **Restrizione casuale** (lemma 4.1, da Kane e Williams 2016): con k interruttori lasciati vivi e gli altri fissati a caso, una soglia resta non costante con probabilità O(k/√n). Con k = n^(ε/10), da n^(2,5−ε) soglie ne restano vive meno di n^(2−ε/2) per quasi tutte le scelte degli interruttori fissati.
+2. **Polinomio a sorte per la porta simmetrica in cima** (Alman e Williams 2015, reso deterministico in Alman, Chan e Williams 2016): campione a caso di metà degli ingressi, stima della somma, polinomio esatto in una finestra larga circa √m; grado circa √(soglie vive), che deve restare sotto n. È la costruzione del nostro [laboratorio A](laboratorio_approssimati.md).
+3. **Conto in blocco con amplificazione del modulo** (Williams 2011): si somma sugli interruttori vivi dentro il polinomio (con i polinomi di Toda che amplificano il modulo, gli stessi del nostro generatore modulo q) e si valuta il polinomio su tutte le 2^(n − k) scelte degli altri insieme.
+4. **L'idea nuova: i "tipi".** Per ogni scelta degli interruttori fissati il circuito rimasto è diverso (2^(n−k) circuiti). Ma le uscite delle soglie vive stanno in un sottocubo, e per tutti i sottocubi di quella dimensione bastano **quasi-polinomialmente pochi** polinomi, scelti con un piccolo "suggerimento" (lemma 5.1). Si calcolano una volta e si consultano come una tabella.
+5. La soglia in cima si scrive come somma approssimata di poche porte simmetriche, e il caso THR∘THR si riduce a quello SYM∘THR.
+
+**Da dove viene 2,5.** 2 è il vecchio muro: il grado √(soglie) del polinomio deve restare sotto n. Il mezzo in più viene dalla restrizione, che lascia vive solo una frazione k/√n delle soglie. Per la maggioranza quella frazione non si può migliorare: una soglia con pesi uguali resta indecisa fino quasi alla fine, come avevamo visto nella cascata. Per andare oltre n^2,5 con questo metodo servirebbe un ingrediente nuovo.
+
+**Il confronto con i nostri laboratori.** I pezzi 1, 2 e 3 li avevamo costruiti e misurati, ma separati, e con l'obiettivo sbagliato (una frazione degli interruttori invece di n^δ). Il pezzo 4 ci mancava: è l'idea che non esce da un esperimento a n = 30. La ricostruzione scritta il 30 dicembre (restrizioni e "struttura contro casualità" dentro le soglie) era giusta per il pezzo 1, non per il resto: l'articolo non usa un lemma di regolarità esplicito.
+
 ## Come si affrontano, in letteratura, problemi con queste caratteristiche
 
 ### Casi di successo

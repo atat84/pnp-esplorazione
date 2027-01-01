@@ -28,3 +28,21 @@ Codice: [codice/scopritore.py](../codice/scopritore.py). Registri delle prove di
 
 - **Certificati:** cercare la ricetta migliore **per ogni famiglia**, e allargare lo spazio **dentro** i generatori: ordine delle variabili nelle catene di Gauss, ordine delle fusioni, quali equazioni combinare (trovare la combinazione con meno equazioni è un problema di ottimizzazione vero). Qui un miglioramento è verificabile.
 - **Algoritmi:** ingredienti più ricchi (restrizioni guidate dai pesi, come nel lemma di regolarità; conteggi algebrici sulle soglie rimaste; gli ingredienti di Chen, Tal e Wang dopo averli letti) e un motore più veloce per arrivare a n abbastanza grande da vedere un risparmio di n^δ.
+
+## Prima corsa vera sui certificati, per famiglia (1 gennaio 2027)
+
+Manopole aggiunte dentro i generatori (senza toccarne la correttezza): ordine delle equazioni e delle fusioni e ordine delle variabili nelle catene (Gauss modulo 2), ordine dei blocchi (Gauss modulo q), equazioni privilegiate (cercatore di invarianti). Sette famiglie, 8 generazioni, 55 strade ciascuna.
+
+| famiglia | miglior seme | migliore trovato |
+|---|---:|---:|
+| Parità su grafo grado 4 | 64 termini (invarianti) | 64 |
+| Parità su grafo grado 4 (24) | 96 | 96 |
+| Urquhart 5×5 | 100 | 100 |
+| Scacchiera mutilata 8 | 216 | 216 |
+| Conteggio modulo 3 | 105 | 105 |
+| Cassetti densi 7 | 672 lemmi (generatore dei cassetti) | 672 |
+| Cassetti su grafo grado 5 | 1.780 | 1.780 |
+
+**Nessun miglioramento, e il motivo è istruttivo.** Dove c'è un invariante, il certificato è già il più corto possibile in quel formato: per la parità su un grafo connesso servono tutte le equazioni dei vertici. L'ordine dei blocchi di Gauss modulo q non cambia la lunghezza (il lavoro di ogni blocco dipende solo da quali oggetti tocca). Il generatore dei cassetti non ha manopole. Lo scopritore ricombina gli ingredienti che ha: per trovare qualcosa di nuovo servono **ingredienti nuovi**.
+
+Il candidato più promettente per i cassetti è un **certificato di Farkas su vincoli di cricca**: dalle clausole "al massimo uno" si riconoscono le cricche (ogni cassetto contiene al più un piccione), e la somma dei vincoli dà n + 1 ≤ n, una contraddizione verificabile con pochi conti. È un invariante lineare **su disuguaglianze**, parente dei piani di taglio.

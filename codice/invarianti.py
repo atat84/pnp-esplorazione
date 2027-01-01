@@ -136,9 +136,18 @@ def combina(eqs, nvar, p):
     return None
 
 
-def cerca(variabili, clausole, primi=PRIMI):
+def cerca(variabili, clausole, primi=PRIMI, ordine="dato", seme=0):
+    """ordine = dato | piccole | grandi | caso: cambia quali equazioni Gauss preferisce,
+    e quindi la combinazione trovata (manopola per lo scopritore)."""
+    import random
     for p in primi:
         eqs = equazioni(clausole, p)
+        if ordine == "piccole":
+            eqs.sort(key=lambda e: len(e[0]))
+        elif ordine == "grandi":
+            eqs.sort(key=lambda e: -len(e[0]))
+        elif ordine == "caso":
+            random.Random(seme).shuffle(eqs)
         molt = combina(eqs, variabili, p)
         if molt is not None:
             usate = [dict(coefficienti={str(v): a for v, a in eqs[i][0].items()}, costante=eqs[i][1],

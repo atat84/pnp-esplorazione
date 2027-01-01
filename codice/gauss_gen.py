@@ -33,10 +33,20 @@ Uso:  python gauss_gen.py <istanza.cnf> <prova.json>
 
 import itertools
 import json
+import os
+import random
 import sys
 from collections import defaultdict
 
 MASSIMO_GRUPPO = 14
+# Manopole per lo scopritore (non cambiano la correttezza, solo la lunghezza della prova):
+#   GAUSS_ORDINE = dato | piccole | grandi | caso   (ordine delle equazioni e delle fusioni)
+#   GAUSS_SEME   = intero (per "caso": anche l'ordine delle variabili nelle catene)
+RANGO = {}
+
+
+def rango(v):
+    return RANGO.get(v, v)
 
 
 def leggi_cnf(percorso):
@@ -169,10 +179,10 @@ class Prova:
 
     def equazione(self, T, c, gruppo):
         """Catena su T e lemma unitario 'fine catena = c'."""
-        p = self.catena(sorted(T))
+        p = self.catena(sorted(T, key=rango))
         fine = p[-1]
         self.con_casi([fine] if c else [-fine], [v for v in gruppo])
-        return sorted(T), p, c
+        return sorted(T, key=rango), p, c
 
     def fondi(self, A, B):
         """A e B sono (variabili ordinate, catena, lato destro), con il lemma
@@ -188,12 +198,12 @@ class Prova:
         while i < len(va) or j < len(vb):
             ea = va[i] if i < len(va) else None
             eb = vb[j] if j < len(vb) else None
-            if eb is None or (ea is not None and ea < eb):
+            if eb is None or (ea is not None and rango(ea) < rango(eb)):
                 e = ea
                 m.append(self.xor(m[-1], e))
                 vm.append(e)
                 i += 1
-            elif ea is None or eb < ea:
+            elif ea is None or rango(eb) < rango(ea):
                 e = eb
                 m.append(self.xor(m[-1], e))
                 vm.append(e)
@@ -212,6 +222,18 @@ class Prova:
 
 def genera(variabili, clausole):
     eqs = equazioni(clausole)
+    ordine = os.environ.get("GAUSS_ORDINE", "dato")
+    seme = int(os.environ.get("GAUSS_SEME", "0"))
+    caso = random.Random(seme)
+    if ordine == "piccole":
+        eqs.sort(key=lambda e: len(e[0]))
+    elif ordine == "grandi":
+        eqs.sort(key=lambda e: -len(e[0]))
+    elif ordine == "caso":
+        caso.shuffle(eqs)
+        tutte = sorted({v for e in eqs for v in e[0]})
+        perm = tutte[:]; caso.shuffle(perm)
+        RANGO.update({v: i for i, v in enumerate(perm)})
     scelte = gauss(eqs)
     if scelte is None:
         raise SystemExit("il sistema ha soluzione: niente da dimostrare")

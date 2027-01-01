@@ -101,6 +101,17 @@ def genera(variabili, clausole):
     oggetti, appartiene, q = riconosci(clausole)
     n = len(oggetti)
     blocchi = sorted(appartiene)
+    # manopola per lo scopritore: GMOD_ORDINE = dato | piccole (blocchi che toccano oggetti alti prima:
+    # ricostruiscono meno catena) | grandi | caso, con GMOD_SEME
+    import os
+    import random
+    ordine = os.environ.get("GMOD_ORDINE", "dato")
+    if ordine == "piccole":
+        blocchi.sort(key=lambda x: -min(appartiene[x]))
+    elif ordine == "grandi":
+        blocchi.sort(key=lambda x: min(appartiene[x]))
+    elif ordine == "caso":
+        random.Random(int(os.environ.get("GMOD_SEME", "0"))).shuffle(blocchi)
     prova = Prova(variabili)
     zero = prova.zero(q)
 

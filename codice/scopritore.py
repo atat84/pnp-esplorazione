@@ -82,17 +82,20 @@ class Registro:
 # ---------------------------------------------------------------------------
 
 class Certificati:
+    """Ricerca del certificato piu' corto per UNA famiglia. Ricetta = normalizzatori (quali e in che
+    ordine) + generatore + manopole interne (ordine delle equazioni/fusioni/blocchi, seme)."""
     nome = "certificati"
     NORMALIZZATORI = ["passaggio prudente", "passaggio", "al massimo uno", "logaritmica", "lineare",
                       "accoppiamento", "fusione a coppie", "fusione E", "fusione"]
-    FAMIGLIE = ["Cassetti densi 7", "Parita' grafo grado 4", "Scacchiera mutilata 6", "Cassetti su grafo grado 4"]
-    PENALITA = 24.0                                   # log2 del costo di un fallimento (come una prova enorme)
+    ORDINI = ["dato", "piccole", "grandi", "caso"]
+    PENALITA = 30.0                                   # log2 del costo di un fallimento
 
-    def __init__(self, rng):
+    def __init__(self, rng, famiglia):
         import catalogo
         self.rng = rng
         fam = {n: f for n, _, f in catalogo.CATALOGO}
-        self.istanze = {n: fam[n]() for n in self.FAMIGLIE}
+        self.famiglia = famiglia
+        self.v, self.c = fam[famiglia]()
         base = os.path.join(os.path.dirname(CARTELLA_CODICE), "04_storia_e_ipotesi", "proposte_llm", "famiglie_sconosciute")
         self.generatori = {"A_gen": os.path.join(base, "A_gen.py"), "B_gen": os.path.join(base, "B_gen.py"),
                            "gauss_gen": os.path.join(CARTELLA_CODICE, "gauss_gen.py"),
@@ -100,13 +103,14 @@ class Certificati:
                            "invarianti": "invarianti"}
 
     def semi(self):
-        return [{"normalizzatori": [], "generatore": g} for g in self.generatori] + \
-               [{"normalizzatori": ["accoppiamento"], "generatore": "B_gen"},
-                {"normalizzatori": ["passaggio"], "generatore": "A_gen"}]
+        s = [{"normalizzatori": [], "generatore": g, "ordine": "dato", "seme": 0} for g in self.generatori]
+        s += [{"normalizzatori": ["accoppiamento"], "generatore": "B_gen", "ordine": "dato", "seme": 0},
+              {"normalizzatori": ["passaggio"], "generatore": "A_gen", "ordine": "dato", "seme": 0}]
+        return s
 
     def varianti(self, r):
         r = json.loads(json.dumps(r))
-        mossa = self.rng.choice(["aggiungi", "togli", "scambia", "generatore"])
+        mossa = self.rng.choice(["aggiungi", "togli", "scambia", "generatore", "ordine", "seme", "seme"])
         N = r["normalizzatori"]
         if mossa == "aggiungi" and len(N) < 4:
             N.insert(self.rng.randrange(len(N) + 1), self.rng.choice(self.NORMALIZZATORI))
@@ -114,40 +118,43 @@ class Certificati:
             N.pop(self.rng.randrange(len(N)))
         elif mossa == "scambia" and len(N) >= 2:
             i, j = self.rng.sample(range(len(N)), 2); N[i], N[j] = N[j], N[i]
-        else:
+        elif mossa == "generatore":
             r["generatore"] = self.rng.choice(list(self.generatori))
+        elif mossa == "ordine":
+            r["ordine"] = self.rng.choice(self.ORDINI)
+        else:
+            r["ordine"] = "caso"; r["seme"] = self.rng.randrange(1000)
         r["normalizzatori"] = list(dict.fromkeys(N))
         return r, f"mossa: {mossa}"
 
     def incrocia(self, a, b):
         N = list(dict.fromkeys(a["normalizzatori"][: len(a["normalizzatori"]) // 2 + 1] + b["normalizzatori"]))[:4]
-        return {"normalizzatori": N, "generatore": self.rng.choice([a["generatore"], b["generatore"]])}
+        return {"normalizzatori": N, "generatore": self.rng.choice([a["generatore"], b["generatore"]]),
+                "ordine": self.rng.choice([a["ordine"], b["ordine"]]), "seme": self.rng.choice([a["seme"], b["seme"]])}
 
     def valuta(self, r):
         import invarianti
         from normalizzatori import Fallito, prova_combinazione
-        esiti, tot = {}, 0.0
-        for nome, (v, c) in self.istanze.items():
-            try:
-                if r["generatore"] == "invarianti":
-                    if r["normalizzatori"]:
-                        raise Fallito("il cercatore di invarianti lavora sulla formula originale")
-                    cert = invarianti.cerca(v, c)
-                    if cert is None or not invarianti.verifica(c, cert):
-                        raise Fallito("nessun invariante")
-                    dim = sum(len(e["coefficienti"]) for e in cert["equazioni"])
-                else:
-                    ris = prova_combinazione(self.generatori[r["generatore"]], v, c, r["normalizzatori"])
-                    dim = len(ris["lemmi"]) + len(ris["definizioni"])
-                esiti[nome] = dim
-                tot += math.log2(max(dim, 2))
-            except Fallito as e:
-                esiti[nome] = f"fallita: {str(e)[:60]}"
-                tot += self.PENALITA
-            except Exception as e:                    # un generatore che si rompe conta come fallimento
-                esiti[nome] = f"errore: {str(e)[:60]}"
-                tot += self.PENALITA
-        return -tot, esiti                              # piu' alto = certificati piu' corti
+        os.environ["GAUSS_ORDINE"] = os.environ["GMOD_ORDINE"] = r["ordine"]
+        os.environ["GAUSS_SEME"] = os.environ["GMOD_SEME"] = str(r["seme"])
+        try:
+            if r["generatore"] == "invarianti":
+                if r["normalizzatori"]:
+                    raise Fallito("il cercatore di invarianti lavora sulla formula originale")
+                cert = invarianti.cerca(self.v, self.c, ordine=r["ordine"], seme=r["seme"])
+                if cert is None or not invarianti.verifica(self.c, cert):
+                    raise Fallito("nessun invariante")
+                dim = sum(len(e["coefficienti"]) for e in cert["equazioni"])
+                tipo = "termini nelle equazioni"
+            else:
+                ris = prova_combinazione(self.generatori[r["generatore"]], self.v, self.c, r["normalizzatori"])
+                dim = len(ris["lemmi"]) + len(ris["definizioni"])
+                tipo = "lemmi + definizioni"
+            return -math.log2(max(dim, 2)), {"dimensione": dim, "tipo": tipo}
+        except Fallito as e:
+            return -self.PENALITA, {"fallita": str(e)[:80]}
+        except Exception as e:
+            return -self.PENALITA, {"errore": str(e)[:80]}
 
 
 # ---------------------------------------------------------------------------
@@ -294,12 +301,18 @@ def main():
     p.add_argument("--generazioni", type=int, default=3)
     p.add_argument("--popolazione", type=int, default=6)
     p.add_argument("--seme", type=int, default=7)
+    p.add_argument("--famiglia", default="Cassetti densi 7", help="per il terreno certificati")
     a = p.parse_args()
     rng = random.Random(a.seme)
-    terreno = Certificati(rng) if a.terreno == "certificati" else Algoritmi(rng)
-    registro = Registro(f"scopritore_{a.terreno}.json")
+    if a.terreno == "certificati":
+        terreno = Certificati(rng, a.famiglia)
+        nome = "scopritore_certificati_" + "".join(ch if ch.isalnum() else "_" for ch in a.famiglia) + ".json"
+    else:
+        terreno = Algoritmi(rng)
+        nome = f"scopritore_{a.terreno}.json"
+    registro = Registro(nome)
     ciclo(terreno, registro, a.generazioni, a.popolazione)
-    print(f"\nregistro: scopritore_{a.terreno}.json")
+    print(f"\nregistro: {nome}")
 
 
 if __name__ == "__main__":
