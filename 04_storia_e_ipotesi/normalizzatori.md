@@ -162,6 +162,19 @@ Per il conteggio modulo 4 il generatore Gauss modulo q produceva 66.945 lemmi e 
 
 La rete di sicurezza certifica le otto famiglie facili senza struttura (sassolini, ordinamento, fattorizzazione, somma di sottoinsiemi, XOR + 3-SAT, cassetti funzionali, le due casuali) con prove da 27 a 5.435 lemmi.
 
+## Certificati di Farkas su cricche (1 gennaio 2027)
+
+Secondo cercatore algebrico del livello 1 ([codice/farkas_cricche.py](../codice/farkas_cricche.py)), accanto agli invarianti modulo p. Dalle clausole si leggono vincoli lineari: "almeno uno" (clausola positiva) e "al massimo uno" (cricca di variabili a due a due in conflitto). Se il rilassamento lineare non ha soluzione, il lemma di Farkas dà moltiplicatori che sommati producono "0 ≥ c > 0". Il certificato si ricontrolla con frazioni esatte. Per i cassetti: n + 1 ≤ n.
+
+| famiglia | prima | con Farkas |
+|---|---:|---:|
+| Cassetti densi 7 | 672 lemmi | 112 termini |
+| Cassetti funzionali 7 | 5.435 lemmi (rete di sicurezza) | 112 termini |
+| Cassetti su grafo grado 5 | 1.780 lemmi | 164 termini |
+| Scacchiera mutilata 8 | 216 termini (invariante modulo 3) | 216 termini |
+
+Farkas chiude i conteggi "uno a uno", gli invarianti i conteggi modulo p. Sulle casuali e su Ramsey nessuno dei due trova niente, come deve essere. L'idea è nata leggendo perché lo scopritore si fermava sui cassetti; messa tra i semi, lo scopritore l'ha adottata da solo alla prima generazione.
+
 ## Che cosa dimostra e che cosa no
 
 - **Dimostra** che la parte "scrittura" del problema si affronta bene con una

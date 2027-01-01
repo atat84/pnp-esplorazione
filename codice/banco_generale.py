@@ -16,6 +16,7 @@ Produce: banco_generale.csv, banco_generale.png e le prove in generale/
 """
 
 import contextlib
+import json
 import csv
 import io
 import math
@@ -40,6 +41,24 @@ from predittore import (backdoor_su_n, bersaglio, disomogeneita_grado,  # noqa: 
                         larghezza_clausole_imparate, resistenza_pre_elaborazione,
                         treewidth_su_n)
 from rosso2 import amo_binario, catena_tseitin, xor_sovrapposto  # noqa: E402
+
+def controlla_certificato(cnf, prova):
+    """Ricontrollo indipendente: prove a lemmi con il verificatore di sempre; certificati
+    algebrici (invarianti modulo p, Farkas su cricche) con i loro verificatori."""
+    with open(prova, encoding="utf-8") as f:
+        p = json.load(f)
+    if "definizioni" in p:
+        return controlla_file(cnf, prova)
+    from gauss_gen import leggi_cnf
+    _, clausole = leggi_cnf(cnf)
+    if p.get("tipo") == "invariante lineare":
+        import invarianti
+        return invarianti.verifica(clausole, p)
+    if p.get("tipo") == "Farkas su cricche":
+        import farkas_cricche
+        return farkas_cricche.verifica(clausole, p)
+    return False
+
 
 CARTELLA = "generale"
 GENERATORI = [os.path.join(os.path.dirname(os.path.abspath(__file__)), "invarianti.py"),   # per primo: invarianti lineari
@@ -149,7 +168,7 @@ def main():
             elif uscita[-1].startswith("ESITO|"):
                 _, combinazione, generatore, quanti = uscita[-1].split("|")
                 with contextlib.redirect_stdout(io.StringIO()):
-                    ok = controlla_file(cnf, prova)
+                    ok = controlla_certificato(cnf, prova)
                 esito = "certificato" if ok else "RIFIUTATO"
                 come = combinazione + " / " + generatore
                 lemmi = int(quanti)

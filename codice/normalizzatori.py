@@ -774,18 +774,23 @@ def normalizza(generatore, cnf, uscita=None, verboso=True):
         # invarianti lineari modulo p: rapidissimi e, quando ci sono, il certificato piu' corto.
         # Il certificato e' algebrico (equazioni + moltiplicatori) e viene ricontrollato da zero.
         sys.path.insert(0, os.path.dirname(os.path.abspath(cercatori[0])))
+        import farkas_cricche
         import invarianti
-        cert = invarianti.cerca(variabili, clausole)
-        if cert is not None and invarianti.verifica(clausole, cert):
-            if uscita:
-                with open(uscita, "w", encoding="utf-8") as f:
-                    json.dump(cert, f)
-            if verboso:
-                print("accettata con: invariante | " + cert["commento"])
-            return {"definizioni": [], "lemmi": [], "normalizzazione": [], "generatore": "invarianti.py",
-                    "certificato": cert, "dimensione": len(cert["equazioni"]), "diario": [cert["commento"]],
-                    "tentativi": tentativi}
-        tentativi.append(([], "invarianti.py: nessun invariante lineare modulo 2, 3, 5, 7"))
+        # due cercatori algebrici: invarianti modulo p (parita', conteggi modulo p) e Farkas su
+        # cricche (conteggi "uno a uno": cassetti, scacchiera). Certificati ricontrollati da zero.
+        for modulo, nome_gen in ((invarianti, "invarianti.py"), (farkas_cricche, "farkas_cricche.py")):
+            cert = modulo.cerca(variabili, clausole)
+            if cert is not None and modulo.verifica(clausole, cert):
+                if uscita:
+                    with open(uscita, "w", encoding="utf-8") as f:
+                        json.dump(cert, f)
+                if verboso:
+                    print("accettata con: " + cert["commento"])
+                dim = len(cert["equazioni"]) if "equazioni" in cert else len(cert["vincoli"])
+                return {"definizioni": [], "lemmi": [], "normalizzazione": [], "generatore": nome_gen,
+                        "certificato": cert, "dimensione": dim, "diario": [cert["commento"]],
+                        "tentativi": tentativi}
+            tentativi.append(([], f"{nome_gen}: nessun certificato"))
     giri = [(c, generatori) for c in COMBINAZIONI] + [([], reti)] if reti else [(c, generatori) for c in COMBINAZIONI]
     for combinazione, generatori in giri:
         risultato = None

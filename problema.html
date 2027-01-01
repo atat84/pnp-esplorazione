@@ -60,6 +60,7 @@
 <footer id="piede"></footer>
 
 <script src="problemi_dati.js"></script>
+<script src="scopritore_dati.js"></script>
 <script>
 const STATI = {
   fatto:     { nome: "fatto",              c: "#3d3d3d", bg: "#ececec" },
@@ -70,6 +71,13 @@ const STATI = {
 };
 const id = new URLSearchParams(location.search).get("id");
 const p = PROBLEMI.find(x => x.id === id) || PROBLEMI[0];
+// strade aggiunte dallo scopritore (codice/aggiorna_corse.py): nella penultima fase, verso il traguardo
+if (typeof STRADE_SCOPRITORE !== "undefined" && STRADE_SCOPRITORE[p.id] && p.corsa) {
+  const fase = Math.max(0, p.corsa.fasi.length - 2);
+  const traguardo = p.corsa.strade.find(s => s.stato === "traguardo");
+  STRADE_SCOPRITORE[p.id].forEach((s, i) => p.corsa.strade.push(Object.assign(
+    { id: "scop" + i, fase, genera: traguardo ? [traguardo.id] : [] }, s)));
+}
 document.title = p.titolo + " | P vs NP";
 
 const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x !== undefined) e.innerHTML = x; return e; };

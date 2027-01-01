@@ -100,7 +100,7 @@ class Certificati:
         self.generatori = {"A_gen": os.path.join(base, "A_gen.py"), "B_gen": os.path.join(base, "B_gen.py"),
                            "gauss_gen": os.path.join(CARTELLA_CODICE, "gauss_gen.py"),
                            "gauss_mod_gen": os.path.join(CARTELLA_CODICE, "gauss_mod_gen.py"),
-                           "invarianti": "invarianti"}
+                           "invarianti": "invarianti", "farkas_cricche": "farkas_cricche"}
 
     def semi(self):
         s = [{"normalizzatori": [], "generatore": g, "ordine": "dato", "seme": 0} for g in self.generatori]
@@ -138,6 +138,16 @@ class Certificati:
         os.environ["GAUSS_ORDINE"] = os.environ["GMOD_ORDINE"] = r["ordine"]
         os.environ["GAUSS_SEME"] = os.environ["GMOD_SEME"] = str(r["seme"])
         try:
+            if r["generatore"] == "farkas_cricche":
+                import farkas_cricche
+                if r["normalizzatori"]:
+                    raise Fallito("il certificato di Farkas lavora sulla formula originale")
+                cert = farkas_cricche.cerca(self.v, self.c)
+                if cert is None:
+                    raise Fallito("nessun certificato di Farkas")
+                dim = sum(len(v["coefficienti"]) for v in cert["vincoli"])
+                tipo = "termini nei vincoli"
+                return -math.log2(max(dim, 2)), {"dimensione": dim, "tipo": tipo}
             if r["generatore"] == "invarianti":
                 if r["normalizzatori"]:
                     raise Fallito("il cercatore di invarianti lavora sulla formula originale")
@@ -250,8 +260,10 @@ class Algoritmi:
 # ---------------------------------------------------------------------------
 
 def ciclo(terreno, registro, generazioni, popolazione):
-    if not registro.dati["strade"]:
-        for r in terreno.semi():
+    # i semi mai provati entrano sempre: e' cosi' che un ingrediente nuovo, aggiunto tra una corsa
+    # e l'altra, viene provato subito invece di aspettare che una mutazione lo peschi a caso
+    for r in terreno.semi():
+        if not registro.provata(r):
             registro.aggiungi(r, [], "seme")
     for _ in range(generazioni):
         g = registro.dati["generazione"]

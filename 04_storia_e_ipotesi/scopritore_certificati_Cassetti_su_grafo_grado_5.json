@@ -110,7 +110,7 @@
     "tipo": "lemmi + definizioni"
    },
    "generazione": 0,
-   "ferma_da": 0
+   "ferma_da": 1
   },
   {
    "id": 6,
@@ -151,7 +151,7 @@
     "tipo": "lemmi + definizioni"
    },
    "generazione": 0,
-   "ferma_da": 0
+   "ferma_da": 1
   },
   {
    "id": 8,
@@ -935,14 +935,14 @@
     7
    ],
    "nota": "mossa: ordine",
-   "stato": "viva",
+   "stato": "morta",
    "punteggio": -10.79766152585376,
    "esiti": {
     "dimensione": 1780,
     "tipo": "lemmi + definizioni"
    },
    "generazione": 6,
-   "ferma_da": 1
+   "ferma_da": 2
   },
   {
    "id": 44,
@@ -956,14 +956,14 @@
     1
    ],
    "nota": "mossa: togli",
-   "stato": "viva",
+   "stato": "morta",
    "punteggio": -10.79766152585376,
    "esiti": {
     "dimensione": 1780,
     "tipo": "lemmi + definizioni"
    },
    "generazione": 6,
-   "ferma_da": 1
+   "ferma_da": 2
   },
   {
    "id": 45,
@@ -977,14 +977,14 @@
     7
    ],
    "nota": "mossa: ordine",
-   "stato": "viva",
+   "stato": "morta",
    "punteggio": -10.79766152585376,
    "esiti": {
     "dimensione": 1780,
     "tipo": "lemmi + definizioni"
    },
    "generazione": 6,
-   "ferma_da": 1
+   "ferma_da": 2
   },
   {
    "id": 46,
@@ -998,14 +998,14 @@
     1
    ],
    "nota": "mossa: seme",
-   "stato": "viva",
+   "stato": "morta",
    "punteggio": -10.79766152585376,
    "esiti": {
     "dimensione": 1780,
     "tipo": "lemmi + definizioni"
    },
    "generazione": 6,
-   "ferma_da": 1
+   "ferma_da": 2
   },
   {
    "id": 47,
@@ -1021,14 +1021,14 @@
     5
    ],
    "nota": "mossa: ordine",
-   "stato": "viva",
+   "stato": "morta",
    "punteggio": -10.79766152585376,
    "esiti": {
     "dimensione": 1780,
     "tipo": "lemmi + definizioni"
    },
    "generazione": 6,
-   "ferma_da": 1
+   "ferma_da": 2
   },
   {
    "id": 48,
@@ -1045,14 +1045,14 @@
     5
    ],
    "nota": "mossa: aggiungi",
-   "stato": "viva",
+   "stato": "morta",
    "punteggio": -10.79766152585376,
    "esiti": {
     "dimensione": 1780,
     "tipo": "lemmi + definizioni"
    },
    "generazione": 6,
-   "ferma_da": 1
+   "ferma_da": 2
   },
   {
    "id": 49,
@@ -1066,11 +1066,14 @@
     1
    ],
    "nota": "mossa: seme",
-   "stato": "da valutare",
-   "punteggio": null,
-   "esiti": {},
+   "stato": "morta",
+   "punteggio": -10.79766152585376,
+   "esiti": {
+    "dimensione": 1780,
+    "tipo": "lemmi + definizioni"
+   },
    "generazione": 7,
-   "ferma_da": 0
+   "ferma_da": 2
   },
   {
    "id": 50,
@@ -1086,11 +1089,14 @@
     5
    ],
    "nota": "mossa: seme",
-   "stato": "da valutare",
-   "punteggio": null,
-   "esiti": {},
+   "stato": "morta",
+   "punteggio": -10.79766152585376,
+   "esiti": {
+    "dimensione": 1780,
+    "tipo": "lemmi + definizioni"
+   },
    "generazione": 7,
-   "ferma_da": 0
+   "ferma_da": 2
   },
   {
    "id": 51,
@@ -1104,11 +1110,14 @@
     7
    ],
    "nota": "mossa: ordine",
-   "stato": "da valutare",
-   "punteggio": null,
-   "esiti": {},
+   "stato": "morta",
+   "punteggio": -10.79766152585376,
+   "esiti": {
+    "dimensione": 1780,
+    "tipo": "lemmi + definizioni"
+   },
    "generazione": 7,
-   "ferma_da": 0
+   "ferma_da": 2
   },
   {
    "id": 52,
@@ -1122,11 +1131,14 @@
     7
    ],
    "nota": "mossa: seme",
-   "stato": "da valutare",
-   "punteggio": null,
-   "esiti": {},
+   "stato": "morta",
+   "punteggio": -10.79766152585376,
+   "esiti": {
+    "dimensione": 1780,
+    "tipo": "lemmi + definizioni"
+   },
    "generazione": 7,
-   "ferma_da": 0
+   "ferma_da": 2
   },
   {
    "id": 53,
@@ -1142,11 +1154,13 @@
     7
    ],
    "nota": "mossa: aggiungi",
-   "stato": "da valutare",
-   "punteggio": null,
-   "esiti": {},
+   "stato": "morta",
+   "punteggio": -30.0,
+   "esiti": {
+    "fallita": "la prova del generatore non regge al lemma 8: ha letto male la formula"
+   },
    "generazione": 7,
-   "ferma_da": 0
+   "ferma_da": 2
   },
   {
    "id": 54,
@@ -1160,13 +1174,634 @@
     7
    ],
    "nota": "mossa: togli",
+   "stato": "morta",
+   "punteggio": -10.79766152585376,
+   "esiti": {
+    "dimensione": 1780,
+    "tipo": "lemmi + definizioni"
+   },
+   "generazione": 7,
+   "ferma_da": 2
+  },
+  {
+   "id": 55,
+   "ricetta": {
+    "normalizzatori": [],
+    "generatore": "B_gen",
+    "ordine": "caso",
+    "seme": 946
+   },
+   "genitori": [
+    7
+   ],
+   "nota": "mossa: seme",
+   "stato": "morta",
+   "punteggio": -10.79766152585376,
+   "esiti": {
+    "dimensione": 1780,
+    "tipo": "lemmi + definizioni"
+   },
+   "generazione": 8,
+   "ferma_da": 2
+  },
+  {
+   "id": 56,
+   "ricetta": {
+    "normalizzatori": [
+     "accoppiamento"
+    ],
+    "generatore": "farkas_cricche",
+    "ordine": "dato",
+    "seme": 0
+   },
+   "genitori": [
+    5
+   ],
+   "nota": "mossa: generatore",
+   "stato": "morta",
+   "punteggio": -30.0,
+   "esiti": {
+    "fallita": "il certificato di Farkas lavora sulla formula originale"
+   },
+   "generazione": 8,
+   "ferma_da": 2
+  },
+  {
+   "id": 57,
+   "ricetta": {
+    "normalizzatori": [],
+    "generatore": "B_gen",
+    "ordine": "caso",
+    "seme": 638
+   },
+   "genitori": [
+    7
+   ],
+   "nota": "mossa: togli",
+   "stato": "morta",
+   "punteggio": -10.79766152585376,
+   "esiti": {
+    "dimensione": 1780,
+    "tipo": "lemmi + definizioni"
+   },
+   "generazione": 8,
+   "ferma_da": 2
+  },
+  {
+   "id": 58,
+   "ricetta": {
+    "normalizzatori": [],
+    "generatore": "B_gen",
+    "ordine": "piccole",
+    "seme": 0
+   },
+   "genitori": [
+    1
+   ],
+   "nota": "mossa: ordine",
+   "stato": "morta",
+   "punteggio": -10.79766152585376,
+   "esiti": {
+    "dimensione": 1780,
+    "tipo": "lemmi + definizioni"
+   },
+   "generazione": 8,
+   "ferma_da": 2
+  },
+  {
+   "id": 59,
+   "ricetta": {
+    "normalizzatori": [
+     "accoppiamento"
+    ],
+    "generatore": "B_gen",
+    "ordine": "caso",
+    "seme": 235
+   },
+   "genitori": [
+    5
+   ],
+   "nota": "mossa: seme",
+   "stato": "morta",
+   "punteggio": -10.79766152585376,
+   "esiti": {
+    "dimensione": 1780,
+    "tipo": "lemmi + definizioni"
+   },
+   "generazione": 8,
+   "ferma_da": 2
+  },
+  {
+   "id": 60,
+   "ricetta": {
+    "normalizzatori": [
+     "fusione a coppie"
+    ],
+    "generatore": "B_gen",
+    "ordine": "dato",
+    "seme": 0
+   },
+   "genitori": [
+    1
+   ],
+   "nota": "mossa: aggiungi",
+   "stato": "morta",
+   "punteggio": -10.79766152585376,
+   "esiti": {
+    "dimensione": 1780,
+    "tipo": "lemmi + definizioni"
+   },
+   "generazione": 8,
+   "ferma_da": 2
+  },
+  {
+   "id": 61,
+   "ricetta": {
+    "normalizzatori": [],
+    "generatore": "B_gen",
+    "ordine": "caso",
+    "seme": 572
+   },
+   "genitori": [
+    1
+   ],
+   "nota": "mossa: seme",
+   "stato": "morta",
+   "punteggio": -10.79766152585376,
+   "esiti": {
+    "dimensione": 1780,
+    "tipo": "lemmi + definizioni"
+   },
+   "generazione": 9,
+   "ferma_da": 2
+  },
+  {
+   "id": 62,
+   "ricetta": {
+    "normalizzatori": [],
+    "generatore": "B_gen",
+    "ordine": "caso",
+    "seme": 191
+   },
+   "genitori": [
+    1
+   ],
+   "nota": "mossa: togli",
+   "stato": "morta",
+   "punteggio": -10.79766152585376,
+   "esiti": {
+    "dimensione": 1780,
+    "tipo": "lemmi + definizioni"
+   },
+   "generazione": 9,
+   "ferma_da": 2
+  },
+  {
+   "id": 63,
+   "ricetta": {
+    "normalizzatori": [],
+    "generatore": "B_gen",
+    "ordine": "caso",
+    "seme": 590
+   },
+   "genitori": [
+    7
+   ],
+   "nota": "mossa: seme",
+   "stato": "morta",
+   "punteggio": -10.79766152585376,
+   "esiti": {
+    "dimensione": 1780,
+    "tipo": "lemmi + definizioni"
+   },
+   "generazione": 9,
+   "ferma_da": 2
+  },
+  {
+   "id": 64,
+   "ricetta": {
+    "normalizzatori": [
+     "accoppiamento"
+    ],
+    "generatore": "B_gen",
+    "ordine": "caso",
+    "seme": 303
+   },
+   "genitori": [
+    5
+   ],
+   "nota": "mossa: seme",
+   "stato": "morta",
+   "punteggio": -10.79766152585376,
+   "esiti": {
+    "dimensione": 1780,
+    "tipo": "lemmi + definizioni"
+   },
+   "generazione": 9,
+   "ferma_da": 2
+  },
+  {
+   "id": 65,
+   "ricetta": {
+    "normalizzatori": [],
+    "generatore": "B_gen",
+    "ordine": "caso",
+    "seme": 395
+   },
+   "genitori": [
+    1
+   ],
+   "nota": "mossa: seme",
+   "stato": "morta",
+   "punteggio": -10.79766152585376,
+   "esiti": {
+    "dimensione": 1780,
+    "tipo": "lemmi + definizioni"
+   },
+   "generazione": 9,
+   "ferma_da": 2
+  },
+  {
+   "id": 66,
+   "ricetta": {
+    "normalizzatori": [
+     "fusione"
+    ],
+    "generatore": "B_gen",
+    "ordine": "dato",
+    "seme": 0
+   },
+   "genitori": [
+    1
+   ],
+   "nota": "mossa: aggiungi",
+   "stato": "morta",
+   "punteggio": -10.79766152585376,
+   "esiti": {
+    "dimensione": 1780,
+    "tipo": "lemmi + definizioni"
+   },
+   "generazione": 9,
+   "ferma_da": 2
+  },
+  {
+   "id": 67,
+   "ricetta": {
+    "normalizzatori": [],
+    "generatore": "B_gen",
+    "ordine": "caso",
+    "seme": 721
+   },
+   "genitori": [
+    1
+   ],
+   "nota": "mossa: seme",
+   "stato": "morta",
+   "punteggio": -10.79766152585376,
+   "esiti": {
+    "dimensione": 1780,
+    "tipo": "lemmi + definizioni"
+   },
+   "generazione": 10,
+   "ferma_da": 2
+  },
+  {
+   "id": 68,
+   "ricetta": {
+    "normalizzatori": [
+     "accoppiamento"
+    ],
+    "generatore": "B_gen",
+    "ordine": "caso",
+    "seme": 926
+   },
+   "genitori": [
+    5
+   ],
+   "nota": "mossa: seme",
+   "stato": "morta",
+   "punteggio": -10.79766152585376,
+   "esiti": {
+    "dimensione": 1780,
+    "tipo": "lemmi + definizioni"
+   },
+   "generazione": 10,
+   "ferma_da": 2
+  },
+  {
+   "id": 69,
+   "ricetta": {
+    "normalizzatori": [],
+    "generatore": "B_gen",
+    "ordine": "caso",
+    "seme": 233
+   },
+   "genitori": [
+    1
+   ],
+   "nota": "mossa: togli",
+   "stato": "morta",
+   "punteggio": -10.79766152585376,
+   "esiti": {
+    "dimensione": 1780,
+    "tipo": "lemmi + definizioni"
+   },
+   "generazione": 10,
+   "ferma_da": 2
+  },
+  {
+   "id": 70,
+   "ricetta": {
+    "normalizzatori": [],
+    "generatore": "B_gen",
+    "ordine": "caso",
+    "seme": 630
+   },
+   "genitori": [
+    7
+   ],
+   "nota": "mossa: seme",
+   "stato": "morta",
+   "punteggio": -10.79766152585376,
+   "esiti": {
+    "dimensione": 1780,
+    "tipo": "lemmi + definizioni"
+   },
+   "generazione": 10,
+   "ferma_da": 2
+  },
+  {
+   "id": 71,
+   "ricetta": {
+    "normalizzatori": [],
+    "generatore": "B_gen",
+    "ordine": "caso",
+    "seme": 421
+   },
+   "genitori": [
+    1
+   ],
+   "nota": "mossa: scambia",
+   "stato": "morta",
+   "punteggio": -10.79766152585376,
+   "esiti": {
+    "dimensione": 1780,
+    "tipo": "lemmi + definizioni"
+   },
+   "generazione": 10,
+   "ferma_da": 2
+  },
+  {
+   "id": 72,
+   "ricetta": {
+    "normalizzatori": [],
+    "generatore": "B_gen",
+    "ordine": "caso",
+    "seme": 94
+   },
+   "genitori": [
+    7
+   ],
+   "nota": "mossa: togli",
+   "stato": "morta",
+   "punteggio": -10.79766152585376,
+   "esiti": {
+    "dimensione": 1780,
+    "tipo": "lemmi + definizioni"
+   },
+   "generazione": 10,
+   "ferma_da": 2
+  },
+  {
+   "id": 73,
+   "ricetta": {
+    "normalizzatori": [
+     "accoppiamento"
+    ],
+    "generatore": "B_gen",
+    "ordine": "caso",
+    "seme": 672
+   },
+   "genitori": [
+    5
+   ],
+   "nota": "mossa: scambia",
+   "stato": "viva",
+   "punteggio": -10.79766152585376,
+   "esiti": {
+    "dimensione": 1780,
+    "tipo": "lemmi + definizioni"
+   },
+   "generazione": 11,
+   "ferma_da": 1
+  },
+  {
+   "id": 74,
+   "ricetta": {
+    "normalizzatori": [
+     "fusione E"
+    ],
+    "generatore": "B_gen",
+    "ordine": "dato",
+    "seme": 0
+   },
+   "genitori": [
+    1
+   ],
+   "nota": "mossa: aggiungi",
+   "stato": "viva",
+   "punteggio": -10.79766152585376,
+   "esiti": {
+    "dimensione": 1780,
+    "tipo": "lemmi + definizioni"
+   },
+   "generazione": 11,
+   "ferma_da": 1
+  },
+  {
+   "id": 75,
+   "ricetta": {
+    "normalizzatori": [
+     "accoppiamento"
+    ],
+    "generatore": "B_gen",
+    "ordine": "caso",
+    "seme": 45
+   },
+   "genitori": [
+    5
+   ],
+   "nota": "mossa: seme",
+   "stato": "viva",
+   "punteggio": -10.79766152585376,
+   "esiti": {
+    "dimensione": 1780,
+    "tipo": "lemmi + definizioni"
+   },
+   "generazione": 11,
+   "ferma_da": 1
+  },
+  {
+   "id": 76,
+   "ricetta": {
+    "normalizzatori": [],
+    "generatore": "B_gen",
+    "ordine": "caso",
+    "seme": 720
+   },
+   "genitori": [
+    7
+   ],
+   "nota": "mossa: seme",
+   "stato": "viva",
+   "punteggio": -10.79766152585376,
+   "esiti": {
+    "dimensione": 1780,
+    "tipo": "lemmi + definizioni"
+   },
+   "generazione": 11,
+   "ferma_da": 1
+  },
+  {
+   "id": 77,
+   "ricetta": {
+    "normalizzatori": [
+     "accoppiamento"
+    ],
+    "generatore": "B_gen",
+    "ordine": "caso",
+    "seme": 30
+   },
+   "genitori": [
+    5
+   ],
+   "nota": "mossa: seme",
+   "stato": "viva",
+   "punteggio": -10.79766152585376,
+   "esiti": {
+    "dimensione": 1780,
+    "tipo": "lemmi + definizioni"
+   },
+   "generazione": 11,
+   "ferma_da": 1
+  },
+  {
+   "id": 78,
+   "ricetta": {
+    "normalizzatori": [
+     "fusione a coppie"
+    ],
+    "generatore": "B_gen",
+    "ordine": "caso",
+    "seme": 579
+   },
+   "genitori": [
+    7
+   ],
+   "nota": "mossa: aggiungi",
+   "stato": "viva",
+   "punteggio": -10.79766152585376,
+   "esiti": {
+    "dimensione": 1780,
+    "tipo": "lemmi + definizioni"
+   },
+   "generazione": 11,
+   "ferma_da": 1
+  },
+  {
+   "id": 79,
+   "ricetta": {
+    "normalizzatori": [],
+    "generatore": "farkas_cricche",
+    "ordine": "dato",
+    "seme": 0
+   },
+   "genitori": [],
+   "nota": "seme",
+   "stato": "viva",
+   "punteggio": -7.357552004618084,
+   "esiti": {
+    "dimensione": 164,
+    "tipo": "termini nei vincoli"
+   },
+   "generazione": 12,
+   "ferma_da": 0
+  },
+  {
+   "id": 80,
+   "ricetta": {
+    "normalizzatori": [],
+    "generatore": "B_gen",
+    "ordine": "caso",
+    "seme": 390
+   },
+   "genitori": [
+    1
+   ],
+   "nota": "mossa: togli",
    "stato": "da valutare",
    "punteggio": null,
    "esiti": {},
-   "generazione": 7,
+   "generazione": 12,
+   "ferma_da": 0
+  },
+  {
+   "id": 81,
+   "ricetta": {
+    "normalizzatori": [
+     "fusione"
+    ],
+    "generatore": "farkas_cricche",
+    "ordine": "dato",
+    "seme": 0
+   },
+   "genitori": [
+    79
+   ],
+   "nota": "mossa: aggiungi",
+   "stato": "da valutare",
+   "punteggio": null,
+   "esiti": {},
+   "generazione": 12,
+   "ferma_da": 0
+  },
+  {
+   "id": 82,
+   "ricetta": {
+    "normalizzatori": [],
+    "generatore": "farkas_cricche",
+    "ordine": "caso",
+    "seme": 906
+   },
+   "genitori": [
+    79
+   ],
+   "nota": "mossa: seme",
+   "stato": "da valutare",
+   "punteggio": null,
+   "esiti": {},
+   "generazione": 12,
+   "ferma_da": 0
+  },
+  {
+   "id": 83,
+   "ricetta": {
+    "normalizzatori": [],
+    "generatore": "farkas_cricche",
+    "ordine": "caso",
+    "seme": 999
+   },
+   "genitori": [
+    79
+   ],
+   "nota": "mossa: togli",
+   "stato": "da valutare",
+   "punteggio": null,
+   "esiti": {},
+   "generazione": 12,
    "ferma_da": 0
   }
  ],
- "generazione": 8,
+ "generazione": 13,
  "avversario": []
 }
