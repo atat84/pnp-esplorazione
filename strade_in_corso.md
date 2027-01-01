@@ -13,6 +13,7 @@ tempo.
 | **Pipeline della struttura nascosta** | 9 strutture offuscate su 9, nessun falso allarme | metterla davanti al layer nel banco; correggere la ricerca golosa (polarita' prima della rinormalizzazione) | basso | sì |
 | **Motore veloce: limiti non lineari** | in corsa, misure salvate fino a n = 24 | lasciarlo arrivare a n = 28-40 e leggere se il risparmio cresce o si piega | solo tempo macchina | sì, e' l'unica misura aperta del filone 2 |
 | **Articolo "una mappa del muro"** | materiale pronto (laboratori di 29 e 30 dicembre) | scriverlo quando il motore veloce ha dato il verdetto | medio | **sì** |
+| **Articolo "io e Claude contro chi studia da anni"** | scaletta pronta; il confronto con Chen, Tal e Wang è scritto nella mappa del muro | scriverlo insieme o subito dopo la mappa del muro | medio | **sì** |
 | **Invarianti di grado piu' alto** | il cercatore fa solo il grado 1 | calcolo polinomiale di grado 2-3 nel layer | medio | si', per il layer |
 | **Pubblicare e aprire il canale** | repository pubblico attivo | piano editoriale in `interno/` | basso | sì |
 | **Meta-complessità** | documentata | studio, non esperimenti | basso | sì, lentamente |
