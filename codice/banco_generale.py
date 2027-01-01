@@ -66,6 +66,7 @@ GENERATORI = [os.path.join(os.path.dirname(os.path.abspath(__file__)), "invarian
               os.path.join("proposte_llm", "famiglie_sconosciute", "A_gen.py"),
               os.path.join(os.path.dirname(os.path.abspath(__file__)), "gauss_gen.py"),
               os.path.join(os.path.dirname(os.path.abspath(__file__)), "gauss_mod_gen.py"),
+              os.path.join(os.path.dirname(os.path.abspath(__file__)), "strutturati_gen.py"),
               # ultima risorsa: usata solo se nessun generatore strutturato funziona
               os.path.join(os.path.dirname(os.path.abspath(__file__)), "rete_sicurezza.py")]
 

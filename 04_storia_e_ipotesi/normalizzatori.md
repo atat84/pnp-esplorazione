@@ -175,6 +175,19 @@ Secondo cercatore algebrico del livello 1 ([codice/farkas_cricche.py](../codice/
 
 Farkas chiude i conteggi "uno a uno", gli invarianti i conteggi modulo p. Sulle casuali e su Ramsey nessuno dei due trova niente, come deve essere. L'idea è nata leggendo perché lo scopritore si fermava sui cassetti; messa tra i semi, lo scopritore l'ha adottata da solo alla prima generazione.
 
+## Caso A dell'auto-scienziato: generatori strutturati per sassolini e ordinamento (1 gennaio 2027)
+
+[codice/strutturati_gen.py](../codice/strutturati_gen.py). **Sassolini**: induzione dal basso, 7 lemmi per nodo interno. **Ordinamento**: variabili nuove "i è minimale tra i primi k" e induzione su k, circa n³ lemmi.
+
+| famiglia | strutturato | rete di sicurezza |
+|---|---:|---:|
+| Ordinamento 9 | 581 | 1.422 |
+| Ordinamento 12 | 1.314 | 28.614 |
+| Sassolini 7 | 150 | 127 |
+| Sassolini 14 | 640 | 813 |
+
+Per XOR + 3-SAT, somma di sottoinsiemi e fattorizzazione non si conosce una struttura che dia certificati corti (il loro nucleo è proprio un problema NP-difficile senza scorciatoie note): resta la rete di sicurezza, ed è una scelta, non una dimenticanza.
+
 ## Che cosa dimostra e che cosa no
 
 - **Dimostra** che la parte "scrittura" del problema si affronta bene con una
