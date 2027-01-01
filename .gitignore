@@ -21,3 +21,6 @@ privato/
 
 # appunti interni: strategia di pubblicazione, non materiale di ricerca
 interno/
+
+# Lean: librerie scaricate e compilate (si rifanno con lake)
+lean/**/.lake/

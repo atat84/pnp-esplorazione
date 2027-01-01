@@ -44,3 +44,11 @@ Quindi ogni orologio, per vedere la soglia, deve ricevere una formula di grado a
 1. **Tanti orologi piccoli, con formule simmetriche: morta**, e non per un limite della misura ma per la dimostrazione qui sopra. Vale per qualsiasi numero e taglia di orologi.
 2. Resta un solo spiraglio: formule **non simmetriche** con orologi composti, come quello da 6. La dimostrazione non le copre, e nessuno sa dire se lì la soglia si possa costruire: è la domanda aperta "la maggioranza sta nei circuiti ACC?". Sappiamo solo che una costruzione, se esiste, deve rompere la simmetria.
 3. Lo schema di tutta la ricerca si conferma: **vedere la soglia costa grado almeno t**, in ogni mondo che abbiamo provato (reale esatto, modulo p, tanti moduli insieme). Solo il caso probabilistico abbassa il costo (laboratorio A).
+
+## Verificato con Lean (2 gennaio 2027)
+
+Il lemma qui sopra è stato scritto nel linguaggio dell'assistente di dimostrazione **Lean 4** (con la libreria Mathlib) e controllato dalla macchina: [lean/Orologi.lean](../lean/Orologi.lean), progetto in [lean/orologi](../lean/orologi).
+
+Enunciato formale: in qualunque anello commutativo R, se D < t e la somma Σ_{i ≤ D} c_i·C(s, i) vale 0 per ogni s < t, allora c_j = 0 per ogni j ≤ D. Corollario per ZMod m (un orologio a m ore).
+
+La dimostrazione dipende solo dagli assiomi standard (`propext`, `Classical.choice`, `Quot.sound`) e non contiene passaggi lasciati in sospeso (`sorry`). È un lemma piccolo, probabilmente già noto come risultato di folklore: la novità sta nella verifica formale, prima del progetto. Per ricontrollarlo: installare Lean (elan), poi nella cartella `lean/orologi` eseguire `lake exe cache get` e `lake env lean LemmaOrologi.lean`.
